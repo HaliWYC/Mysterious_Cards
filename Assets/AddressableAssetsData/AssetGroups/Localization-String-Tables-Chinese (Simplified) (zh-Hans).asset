@@ -15,6 +15,18 @@ MonoBehaviour:
   m_GroupName: Localization-String-Tables-Chinese (Simplified) (zh-Hans)
   m_GUID: abfaece7cc8814427b1e2355e234ff41
   m_SerializeEntries:
+  - m_GUID: 13d1fadb3099840dfa376480848f4823
+    m_Address: EffectName_zh-Hans
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5b2730307e73d4ce789eacfc5856ae2d
+    m_Address: AbilityName_zh-Hans
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-zh-Hans
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6ca564c44b5b84c10b5f5a64cd51b25f
     m_Address: GameTerms_zh-Hans
     m_ReadOnly: 1

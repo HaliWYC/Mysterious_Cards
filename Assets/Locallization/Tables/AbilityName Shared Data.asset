@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: AbilityName Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: AbilityName
+  m_TableCollectionNameGuidString: a5079a9b8ab91405ca0df7b0342cc402
+  m_Entries:
+  - m_Id: 12820930560
+    m_Key: cardAbility.Unseal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 319370027008
+    m_Key: cardAbility.Echoes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 460420276224
+    m_Key: cardAbility.Activate
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 6934972952750325850
+  references:
+    version: 2
+    RefIds:
+    - rid: 6934972952750325850
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1794162417319

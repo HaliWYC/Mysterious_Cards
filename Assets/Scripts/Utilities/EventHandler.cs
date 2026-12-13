@@ -1,16 +1,22 @@
+using System;
+using Mysterious_Cards.Cards;
 using UnityEngine;
 
-public class EventHandler : MonoBehaviour
+public static class EventHandler 
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+   #region Ability
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+   public static event Action<CardData_SO> AfterCardUsedEvent;
+
+   public static void CallAfterCardUsedEvent(CardData_SO card)
+   {
+      AfterCardUsedEvent?.Invoke(card);
+   }
+   public static event Action<CardData_SO> AfterCardDestroyedEvent;
+
+   public static void CallAfterCardDestroyedEvent(CardData_SO card)
+   {
+      AfterCardDestroyedEvent?.Invoke(card);
+   }
+   #endregion
 }

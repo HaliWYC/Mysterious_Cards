@@ -20,6 +20,16 @@ MonoBehaviour:
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a5079a9b8ab91405ca0df7b0342cc402
+    m_Address: Assets/Locallization/Tables/AbilityName Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a910979a4823f41f08caee5a70d65457
+    m_Address: Assets/Locallization/Tables/EffectName Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 1
   m_Settings: {fileID: 11400000, guid: 4d3c9cb4e04e94890a2c841f50ecddb9, type: 2}
   m_SchemaSet:

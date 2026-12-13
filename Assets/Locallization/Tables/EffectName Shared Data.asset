@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: EffectName Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: EffectName
+  m_TableCollectionNameGuidString: a910979a4823f41f08caee5a70d65457
+  m_Entries:
+  - m_Id: 4713340928
+    m_Key: effect.Damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63764946944
+    m_Key: effect.Armor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1332890034176
+    m_Key: effect.Posion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1445293187072
+    m_Key: effect.bleed
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 6934972952750325851
+  references:
+    version: 2
+    RefIds:
+    - rid: 6934972952750325851
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1794162607785

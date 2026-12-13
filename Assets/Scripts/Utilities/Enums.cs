@@ -3,7 +3,6 @@ public enum CardType
 {
     Unit = 0, Building = 1, Location = 2, Event = 3, Story = 4, Item = 5
 }
-
 public enum CreatureType
 {
     Unspecified = 0, // 尚未配置，不是一种有效生物类别
@@ -33,6 +32,11 @@ public enum CardAffiliationType
     Unspecified = 0, // 尚未配置，不是合法的中立牌
     Neutral = 1,     // 中立牌
     Pathway = 2      // 途径牌，具体途径另存
+}
+
+public enum AbilityTargetType
+{
+    Self,
 }
 #endregion
 

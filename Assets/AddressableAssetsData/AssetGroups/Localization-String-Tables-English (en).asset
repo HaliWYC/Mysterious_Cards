@@ -15,8 +15,20 @@ MonoBehaviour:
   m_GroupName: Localization-String-Tables-English (en)
   m_GUID: e65b78df7b22f44f5953e049e3c8bea4
   m_SerializeEntries:
+  - m_GUID: 01376af19c962479caa3af7f02f7f946
+    m_Address: AbilityName_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 1a47f7c97bb5f44b1bf65ac067e2eaa7
     m_Address: GameTerms_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 461731f749bbc4b59b74febb36f03509
+    m_Address: EffectName_en
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en
