@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8db06e28c584ca3bc77313df393578e, type: 3}
+  m_Name: TestDeckP2
+  m_EditorClassIdentifier: Assembly-CSharp::DeckData_SO
+  entries:
+  - card: {fileID: 11400000, guid: 4ff90d43d181433a9e60938a8bbd0a32, type: 2}
+    count: 5
+  - card: {fileID: 11400000, guid: e29523638415423f82c055e3ff67ac28, type: 2}
+    count: 5
+  - card: {fileID: 11400000, guid: a7ad838ca2104110816cdd22b5bbd06d, type: 2}
+    count: 5
+  - card: {fileID: 11400000, guid: ded176958a0a49f092d78f1b6073c29d, type: 2}
+    count: 5
+  - card: {fileID: 11400000, guid: 4596b5c14ce340219c2384c72806e471, type: 2}
+    count: 2
+  - card: {fileID: 11400000, guid: 76b0c53f9a424debadd90d5d926475df, type: 2}
+    count: 2
+  - card: {fileID: 11400000, guid: 2f5a28723db649a1af0027fb6bb9aaa1, type: 2}
+    count: 2

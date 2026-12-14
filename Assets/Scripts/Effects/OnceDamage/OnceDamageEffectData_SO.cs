@@ -1,37 +1,15 @@
-using System;
-using Mysterious_Cards.Cards;
 using UnityEngine;
 
-namespace  Mysterious_Cards.Effects
+namespace Mysterious_Cards.Effects
 {
+    [CreateAssetMenu(fileName = "New Damage", menuName = "Mysterious_Cards/Effects/OnceDamage")]
     public class OnceDamageEffectData_SO : EffectData_SO
     {
-        public override void Create(PlayerCombatData pFrom, PlayerCombatData pTarget, CardData_SO cFrom, CardData_SO cTarget)
+        [SerializeField, Min(0)] private int amount;
+
+        public override EffectDefinition Build(int targetIndex)
         {
-            
-        }
-
-        public override void Execute()
-        {
-            
-        }
-
-        public override void Stop()
-        {
-            
-        }
-    }
-
-    public class OnceDamageEffectDefinition : EffectDefinition
-    {
-        public int Amount { get; }
-
-        public OnceDamageEffectDefinition(int amount)
-        {
-            if (amount < 0)
-                throw new ArgumentOutOfRangeException(nameof(amount));
-
-            Amount = amount;
+            return new OnceDamageEffectDefinition(amount, targetIndex);
         }
     }
 }

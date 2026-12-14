@@ -38,6 +38,918 @@ MonoBehaviour:
     m_Localized: Grade 0
     m_Metadata:
       m_Items: []
+  - m_Id: 1800000000000
+    m_Localized: "Guard"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000001
+    m_Localized: "Scout"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000002
+    m_Localized: "Adept"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000003
+    m_Localized: "Ward"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000004
+    m_Localized: "Melee \u00b7 Front row"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000005
+    m_Localized: "Melee \u00b7 Front row"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000006
+    m_Localized: "Ranged \u00b7 Back row"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000007
+    m_Localized: "Give an ally +3 armor"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000008
+    m_Localized: "Reserve"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000009
+    m_Localized: "Shared"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000010
+    m_Localized: "ATK"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000011
+    m_Localized: "ARM"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000012
+    m_Localized: "HP"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000013
+    m_Localized: "Mysterious Cards"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000014
+    m_Localized: "COMBAT TEST"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000015
+    m_Localized: "Turn"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000016
+    m_Localized: "Gold"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000017
+    m_Localized: "Spirit"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000018
+    m_Localized: "Reset"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000019
+    m_Localized: "End turn"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000020
+    m_Localized: "Select a unit to inspect its actions"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000021
+    m_Localized: "Choose an action or drag a card"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000022
+    m_Localized: "Pick a highlighted destination"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000023
+    m_Localized: "Choose an enemy"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000024
+    m_Localized: "Choose an ally"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000025
+    m_Localized: "Confirm to resolve or cancel to reselect"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000026
+    m_Localized: "Test cards"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000027
+    m_Localized: "Drag to a lit tile and release"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000028
+    m_Localized: "Move"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000029
+    m_Localized: "Melee"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000030
+    m_Localized: "Ranged"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000031
+    m_Localized: "Range"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000032
+    m_Localized: "Stride"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000033
+    m_Localized: "Moves"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000034
+    m_Localized: "Attacks"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000035
+    m_Localized: "Health"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000036
+    m_Localized: "Neutral"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000037
+    m_Localized: "Action log"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000038
+    m_Localized: "Confirm"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000039
+    m_Localized: "Cancel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000040
+    m_Localized: "Rebind"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000041
+    m_Localized: "Skip FX"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000042
+    m_Localized: "Sleeping"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000043
+    m_Localized: "Opponent"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000044
+    m_Localized: "Ready"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000045
+    m_Localized: "First ally"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000046
+    m_Localized: "No status"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000047
+    m_Localized: "Exhausted"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000048
+    m_Localized: "Mark"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000049
+    m_Localized: "Brand"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000050
+    m_Localized: "Cleanse"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000051
+    m_Localized: "Siphon"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000052
+    m_Localized: "Heal"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000053
+    m_Localized: "#{0} \u00b7 {1} turns"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000054
+    m_Localized: "Free"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000057
+    m_Localized: "Turn start"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000058
+    m_Localized: "Cell"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000059
+    m_Localized: "turns"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000060
+    m_Localized: "Strip"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000061
+    m_Localized: "Modifier"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000062
+    m_Localized: "Actions refresh on your next turn"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000063
+    m_Localized: "No legal targets available"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000064
+    m_Localized: "Not your turn"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000065
+    m_Localized: "Source is off the board"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000066
+    m_Localized: "Select one of your own units"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000067
+    m_Localized: "Sleeping until your next turn"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000070
+    m_Localized: "No moves left"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000071
+    m_Localized: "No attacks left"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000072
+    m_Localized: "No path to this cell"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000073
+    m_Localized: "Outside the board"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000074
+    m_Localized: "Path or destination occupied"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000075
+    m_Localized: "Out of range"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000076
+    m_Localized: "Not on a straight or diagonal ray"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000077
+    m_Localized: "Enemy blocks the ray"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000078
+    m_Localized: "Choose a valid unit"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000079
+    m_Localized: "An ally is required"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000080
+    m_Localized: "An enemy is required"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000081
+    m_Localized: "More targets needed"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000082
+    m_Localized: "Unknown active ability"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000083
+    m_Localized: "Unknown card"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000084
+    m_Localized: "Not enough gold"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000085
+    m_Localized: "Not enough spirit"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000086
+    m_Localized: "Unit capacity reached"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000087
+    m_Localized: "Wrong deployment row"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000088
+    m_Localized: "Still resolving"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000089
+    m_Localized: "Trigger limit reached. Reset required"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000090
+    m_Localized: "Turn started"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000091
+    m_Localized: "Played"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000092
+    m_Localized: "Entered"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000093
+    m_Localized: "Moved"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000094
+    m_Localized: "Melee"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000095
+    m_Localized: "Counter"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000096
+    m_Localized: "Activate"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000097
+    m_Localized: "Trigger"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000098
+    m_Localized: "Damage"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000099
+    m_Localized: "Heal"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000100
+    m_Localized: "Armor"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000101
+    m_Localized: "Marked"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000102
+    m_Localized: "Cleansed"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000103
+    m_Localized: "Expired"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000104
+    m_Localized: "Modified"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000105
+    m_Localized: "Died"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000106
+    m_Localized: "Skipped invalid target"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000107
+    m_Localized: "Pathway"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000108
+    m_Localized: "Remove all marks"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000200
+    m_Localized: "Hand (preview)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000201
+    m_Localized: "Switch map"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000202
+    m_Localized: "Reload UI"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000203
+    m_Localized: "Dusk Court"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000204
+    m_Localized: "Jade Court"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000205
+    m_Localized: "Test cards"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000300
+    m_Localized: "Move or attack"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000301
+    m_Localized: "Basic attack"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000302
+    m_Localized: "Hover to preview, click to act"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000303
+    m_Localized: "Jade \u00b7 move    Coral \u00b7 attack"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000304
+    m_Localized: "Click to move here"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000305
+    m_Localized: "Click enemy to engage"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000306
+    m_Localized: "Choose a basic attack or ability"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000307
+    m_Localized: "Basic attack follows the path. Skills cast here."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000310
+    m_Localized: "Move / drag to attack"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000311
+    m_Localized: "Drag your unit to a target"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000312
+    m_Localized: "Click or drag to move. Drag to attack."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000313
+    m_Localized: "Release here to cancel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000314
+    m_Localized: "Release to move here"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000315
+    m_Localized: "Release to engage"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000316
+    m_Localized: "Click to inspect. Drag your unit to attack."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000317
+    m_Localized: "Click target to cast"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000318
+    m_Localized: "Click to pick target"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000320
+    m_Localized: "Can move"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000321
+    m_Localized: "Can attack"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000322
+    m_Localized: "Shift to inspect"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000323
+    m_Localized: "Drag to attack"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000324
+    m_Localized: "Choose an active skill"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000330
+    m_Localized: "Hero"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000331
+    m_Localized: "P{0} wins"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000332
+    m_Localized: "Draw"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000333
+    m_Localized: "Play again"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000334
+    m_Localized: "View board"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000335
+    m_Localized: "View result"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000336
+    m_Localized: "Match over"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000337
+    m_Localized: "P{0} hero defeated"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000338
+    m_Localized: "Both heroes fell together"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000339
+    m_Localized: "Sequence {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000340
+    m_Localized: "Defeat the enemy hero to win"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000341
+    m_Localized: "The match is over"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000342
+    m_Localized: "Match over"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000343
+    m_Localized: "Defeat the enemy hero"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000344
+    m_Localized: "Hero health"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000350
+    m_Localized: "Enter battle"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000351
+    m_Localized: "Withdraw hero"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000352
+    m_Localized: "Return"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000353
+    m_Localized: "First entry"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000354
+    m_Localized: "Uses all hero actions this turn"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000355
+    m_Localized: "Own back row only"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000356
+    m_Localized: "No space in your back row"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000357
+    m_Localized: "Return square occupied"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000358
+    m_Localized: "Choose a highlighted back-row tile"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000359
+    m_Localized: "Choose any empty tile in your back row for the first entry."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000360
+    m_Localized: "Withdraw from your back row before acting. Return is only possible on the same tile."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000361
+    m_Localized: "Return to the marked tile only. Any unit on it blocks your return."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000362
+    m_Localized: "All seven columns share one hero. Range and blocking apply per column. No counterattacks."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000363
+    m_Localized: "Hero in reserve"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000364
+    m_Localized: "Click a crown in your row to select your hero"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000365
+    m_Localized: "Enter battle before acting"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000366
+    m_Localized: "Hero already acted this turn"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000367
+    m_Localized: "Withdrew"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000368
+    m_Localized: "Entered battle"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000380
+    m_Localized: "Hand"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000381
+    m_Localized: "Deck"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000382
+    m_Localized: "NEW"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000383
+    m_Localized: "No cards in hand\nDraw on your next turn"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000384
+    m_Localized: "No cards left\nYour next draw causes fatigue"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000385
+    m_Localized: "No free tile in the deployment row"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000386
+    m_Localized: "Drag a card or deploy your hero"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000387
+    m_Localized: "Card is not in your hand"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000388
+    m_Localized: "Gained"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000389
+    m_Localized: "Drew"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000390
+    m_Localized: "Hand full, discarded"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000391
+    m_Localized: "Deck empty"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000392
+    m_Localized: "Fatigue"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000393
+    m_Localized: "Empty deck \u00b7 Next draw costs HP"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000394
+    m_Localized: "Release to deploy here"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000395
+    m_Localized: "Release to cast"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000396
+    m_Localized: "Release to select first target"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000397
+    m_Localized: "Drag onto an ally or allied hero"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000398
+    m_Localized: "Drag onto an enemy or enemy hero"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000399
+    m_Localized: "Drag onto any battlefield tile"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000400
+    m_Localized: "Drag onto a ready ally on the board"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000401
+    m_Localized: "Release to pick caster, then aim"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000402
+    m_Localized: "Range"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000403
+    m_Localized: "No eligible caster"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000404
+    m_Localized: "Release to cast from this unit"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000405
+    m_Localized: "Starveil"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000406
+    m_Localized: "Drop on board\nFirst ally +2 armor"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000407
+    m_Localized: "Twin Pact"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000408
+    m_Localized: "Drag to foe \u00b7 3 damage\nPick ally \u00b7 +2 armor"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000409
+    m_Localized: "Conduit"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000410
+    m_Localized: "Drag to caster \u00b7 Range 4\nPick foe \u00b7 3 damage"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000420
+    m_Localized: "Abilities"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000421
+    m_Localized: "No abilities"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000422
+    m_Localized: "Self"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000423
+    m_Localized: "Ally"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000424
+    m_Localized: "Enemy"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000425
+    m_Localized: "Until removed"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000426
+    m_Localized: "#{0} \u00b7 1 turn"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000427
+    m_Localized: "Status"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000430
+    m_Localized: "Choose an ability"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000431
+    m_Localized: "Scroll, drag sideways or use the arrows"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000432
+    m_Localized: "Battle log"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000433
+    m_Localized: "No actions yet"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000434
+    m_Localized: "Attacked"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000435
+    m_Localized: "Cast"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000436
+    m_Localized: "Scroll for history"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000437
+    m_Localized: "Drag portrait to back rank"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000438
+    m_Localized: "Drag to the original tile"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000439
+    m_Localized: "Release to enter"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000440
+    m_Localized: "Release to withdraw"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000441
+    m_Localized: "Drag from back rank to reserve"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000442
+    m_Localized: "Drag to move or attack"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000443
+    m_Localized: "Click unit for abilities"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000444
+    m_Localized: "Drag a card or portrait"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000445
+    m_Localized: "Deselect, then right-click"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000446
+    m_Localized: "Click to move or attack"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000447
+    m_Localized: "Right-click for abilities"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000448
+    m_Localized: "Click to attack"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000449
+    m_Localized: "WASD plan · Space confirm"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000450
+    m_Localized: "Space go · Reverse to undo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000451
+    m_Localized: "Reverse to undo · RMB cancel"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

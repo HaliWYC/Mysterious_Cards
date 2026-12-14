@@ -1,0 +1,243 @@
+Mysterious Cards · 2026-12-13 · CombatControlsChecks and CombatPlayChecks · local Apple Silicon build
+
+macOS Player · 1440x900 · 1168 assertions, selected results below
+PASS only the two deployments appear in the journal while Conduit is still targeting
+PASS journal entry 3 records channel once with the acting side, caster and targets in slot order
+PASS journal entry 4 records pact once with the acting side, caster and targets in slot order
+PASS journal entry 5 records aegis once with the acting side, caster and targets in slot order
+PASS journal entry 6 records channel once with the acting side, caster and targets in slot order
+PASS idle journal displays icons alone
+JournalIcons 1440x900
+PASS hovering a played spell is read-only
+JournalSpell 1440x900
+PASS multiple targets remain in the hovered spell record
+JournalTargets 1440x900
+PASS a new match clears the journal and a blocked cast adds no record
+PASS a canceled automatic spell leaves the journal empty
+PASS journal entry 1 records ward once with the acting side, caster and targets in slot order
+PASS an invalid second target and cancellation create no journal entry
+PASS right click shows only the active skills of #2 and hides the old inspector
+PASS right click shows only the active skills of #1 and hides the old inspector
+PASS P2 left click selects the scout for WASD
+PASS P2 WASD cannot enter an allied square
+PASS P2 simultaneous W+D plans one diagonal step toward screen right
+PASS P2 opposite diagonal undoes the first step
+PASS P2 W points up from the current camera
+PASS P2 right click clears the planned route and Space cannot replay it
+PASS P2 consecutive W then D preserves the exact two-step route
+PASS P2 an over-range key cannot replace the valid route
+PASS P2 reversing D removes only the last step
+PASS P2 keyboard preview stays free under a stationary pointer
+KeyboardPath 1440x900
+PASS P2 Space commits the keyboard path as one movement without a journal entry
+PASS P2 another Space cannot repeat the move or submit a HUD button
+PASS P1 left click selects the scout for WASD
+PASS P1 WASD cannot enter an allied square
+PASS P1 simultaneous W+D plans one diagonal step toward screen right
+PASS P1 opposite diagonal undoes the first step
+PASS P1 W points up from the current camera
+PASS P1 right click clears the planned route and Space cannot replay it
+PASS P1 consecutive W then D preserves the exact two-step route
+PASS P1 an over-range key cannot replace the valid route
+PASS P1 reversing D removes only the last step
+PASS P1 keyboard preview stays free under a stationary pointer
+KeyboardPathP1 1440x900
+PASS P1 Space commits the keyboard path as one movement without a journal entry
+PASS P1 another Space cannot repeat the move or submit a HUD button
+PASS left click selects a passive unit without moving
+ClickMove 1440x900
+PASS second left click moves to the previewed empty tile once
+PASS left click on a caster selects movement without opening skills
+PASS first right click over the selected caster only cancels movement
+PASS first right click cancels the current order without opening skills
+PASS drag moves on release without journal entries
+PASS clicking an enemy with no actor selected is read-only
+PASS left click previews the same approach as dragging
+ClickAttack 1440x900
+PASS right click cancels a left-click attack preview
+PASS the approach, counter and second preview do not duplicate the one attack in the journal
+PASS clicking an enemy after selecting the actor commits one approach and basic attack
+PASS C-40 right click cancels after the first target without reopening skills
+PASS chooser blocks end-turn click-through
+PASS right click exits without committing
+PASS hovering the newest ability icon leaves the current selection intact
+JournalAbility 1440x900
+PASS scrolling older actions cannot submit an order
+PASS reverse scroll returns to the latest actions
+PASS a melee icon can be inspected without changing the order
+JournalAttack 1440x900
+PASS leaving the journal hides its tooltip
+JournalHistory 1440x900
+CombatPlayChecks PASS
+
+macOS Player · 1280x720 · 1168 assertions, selected results below
+PASS only the two deployments appear in the journal while Conduit is still targeting
+PASS journal entry 3 records channel once with the acting side, caster and targets in slot order
+PASS journal entry 4 records pact once with the acting side, caster and targets in slot order
+PASS journal entry 5 records aegis once with the acting side, caster and targets in slot order
+PASS journal entry 6 records channel once with the acting side, caster and targets in slot order
+PASS idle journal displays icons alone
+JournalIcons 1280x720
+PASS hovering a played spell is read-only
+JournalSpell 1280x720
+PASS multiple targets remain in the hovered spell record
+JournalTargets 1280x720
+PASS a new match clears the journal and a blocked cast adds no record
+PASS a canceled automatic spell leaves the journal empty
+PASS journal entry 1 records ward once with the acting side, caster and targets in slot order
+PASS an invalid second target and cancellation create no journal entry
+PASS right click shows only the active skills of #2 and hides the old inspector
+PASS right click shows only the active skills of #1 and hides the old inspector
+PASS P2 left click selects the scout for WASD
+PASS P2 WASD cannot enter an allied square
+PASS P2 simultaneous W+D plans one diagonal step toward screen right
+PASS P2 opposite diagonal undoes the first step
+PASS P2 W points up from the current camera
+PASS P2 right click clears the planned route and Space cannot replay it
+PASS P2 consecutive W then D preserves the exact two-step route
+PASS P2 an over-range key cannot replace the valid route
+PASS P2 reversing D removes only the last step
+PASS P2 keyboard preview stays free under a stationary pointer
+KeyboardPath 1280x720
+PASS P2 Space commits the keyboard path as one movement without a journal entry
+PASS P2 another Space cannot repeat the move or submit a HUD button
+PASS P1 left click selects the scout for WASD
+PASS P1 WASD cannot enter an allied square
+PASS P1 simultaneous W+D plans one diagonal step toward screen right
+PASS P1 opposite diagonal undoes the first step
+PASS P1 W points up from the current camera
+PASS P1 right click clears the planned route and Space cannot replay it
+PASS P1 consecutive W then D preserves the exact two-step route
+PASS P1 an over-range key cannot replace the valid route
+PASS P1 reversing D removes only the last step
+PASS P1 keyboard preview stays free under a stationary pointer
+KeyboardPathP1 1280x720
+PASS P1 Space commits the keyboard path as one movement without a journal entry
+PASS P1 another Space cannot repeat the move or submit a HUD button
+PASS left click selects a passive unit without moving
+ClickMove 1280x720
+PASS second left click moves to the previewed empty tile once
+PASS left click on a caster selects movement without opening skills
+PASS first right click over the selected caster only cancels movement
+PASS first right click cancels the current order without opening skills
+PASS drag moves on release without journal entries
+PASS clicking an enemy with no actor selected is read-only
+PASS left click previews the same approach as dragging
+ClickAttack 1280x720
+PASS right click cancels a left-click attack preview
+PASS the approach, counter and second preview do not duplicate the one attack in the journal
+PASS clicking an enemy after selecting the actor commits one approach and basic attack
+PASS C-40 right click cancels after the first target without reopening skills
+PASS chooser blocks end-turn click-through
+PASS right click exits without committing
+PASS hovering the newest ability icon leaves the current selection intact
+JournalAbility 1280x720
+PASS scrolling older actions cannot submit an order
+PASS reverse scroll returns to the latest actions
+PASS a melee icon can be inspected without changing the order
+JournalAttack 1280x720
+PASS leaving the journal hides its tooltip
+JournalHistory 1280x720
+CombatPlayChecks PASS
+
+macOS Player · 1920x1114 · 1168 assertions, selected results below
+PASS only the two deployments appear in the journal while Conduit is still targeting
+PASS journal entry 3 records channel once with the acting side, caster and targets in slot order
+PASS journal entry 4 records pact once with the acting side, caster and targets in slot order
+PASS journal entry 5 records aegis once with the acting side, caster and targets in slot order
+PASS journal entry 6 records channel once with the acting side, caster and targets in slot order
+PASS idle journal displays icons alone
+JournalIcons 1920x1114
+PASS hovering a played spell is read-only
+JournalSpell 1920x1114
+PASS multiple targets remain in the hovered spell record
+JournalTargets 1920x1114
+PASS a new match clears the journal and a blocked cast adds no record
+PASS a canceled automatic spell leaves the journal empty
+PASS journal entry 1 records ward once with the acting side, caster and targets in slot order
+PASS an invalid second target and cancellation create no journal entry
+PASS right click shows only the active skills of #2 and hides the old inspector
+PASS right click shows only the active skills of #1 and hides the old inspector
+PASS P2 left click selects the scout for WASD
+PASS P2 WASD cannot enter an allied square
+PASS P2 simultaneous W+D plans one diagonal step toward screen right
+PASS P2 opposite diagonal undoes the first step
+PASS P2 W points up from the current camera
+PASS P2 right click clears the planned route and Space cannot replay it
+PASS P2 consecutive W then D preserves the exact two-step route
+PASS P2 an over-range key cannot replace the valid route
+PASS P2 reversing D removes only the last step
+PASS P2 keyboard preview stays free under a stationary pointer
+KeyboardPath 1920x1114
+PASS P2 Space commits the keyboard path as one movement without a journal entry
+PASS P2 another Space cannot repeat the move or submit a HUD button
+PASS P1 left click selects the scout for WASD
+PASS P1 WASD cannot enter an allied square
+PASS P1 simultaneous W+D plans one diagonal step toward screen right
+PASS P1 opposite diagonal undoes the first step
+PASS P1 W points up from the current camera
+PASS P1 right click clears the planned route and Space cannot replay it
+PASS P1 consecutive W then D preserves the exact two-step route
+PASS P1 an over-range key cannot replace the valid route
+PASS P1 reversing D removes only the last step
+PASS P1 keyboard preview stays free under a stationary pointer
+KeyboardPathP1 1920x1114
+PASS P1 Space commits the keyboard path as one movement without a journal entry
+PASS P1 another Space cannot repeat the move or submit a HUD button
+PASS left click selects a passive unit without moving
+ClickMove 1920x1114
+PASS second left click moves to the previewed empty tile once
+PASS left click on a caster selects movement without opening skills
+PASS first right click over the selected caster only cancels movement
+PASS first right click cancels the current order without opening skills
+PASS drag moves on release without journal entries
+PASS clicking an enemy with no actor selected is read-only
+PASS left click previews the same approach as dragging
+ClickAttack 1920x1114
+PASS right click cancels a left-click attack preview
+PASS the approach, counter and second preview do not duplicate the one attack in the journal
+PASS clicking an enemy after selecting the actor commits one approach and basic attack
+PASS C-40 right click cancels after the first target without reopening skills
+PASS chooser blocks end-turn click-through
+PASS right click exits without committing
+PASS hovering the newest ability icon leaves the current selection intact
+JournalAbility 1920x1114
+PASS scrolling older actions cannot submit an order
+PASS reverse scroll returns to the latest actions
+PASS a melee icon can be inspected without changing the order
+JournalAttack 1920x1114
+PASS leaving the journal hides its tooltip
+JournalHistory 1920x1114
+CombatPlayChecks PASS
+
+Diagnostics in final runs
+build3
+  0 matches for Deleting invalid font reference
+  0 matches for JobTempAlloc|older than its permitted
+  0 matches for Exception:|Shader error|warning CS|error CS
+  10 matches for ^Thread .*prematurely finalized
+  0 matches for ^Shader .*stripped from the build
+sessions3
+  0 matches for Deleting invalid font reference
+  0 matches for JobTempAlloc|older than its permitted
+  0 matches for Exception:|Shader error|warning CS|error CS
+  45 matches for ^Thread .*prematurely finalized
+  0 matches for ^Shader .*stripped from the build
+compact3
+  0 matches for Deleting invalid font reference
+  0 matches for JobTempAlloc|older than its permitted
+  0 matches for Exception:|Shader error|warning CS|error CS
+  18 matches for ^Thread .*prematurely finalized
+  4 matches for ^Shader .*stripped from the build
+normal3
+  0 matches for Deleting invalid font reference
+  0 matches for JobTempAlloc|older than its permitted
+  0 matches for Exception:|Shader error|warning CS|error CS
+  18 matches for ^Thread .*prematurely finalized
+  4 matches for ^Shader .*stripped from the build
+wide3
+  0 matches for Deleting invalid font reference
+  0 matches for JobTempAlloc|older than its permitted
+  0 matches for Exception:|Shader error|warning CS|error CS
+  18 matches for ^Thread .*prematurely finalized
+  4 matches for ^Shader .*stripped from the build

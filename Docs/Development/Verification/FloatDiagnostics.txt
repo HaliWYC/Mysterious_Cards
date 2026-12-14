@@ -1,0 +1,108 @@
+Mysterious Cards · Unity 6000.6.0f1 · macOS Apple Silicon · 2026-12-13
+在工程副本启动带图形界面的编辑器，进 Play、重载 UI、退出 Play、连续两次请求脚本重载。
+两组均用临时 ReloadProbe，通过 SessionState 跨域记录。探针未加入工程或交付构建。
+最初的旧版探针在项目索引时出现一次 SearchDatabase 越界异常，第二次重载后退出回调未生效，已结束该副本进程。
+下列对照均等待界面加载后再启动，使用同一轮询探针，正常退出。
+
+IMGUI 使用旧版动态字体路径
+ReloadProbe BEGIN
+ReloadProbe Play
+ReloadProbe ReloadUI 30 回合  01    P2
+ReloadProbe exit Play 82 回合  01    P2
+ReloadProbe requesting assembly reload 1
+ReloadProbe after assembly reload 1
+UnityEditor.EditorAssemblies:ProcessInitializeOnLoadMethodAttributes ()
+Deleting invalid font reference.
+UnityEngine.TextCore.Text.TextSettings:InitializeFontReferenceLookup ()
+UnityEngine.TextCore.Text.TextSettings:UsePersistedCaches (System.Collections.Generic.List`1<UnityEngine.TextCore.Text.TextSettings/FontReferenceMap>,System.Collections.Generic.List`1<UnityEngine.TextCore.Text.FontAsset>,System.Collections.Generic.List`1<UnityEngine.TextCore.Text.FontAsset>)
+UnityEditor.EditorTextSettings:InitializeDefaultTextSettings ()
+UnityEditor.EditorAssemblies:ProcessInitializeOnLoadMethodAttributes ()
+Deleting invalid font reference.
+UnityEngine.TextCore.Text.TextSettings:InitializeFontReferenceLookup ()
+UnityEngine.TextCore.Text.TextSettings:UsePersistedCaches (System.Collections.Generic.List`1<UnityEngine.TextCore.Text.TextSettings/FontReferenceMap>,System.Collections.Generic.List`1<UnityEngine.TextCore.Text.FontAsset>,System.Collections.Generic.List`1<UnityEngine.TextCore.Text.FontAsset>)
+UnityEditor.EditorTextSettings:InitializeDefaultTextSettings ()
+UnityEditor.EditorAssemblies:ProcessInitializeOnLoadMethodAttributes ()
+ReloadProbe requesting assembly reload 2
+ReloadProbe after assembly reload 2
+UnityEditor.EditorAssemblies:ProcessInitializeOnLoadMethodAttributes ()
+ReloadProbe PASS
+字体警告 2 条，进程退出码 0。
+
+最终交付版本，IMGUI 使用编辑器皮肤字体，费用用内置数字字体
+ReloadProbe BEGIN
+ReloadProbe Play
+ReloadProbe ReloadUI 30 回合  01    P2
+ReloadProbe exit Play 82 回合  01    P2
+ReloadProbe requesting assembly reload 1
+ReloadProbe after assembly reload 1
+UnityEditor.EditorAssemblies:ProcessInitializeOnLoadMethodAttributes ()
+ReloadProbe requesting assembly reload 2
+ReloadProbe after assembly reload 2
+UnityEditor.EditorAssemblies:ProcessInitializeOnLoadMethodAttributes ()
+ReloadProbe PASS
+字体警告 0 条，进程退出码 0。
+
+构建与回归均启用 -diag-job-temp-memory-leak-validation。下列为逐日志匹配条数。
+log               font  JobTempAlloc  age>4  Exception  shaderError  URPstrip  threadExit
+ReloadAligned        0             0      0          0            0         0          23
+build3               0             0      0          0            0         0           9
+sessions3            0             0      0          0            0         0          36
+normal3              0             0      0          0            0         4          18
+compact3             0             0      0          0            0         4          18
+wide3                0             0      0          0            0         4          18
+
+macOS Player 使用虚拟指针。按下期间检查合法格、浮牌位移和费用，取消后两项保留，第二次拖动松手后各扣一次。
+字形中心按金色菱形或青色圆形内部像素外接框计算，不含边线。单轴容许偏移 max(1.5 像素, UI 缩放倍率)。
+
+PASS all 10 hand cards show centered gold and spirit digits at their upper corners, lift 0, dragging False
+PASS all 10 hand cards show centered gold and spirit digits at their upper corners, lift 48, dragging False
+PASS only the cloned adept costs both two gold and three spirit on deployment
+PASS all 6 hand cards show centered gold and spirit digits at their upper corners, lift 0, dragging False
+DualCostHand 1440x900
+PASS previewing a dual-cost unit reserves neither resource
+PASS all 6 hand cards show centered gold and spirit digits at their upper corners, lift 0, dragging True
+DualCostDrag 1440x900
+PASS canceling clears both previews without spending gold or spirit
+PASS release pays both costs once and the deployed unit shows only attack, armor and health
+DualCostOnBoard 1440x900
+PASS a wrong row floats the scout without a landing mark and preserves all seven front-rank highlights
+PASS moving across legal cells moves the landing mark without committing
+PASS a floating card leaves the center of the gold landing tile clear, other legal tiles stay teal
+PASS the same tile keeps its mark as the pointer moves diagonally and the floating card follows without snapping
+CombatPlayChecks PASS
+
+PASS all 10 hand cards show centered gold and spirit digits at their upper corners, lift 0, dragging False
+PASS all 10 hand cards show centered gold and spirit digits at their upper corners, lift 48, dragging False
+PASS only the cloned adept costs both two gold and three spirit on deployment
+PASS all 6 hand cards show centered gold and spirit digits at their upper corners, lift 0, dragging False
+DualCostHand 1280x720
+PASS previewing a dual-cost unit reserves neither resource
+PASS all 6 hand cards show centered gold and spirit digits at their upper corners, lift 0, dragging True
+DualCostDrag 1280x720
+PASS canceling clears both previews without spending gold or spirit
+PASS release pays both costs once and the deployed unit shows only attack, armor and health
+DualCostOnBoard 1280x720
+PASS a wrong row floats the scout without a landing mark and preserves all seven front-rank highlights
+PASS moving across legal cells moves the landing mark without committing
+PASS a floating card leaves the center of the gold landing tile clear, other legal tiles stay teal
+PASS the same tile keeps its mark as the pointer moves diagonally and the floating card follows without snapping
+CombatPlayChecks PASS
+
+PASS all 10 hand cards show centered gold and spirit digits at their upper corners, lift 0, dragging False
+PASS all 10 hand cards show centered gold and spirit digits at their upper corners, lift 48, dragging False
+PASS only the cloned adept costs both two gold and three spirit on deployment
+PASS all 6 hand cards show centered gold and spirit digits at their upper corners, lift 0, dragging False
+DualCostHand 1920x1114
+PASS previewing a dual-cost unit reserves neither resource
+PASS all 6 hand cards show centered gold and spirit digits at their upper corners, lift 0, dragging True
+DualCostDrag 1920x1114
+PASS canceling clears both previews without spending gold or spirit
+PASS release pays both costs once and the deployed unit shows only attack, armor and health
+DualCostOnBoard 1920x1114
+PASS a wrong row floats the scout without a landing mark and preserves all seven front-rank highlights
+PASS moving across legal cells moves the landing mark without committing
+PASS a floating card leaves the center of the gold landing tile clear, other legal tiles stay teal
+PASS the same tile keeps its mark as the pointer moves diagonally and the floating card follows without snapping
+CombatPlayChecks PASS
+
+上面的记录覆盖受测窗口与操作序列。未对原窗口清除缓存，未隐藏任何警告。

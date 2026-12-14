@@ -1,0 +1,58 @@
+Mysterious_Cards · 2026-12-13 · macOS arm64 · Unity 6000.6.0f1
+World-space cards · signed local test build · -diag-job-temp-memory-leak-validation
+
+build2 · CombatSceneChecks PASS · 5 个场景 · 2 位英雄，2 副牌，7 种卡，6 张语言表。, Build Finished, Result: Success.
+  JobTempAlloc = 0
+  older than its permitted = 0
+  ^Internal: = 0
+  Exception: = 0
+  Shader error = 0
+  error CS = 0
+  ^Thread .*prematurely finalized = 11
+  ^Shader .*stripped from the build = 0
+
+sessions2 · CombatSessionChecks PASS 6 starts x 2 sessions; 12 map switches, 12 UI reloads, 12 edit state restores
+  JobTempAlloc = 0
+  older than its permitted = 0
+  ^Internal: = 0
+  Exception: = 0
+  Shader error = 0
+  error CS = 0
+  ^Thread .*prematurely finalized = 45
+  ^Shader .*stripped from the build = 0
+
+normal2 · DeckOpening 1440x900, CombatPlayChecks PASS
+  JobTempAlloc = 0
+  older than its permitted = 0
+  ^Internal: = 0
+  Exception: = 0
+  Shader error = 0
+  error CS = 0
+  ^Thread .*prematurely finalized = 18
+  ^Shader .*stripped from the build = 4
+
+compact2 · DeckOpening 1280x720, CombatPlayChecks PASS
+  JobTempAlloc = 0
+  older than its permitted = 0
+  ^Internal: = 0
+  Exception: = 0
+  Shader error = 0
+  error CS = 0
+  ^Thread .*prematurely finalized = 18
+  ^Shader .*stripped from the build = 4
+
+wide2 · DeckOpening 1920x1114, CombatPlayChecks PASS
+  JobTempAlloc = 0
+  older than its permitted = 0
+  ^Internal: = 0
+  Exception: = 0
+  Shader error = 0
+  error CS = 0
+  ^Thread .*prematurely finalized = 18
+  ^Shader .*stripped from the build = 4
+
+Shader 'Hidden/Universal Render Pipeline/BokehDepthOfField' is not supported or has been stripped from the build (in 'DepthOfFieldBokehPostProcessPass'). PostProcessing render passes will not execute.
+Shader 'Hidden/Universal Render Pipeline/GaussianDepthOfField' is not supported or has been stripped from the build (in 'DepthOfFieldGaussianPostProcessPass'). PostProcessing render passes will not execute.
+Shader 'Hidden/Universal Render Pipeline/PaniniProjection' is not supported or has been stripped from the build (in 'PaniniProjectionPostProcessPass'). PostProcessing render passes will not execute.
+
+No allocator warnings in this run. Shutdown thread messages and warnings about stripped post-processing shaders remain. No claim of a fix for the earlier editor incident.

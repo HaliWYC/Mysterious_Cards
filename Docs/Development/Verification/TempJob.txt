@@ -1,0 +1,91 @@
+Mysterious_Cards · 2026-12-13 · Unity 6000.6.0f1 · macOS arm64 / Metal
+TempJob diagnostic, two warning families only. No log filtering in the project.
+Old log: complete editor session through 19:21, including earlier play sessions.
+Counts refer to log lines, not individual leaks or the Console counters in the screenshots.
+Original editor log (first 8470 lines) · JobTempAlloc 23 · late release 1416
+Example message: Internal: JobTempAlloc has allocations that are more than the maximum lifespan of 4 frames old - this is not allowed and likely a leak
+Example release: Internal: deleting an allocation that is older than its permitted lifetime of 4 frames (age = 9)
+Release frame ages [5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+Release trace excerpt: Unity.Collections.NativeArrayDisposeJob:Execute ()
+
+Fresh Unity processes, -diag-job-temp-memory-leak-validation
+full: ten units, 3200 steps, offscreen target, 16 map and 16 UI reloads.
+window: ten units, 600 steps in a visible Editor, 3 map and 3 UI reloads, runInBackground in test only.
+GPU Resident Drawer created counts include changes between Edit and Play.
+finalOff: 3200 steps again after switching to the shared UI material.
+Initial longer window probes hit a time limit. Only completed pairs are used in comparisons.
+guiOn · JobTempAlloc 0 · late release 0
+  JobTempMemoryLeakValidation: True
+  GPU Resident Drawer created: 2
+  VigilProbe device=Metal quality=0 main=Main Camera pipeline=PC_RPAsset (UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset) units=10
+  VigilProbe step=1600 rendered=1632 frame=1635
+  TIMEOUT 100 s · excluded
+activeOn · JobTempAlloc 0 · late release 0
+  JobTempMemoryLeakValidation: True
+  GPU Resident Drawer created: 2
+  VigilProbe device=Metal quality=0 main=Main Camera pipeline=PC_RPAsset (UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset) units=10
+  VigilProbe step=800 rendered=629 frame=818
+  TIMEOUT 100 s · excluded
+fullOn · JobTempAlloc 0 · late release 0
+  JobTempMemoryLeakValidation: True
+  GPU Resident Drawer created: 1
+  VigilProbe device=Metal quality=0 main=Main Camera pipeline=PC_RPAsset (UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset) units=10
+  VigilProbe step=3200 rendered=2470 frame=3297
+  VigilProbe PASS rendered=2470 steps=3200
+fullOff · JobTempAlloc 0 · late release 0
+  JobTempMemoryLeakValidation: True
+  GPU Resident Drawer created: 0
+  VigilProbe device=Metal quality=0 main=Main Camera pipeline=PC_RPAsset (UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset) units=10
+  VigilProbe step=3200 rendered=2470 frame=3283
+  VigilProbe PASS rendered=2470 steps=3200
+windowOn · JobTempAlloc 0 · late release 0
+  JobTempMemoryLeakValidation: True
+  GPU Resident Drawer created: 3
+  VigilProbe device=Metal quality=0 main=Main Camera pipeline=PC_RPAsset (UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset) units=10
+  VigilProbe step=600 rendered=477 frame=618
+  VigilProbe PASS rendered=480 steps=600
+windowOff · JobTempAlloc 0 · late release 0
+  JobTempMemoryLeakValidation: True
+  GPU Resident Drawer created: 0
+  VigilProbe device=Metal quality=0 main=Main Camera pipeline=PC_RPAsset (UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset) units=10
+  VigilProbe step=600 rendered=476 frame=616
+  VigilProbe PASS rendered=478 steps=600
+finalOff · JobTempAlloc 0 · late release 0
+  JobTempMemoryLeakValidation: True
+  GPU Resident Drawer created: 0
+  VigilProbe device=Metal quality=0 main=Main Camera pipeline=PC_RPAsset (UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset) units=10
+  VigilProbe step=3200 rendered=2470 frame=3495
+  VigilProbe PASS rendered=2470 steps=3200
+build3 · JobTempAlloc 0 · late release 0
+  JobTempMemoryLeakValidation: True
+  CombatSceneChecks PASS · 5 个场景 · 2 位英雄，2 副牌，7 种卡，6 张语言表。
+  Build Finished, Result: Success.
+sessions3 · JobTempAlloc 0 · late release 0
+  JobTempMemoryLeakValidation: True
+  CombatSessionChecks PASS 6 starts x 2 sessions; 12 map switches, 12 UI reloads, 12 edit state restores
+normal3 · JobTempAlloc 0 · late release 0
+  DeckOpening 1440x900
+  CombatPlayChecks PASS
+  Player flag requested. The standalone log has no explicit diagnostic status line.
+compact3 · JobTempAlloc 0 · late release 0
+  DeckOpening 1280x720
+  CombatPlayChecks PASS
+  Player flag requested. The standalone log has no explicit diagnostic status line.
+wide3 · JobTempAlloc 0 · late release 0
+  DeckOpening 1920x1114
+  CombatPlayChecks PASS
+  Player flag requested. The standalone log has no explicit diagnostic status line.
+
+Neither completed comparison reproduced the original warnings. No remaining-allocation messages in the completed regular runs. Allocation source unconfirmed.
+Changing PC_RPAsset to disable GPU Resident Drawer is a reversible precaution.
+The diagnostic launcher leaves editor warnings enabled and does not edit settings.
+Player shader stripping messages are listed separately in Unity.txt.
+Independent abnormal-exit exercise (excluded from normal checks)
+tint: temporary rendering probe interrupted on the assertion 'moving across legal cells is still a preview'. Rerunning the same build and all release controls passed.
+failure, failure3 (signed release), failure4 (temporary build awaiting UnloadUnusedAssets): a directory occupies the expected HandSelection.png path during a drag. Intentional file write error. Exit code 1 is expected.
+tint · assertion failed · JobTempAlloc over-age 0 · late release 0 · allocations remaining on exit 1
+tint2 · passed · JobTempAlloc over-age 0 · late release 0 · allocations remaining on exit 0
+failure · write rejected · JobTempAlloc over-age 0 · late release 0 · allocations remaining on exit 1
+failure3 · write rejected · JobTempAlloc over-age 0 · late release 0 · allocations remaining on exit 1
+failure4 · write rejected · JobTempAlloc over-age 0 · late release 0 · allocations remaining on exit 1
+The shutdown diagnostic follows CodeReloadManager destruction and differs from the original 4-frame warnings. Allocation source unknown.

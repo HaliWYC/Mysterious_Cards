@@ -1,0 +1,42 @@
+TaiXuDaoCangLu · 6000.4.8f1 · Editor OpenScene / Inspector
+[REF] Boot roots=1 objects=1 missing=0
+[REF] Boot/StartGame  StartGame(Assets/Scenes/Persistent.unityAssets/Scenes/UI.unity)
+[REF] Persistent roots=17 objects=18 missing=0
+[REF] Persistent/Main Camera
+[REF] Persistent/CinemachineCamera  SwitchBounds()
+[REF] Persistent/#Manager
+[REF] Persistent/GameManager  GameManager(gameCamera=CinemachineCamera Player=Player )
+[REF] Persistent/CharacterManager  CharacterManager(characterTemplateData=CharacterTemplateData )
+[REF] Persistent/CharacterJingjieManager  CharacterJingjieManager(JingjieTextAsset=境界 )
+[REF] Persistent/TimeManager  TimeManager()
+[REF] Persistent/CursorManger  CursorManager()
+[REF] Persistent/GridMapManager  GridMapManager(data=Forest data=House )
+[REF] Persistent/TransitionManager  TransitionManager(Assets/Scenes/Forest.unity)
+[REF] Persistent/CombatManager  CombatManager() AStar() AStarTest(displayTile=Seletion )
+[REF] Persistent/CombatGridManager  CombatGridManager(TileBase=Seletion TileBase=Confirmation TileBase=FaShuSelection TileBase=FaShuConfirmation )
+[REF] Persistent/FaShuManager  FaShuManager(FaShuDataList=FaShuDataList )
+[REF] Persistent/InventoryManager  InventoryManager(itemDetailList=ItemDetailList )
+[REF] Persistent/PoolTool  PoolTool(FaShuDerivativePrefab=FaShuDerivativePrefab )
+[REF] UI roots=3 objects=376 missing=0
+[REF] UI/@Main Canvas  canvas ScaleWithScreenSize (3840.00, 2160.00)
+[REF] UI/EventSystem
+[REF] UI/Fade Canvas  canvas ScaleWithScreenSize (3840.00, 1920.00)
+[REF] Forest roots=6 objects=32 missing=0
+[REF] Forest/@Grid Tilemap/GridProperty/Obstacle  GridMap(mapData=Forest )
+[REF] Forest/CharacterGenerator  CharacterGenerator(SceneData=Forest )
+[REF] Forest/TeleportToHouse  Teleport(sceneToGo=House )
+[REF] House roots=4 objects=27 missing=0
+[REF] House/CharacterGenerator  CharacterGenerator(SceneData=House )
+[REF] House/TeleportToForest  Teleport(sceneToGo=Forest )
+[REF] Template roots=1 objects=24 missing=0
+
+Play · active | loaded · transitions invoked via the project teleport event
+[FLOW] Persistent | Persistent UI
+[FLOW] Forest | Persistent UI Forest
+[FLOW] teleport event House
+[FLOW] Persistent | Persistent UI
+[FLOW] House | Persistent UI House
+[FLOW] teleport event Forest
+[FLOW] Persistent | Persistent UI
+[FLOW] Forest | Persistent UI Forest
+[FLOW] END phase=3

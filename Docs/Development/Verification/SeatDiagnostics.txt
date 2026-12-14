@@ -1,0 +1,23 @@
+Mysterious Cards · 2026-12-13 · 6000.6.0f1 · macOS Apple Silicon
+Unity Editor and Player tests used -diag-job-temp-memory-leak-validation.
+Counts are matching log lines, including shutdown. No warnings were filtered during the run.
+
+Menu input test hit Reload UI (aborted) | JobTempAlloc 1 | >4 frame release 0 | shutdown thread 18 | exceptions 2 | shader errors 0
+Background hover check (aborted) | JobTempAlloc 1 | >4 frame release 0 | shutdown thread 15 | exceptions 1 | shader errors 0
+Skill click check (aborted) | JobTempAlloc 1 | >4 frame release 0 | shutdown thread 18 | exceptions 1 | shader errors 0
+Same build, skill click retry (passed) | JobTempAlloc 0 | >4 frame release 0 | shutdown thread 18 | exceptions 0 | shader errors 0
+Court shader missing Color.hlsl, startup aborted | JobTempAlloc 1 | >4 frame release 0 | shutdown thread 18 | exceptions 2 | shader errors 0
+Final build | JobTempAlloc 0 | >4 frame release 0 | shutdown thread 19 | exceptions 0 | shader errors 0
+Final Editor Play sessions | JobTempAlloc 0 | >4 frame release 0 | shutdown thread 45 | exceptions 0 | shader errors 0
+Final Player 1440x900 | JobTempAlloc 0 | >4 frame release 0 | shutdown thread 18 | exceptions 0 | shader errors 0
+Signed 1280x720 | JobTempAlloc 0 | >4 frame release 0 | shutdown thread 18 | exceptions 0 | shader errors 0
+Signed 1920x1114 | JobTempAlloc 0 | >4 frame release 0 | shutdown thread 18 | exceptions 0 | shader errors 0
+Signed 1440x900 | JobTempAlloc 0 | >4 frame release 0 | shutdown thread 18 | exceptions 0 | shader errors 0
+
+Additional Player startup diagnostics
+Shader 'Hidden/Universal Render Pipeline/BokehDepthOfField' is not supported or has been stripped from the build (in 'DepthOfFieldBokehPostProcessPass'). PostProcessing render passes will not execute.
+Shader 'Hidden/Universal Render Pipeline/GaussianDepthOfField' is not supported or has been stripped from the build (in 'DepthOfFieldGaussianPostProcessPass'). PostProcessing render passes will not execute.
+Shader 'Hidden/Universal Render Pipeline/PaniniProjection' is not supported or has been stripped from the build (in 'PaniniProjectionPostProcessPass'). PostProcessing render passes will not execute.
+
+Shutdown example: Thread ... may have been prematurely finalized.
+The old allocation issue remains unconfirmed. Final editor and signed player tests all exited with status 0.

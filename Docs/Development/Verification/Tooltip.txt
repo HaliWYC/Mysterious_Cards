@@ -1,0 +1,147 @@
+macOS Player · 1440x900 · 1123 assertions
+PASS Combat · Jade Court (640.00, 360.00) P1 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Jade Court (640.00, 360.00) P2 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Jade Court (800.00, 600.00) P1 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Jade Court (800.00, 600.00) P2 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Jade Court (1440.00, 900.00) P1 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Jade Court (1440.00, 900.00) P2 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Jade Court (1920.00, 1080.00) P1 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Jade Court (1920.00, 1080.00) P2 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Jade Court (2520.00, 1080.00) P1 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Jade Court (2520.00, 1080.00) P2 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Dusk Court (640.00, 360.00) P1 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Dusk Court (640.00, 360.00) P2 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Dusk Court (800.00, 600.00) P1 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Dusk Court (800.00, 600.00) P2 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Dusk Court (1440.00, 900.00) P1 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Dusk Court (1440.00, 900.00) P2 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Dusk Court (1920.00, 1080.00) P1 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Dusk Court (1920.00, 1080.00) P2 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Dusk Court (2520.00, 1080.00) P1 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Dusk Court (2520.00, 1080.00) P2 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS hovering a new unit at 45 starts a fresh delay
+PASS delayed tooltip for unit #1 fits the screen beside its card and preserves selection and actions
+Tooltip 1440x900
+PASS hovering a new unit at 13 starts a fresh delay
+PASS delayed tooltip for unit #9 fits the screen beside its card and preserves selection and actions
+PASS moving to an empty tile immediately clears the unit tooltip
+PASS hovering a new unit at 45 starts a fresh delay
+PASS delayed tooltip for unit #1 fits the screen beside its card and preserves selection and actions
+PASS Shift replaces the tooltip with an enlarged board portrait without changing the selection
+PASS hovering a new unit at 38 starts a fresh delay
+PASS delayed tooltip for unit #5 fits the screen beside its card and preserves selection and actions
+PASS dragging the inspected unit closes its tooltip on the first drag frame
+PASS the enemy tooltip stays hidden while aiming a dragged attack
+PASS hovering a new unit at 10 starts a fresh delay
+PASS delayed tooltip for unit #2 fits the screen beside its card and preserves selection and actions
+TooltipEn 1440x900
+PASS hovering a new unit at 17 starts a fresh delay
+PASS delayed tooltip for unit #6 fits the screen beside its card and preserves selection and actions
+TooltipStatus 1440x900
+PASS hovering a new unit at 36 starts a fresh delay
+PASS delayed tooltip for unit #13 fits the screen beside its card and preserves selection and actions
+TooltipSleeping 1440x900
+PASS holding a hand card over a valid spell recipient suppresses its tooltip throughout the drag
+PASS hovering a new unit at 47 starts a fresh delay
+PASS delayed tooltip for unit #12 fits the screen beside its card and preserves selection and actions
+TooltipHero 1440x900
+CombatPlayChecks PASS
+
+macOS Player · 1280x720 · 1123 assertions
+PASS Combat · Jade Court (640.00, 360.00) P1 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Jade Court (640.00, 360.00) P2 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Jade Court (800.00, 600.00) P1 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Jade Court (800.00, 600.00) P2 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Jade Court (1440.00, 900.00) P1 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Jade Court (1440.00, 900.00) P2 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Jade Court (1920.00, 1080.00) P1 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Jade Court (1920.00, 1080.00) P2 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Jade Court (2520.00, 1080.00) P1 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Jade Court (2520.00, 1080.00) P2 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Dusk Court (640.00, 360.00) P1 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Dusk Court (640.00, 360.00) P2 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Dusk Court (800.00, 600.00) P1 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Dusk Court (800.00, 600.00) P2 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Dusk Court (1440.00, 900.00) P1 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Dusk Court (1440.00, 900.00) P2 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Dusk Court (1920.00, 1080.00) P1 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Dusk Court (1920.00, 1080.00) P2 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Dusk Court (2520.00, 1080.00) P1 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Dusk Court (2520.00, 1080.00) P2 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS hovering a new unit at 45 starts a fresh delay
+PASS delayed tooltip for unit #1 fits the screen beside its card and preserves selection and actions
+Tooltip 1280x720
+PASS hovering a new unit at 13 starts a fresh delay
+PASS delayed tooltip for unit #9 fits the screen beside its card and preserves selection and actions
+PASS moving to an empty tile immediately clears the unit tooltip
+PASS hovering a new unit at 45 starts a fresh delay
+PASS delayed tooltip for unit #1 fits the screen beside its card and preserves selection and actions
+PASS Shift replaces the tooltip with an enlarged board portrait without changing the selection
+PASS hovering a new unit at 38 starts a fresh delay
+PASS delayed tooltip for unit #5 fits the screen beside its card and preserves selection and actions
+PASS dragging the inspected unit closes its tooltip on the first drag frame
+PASS the enemy tooltip stays hidden while aiming a dragged attack
+PASS hovering a new unit at 10 starts a fresh delay
+PASS delayed tooltip for unit #2 fits the screen beside its card and preserves selection and actions
+TooltipEn 1280x720
+PASS hovering a new unit at 17 starts a fresh delay
+PASS delayed tooltip for unit #6 fits the screen beside its card and preserves selection and actions
+TooltipStatus 1280x720
+PASS hovering a new unit at 36 starts a fresh delay
+PASS delayed tooltip for unit #13 fits the screen beside its card and preserves selection and actions
+TooltipSleeping 1280x720
+PASS holding a hand card over a valid spell recipient suppresses its tooltip throughout the drag
+PASS hovering a new unit at 47 starts a fresh delay
+PASS delayed tooltip for unit #12 fits the screen beside its card and preserves selection and actions
+TooltipHero 1280x720
+CombatPlayChecks PASS
+
+macOS Player · 1920x1114 · 1123 assertions
+PASS Combat · Jade Court (640.00, 360.00) P1 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Jade Court (640.00, 360.00) P2 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Jade Court (800.00, 600.00) P1 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Jade Court (800.00, 600.00) P2 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Jade Court (1440.00, 900.00) P1 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Jade Court (1440.00, 900.00) P2 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Jade Court (1920.00, 1080.00) P1 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Jade Court (1920.00, 1080.00) P2 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Jade Court (2520.00, 1080.00) P1 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Jade Court (2520.00, 1080.00) P2 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Dusk Court (640.00, 360.00) P1 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Dusk Court (640.00, 360.00) P2 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Dusk Court (800.00, 600.00) P1 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Dusk Court (800.00, 600.00) P2 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Dusk Court (1440.00, 900.00) P1 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Dusk Court (1440.00, 900.00) P2 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Dusk Court (1920.00, 1080.00) P1 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Dusk Court (1920.00, 1080.00) P2 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Dusk Court (2520.00, 1080.00) P1 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Dusk Court (2520.00, 1080.00) P2 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS hovering a new unit at 45 starts a fresh delay
+PASS delayed tooltip for unit #1 fits the screen beside its card and preserves selection and actions
+Tooltip 1920x1114
+PASS hovering a new unit at 13 starts a fresh delay
+PASS delayed tooltip for unit #9 fits the screen beside its card and preserves selection and actions
+PASS moving to an empty tile immediately clears the unit tooltip
+PASS hovering a new unit at 45 starts a fresh delay
+PASS delayed tooltip for unit #1 fits the screen beside its card and preserves selection and actions
+PASS Shift replaces the tooltip with an enlarged board portrait without changing the selection
+PASS hovering a new unit at 38 starts a fresh delay
+PASS delayed tooltip for unit #5 fits the screen beside its card and preserves selection and actions
+PASS dragging the inspected unit closes its tooltip on the first drag frame
+PASS the enemy tooltip stays hidden while aiming a dragged attack
+PASS hovering a new unit at 10 starts a fresh delay
+PASS delayed tooltip for unit #2 fits the screen beside its card and preserves selection and actions
+TooltipEn 1920x1114
+PASS hovering a new unit at 17 starts a fresh delay
+PASS delayed tooltip for unit #6 fits the screen beside its card and preserves selection and actions
+TooltipStatus 1920x1114
+PASS hovering a new unit at 36 starts a fresh delay
+PASS delayed tooltip for unit #13 fits the screen beside its card and preserves selection and actions
+TooltipSleeping 1920x1114
+PASS holding a hand card over a valid spell recipient suppresses its tooltip throughout the drag
+PASS hovering a new unit at 47 starts a fresh delay
+PASS delayed tooltip for unit #12 fits the screen beside its card and preserves selection and actions
+TooltipHero 1920x1114
+CombatPlayChecks PASS
+

@@ -1,6 +1,4 @@
-using System;
 using System.Collections.Generic;
-using Mysterious_Cards.Ability;
 using UnityEngine;
 
 namespace Mysterious_Cards.Cards
@@ -15,13 +13,14 @@ namespace Mysterious_Cards.Cards
     
         [Header("移动范围与行动次数")]
         [SerializeField, Min(0)]
-        private int baseMovementRange = 1;
+        private int baseMovementRange = 2;
         [SerializeField, Min(0)]
         private int baseMovesPerTurn = 1;
         [SerializeField, Min(0)]
         private int baseAttacksPerTurn = 1;
         [SerializeField, Min(1)]
-        private int abilityRange;
+        private int abilityRange = 3;
+        [SerializeField] private ActionType actionType;
 
    
         [SerializeField] private List<CreatureType> creatureTypes = new();
@@ -38,6 +37,7 @@ namespace Mysterious_Cards.Cards
         public int BaseMovesPerTurn => baseMovesPerTurn;
         public int BaseAttacksPerTurn => baseAttacksPerTurn;
         public int AbilityRange => abilityRange;
+        public ActionType ActionType => actionType;
     
         // 检查这张卡是否属于指定类别。
         public bool HasCreatureType(CreatureType type)
@@ -46,68 +46,6 @@ namespace Mysterious_Cards.Cards
                 return false;
 
             return creatureTypes != null && creatureTypes.Contains(type);
-        }
-    }
-
-    [Serializable]
-    public struct UnitStatModifiers
-    {
-        public int MaxHealth;
-        public int Attack;
-
-        public int MovementRange;
-        public int MovesPerTurn;
-        public int AttacksPerTurn;
-    }
-
-    public sealed class UnitTurnState
-    {
-        public int MovesUsed { get; private set; }
-        public int AttacksUsed { get; private set; }
-        // 完整实现还记录当前所属玩家的回合编号、
-        // 是否正在自己的回合，以及开始/结束回合的方法。
-    }
-    
-    public class UnitDefinition : CardDefinition
-    {
-        public int BaseMaxHealth { get; }
-        public int BaseAttack { get; }
-        public int BaseArmor { get; }
-
-        public int BaseMovementRange { get; }
-        public int BaseMovesPerTurn { get; }
-        public int BaseAttacksPerTurn { get; }
-
-        public int BaseAbilityRange { get; }
-
-        public UnitDefinition(string cardId, int baseMaxHealth, int baseAttack, int baseArmor, int baseMovementRange,
-            int baseMovesPerTurn, int baseAttacksPerTurn,  int baseAbilityRange,
-            IEnumerable<AbilityDefinition> abilities)
-            : base(cardId, abilities)
-        {
-            if (baseMaxHealth <= 0)
-                throw new ArgumentOutOfRangeException(nameof(baseMaxHealth));
-
-            if (baseAttack < 0 ||
-                baseArmor < 0 ||
-                baseMovementRange < 0 ||
-                baseMovesPerTurn < 0 ||
-                baseAttacksPerTurn < 0 ||
-                baseAbilityRange < 0)
-            {
-                throw new ArgumentException(
-                    "基础攻击、护甲、范围和行动次数不能为负数。");
-            }
-
-            BaseMaxHealth = baseMaxHealth;
-            BaseAttack = baseAttack;
-            BaseArmor = baseArmor;
-
-            BaseMovementRange = baseMovementRange;
-            BaseMovesPerTurn = baseMovesPerTurn;
-            BaseAttacksPerTurn = baseAttacksPerTurn;
-
-            BaseAbilityRange = baseAbilityRange;
         }
     }
 }

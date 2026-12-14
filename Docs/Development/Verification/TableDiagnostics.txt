@@ -1,0 +1,12 @@
+Mysterious Cards | Unity 6000.6.0f1 | macOS arm64 | 2026-12-13
+Command-line diagnostic flag -diag-job-temp-memory-leak-validation. Counts are matching log lines, not individual allocations.
+Earlier failed test using the old caster cell | JobTempAlloc 1 | over four frames 0 | thread shutdown messages 18
+  InvalidOperationException: no unfinished target choice before opening link at 31
+  Internal: There are remaining Allocations on the JobTempAlloc. This is a leak, and will impact performance
+Final build | JobTempAlloc 0 | over four frames 0 | thread shutdown messages 11
+Final Editor sessions | JobTempAlloc 0 | over four frames 0 | thread shutdown messages 37
+Signed 1280x720 | JobTempAlloc 0 | over four frames 0 | thread shutdown messages 18
+Signed 1920x1114 | JobTempAlloc 0 | over four frames 0 | thread shutdown messages 18
+Signed 1440x900 | JobTempAlloc 0 | over four frames 0 | thread shutdown messages 18
+Final Editor and player processes exited with code 0. Thread log excerpt without the address: Thread ... may have been prematurely finalized.
+The cause of the earlier allocations was not established. No suppression of warnings.

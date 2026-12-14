@@ -1,0 +1,416 @@
+All pre-existing localization entries unchanged. Added 7 keys in both locales.
+Mysterious Cards · mouse and keyboard controls, journal icons · 2026-12-13
+202 original .meta files unchanged, 1 new GUID, 203 unique total. No removed assets.
+Assets/Scenes/Combat.unity  boardArtwork -> Assets/Art/Maps/TwilightCourt.png  sha256 ef1a9501707863f33e6c2c81d03234a639ec47def40f64f066f748b2d7743e5d
+Assets/Scenes/CombatTest.unity  boardArtwork -> Assets/Art/Maps/AbyssCourt.png  sha256 e307543e26846633ef24b8fb7ee4b1b089fb3ef6885727e874c1ba62e8fe9e98
+Assets/Scenes/UI.unity  cardBack -> Assets/Art/Cards/CompassBack.png  sha256 db5a61f926355fbc99442f6767b951d3513c482835b6e8de03af4a7e7c192a54
+Original GameData, Logic, PNGs, project settings, Packages and pure test harness unchanged.
+All shipped scripts, scene files, localization and artwork match isolated Unity input.
+Changes since start of this layout task
+updated Assets/Locallization/Tables/GameTerms Shared Data.asset
+updated Assets/Locallization/Tables/GameTerms_en.asset
+updated Assets/Locallization/Tables/GameTerms_zh-Hans.asset
+updated Assets/Scripts/Combat/View/BattleJournal.cs
+updated Assets/Scripts/Manager/CombatManager.cs
+updated Assets/Scripts/UI/Combat/CombatOrders.cs
+updated Assets/Scripts/UI/Combat/CombatUI.cs
+new Assets/Tests/CombatControlsChecks.cs
+new Assets/Tests/CombatControlsChecks.cs.meta
+updated Assets/Tests/CombatPlayChecks.cs
+updated Assets/Tests/Editor/CombatSceneChecks.cs
+updated Assets/Tests/SpellPlayChecks.cs
+
+Prior revisions
+All pre-existing localization entries unchanged. Added 15 keys in both locales.
+Mysterious Cards · action journal, hero drag and ability carousel · 2026-12-13
+199 original .meta files unchanged, 3 new GUIDs, 202 unique total. No removed assets.
+Assets/Scenes/Combat.unity  boardArtwork -> Assets/Art/Maps/TwilightCourt.png  sha256 ef1a9501707863f33e6c2c81d03234a639ec47def40f64f066f748b2d7743e5d
+Assets/Scenes/CombatTest.unity  boardArtwork -> Assets/Art/Maps/AbyssCourt.png  sha256 e307543e26846633ef24b8fb7ee4b1b089fb3ef6885727e874c1ba62e8fe9e98
+Assets/Scenes/UI.unity  cardBack -> Assets/Art/Cards/CompassBack.png  sha256 db5a61f926355fbc99442f6767b951d3513c482835b6e8de03af4a7e7c192a54
+Original GameData, Logic, PNGs, project settings, Packages and pure test harness unchanged.
+All shipped scripts, scene files, localization and artwork match isolated Unity input.
+Changes since start of this layout task
+updated Assets/Locallization/Tables/GameTerms Shared Data.asset
+updated Assets/Locallization/Tables/GameTerms_en.asset
+updated Assets/Locallization/Tables/GameTerms_zh-Hans.asset
+new Assets/Scripts/Combat/View/AbilityCarousel.cs
+new Assets/Scripts/Combat/View/AbilityCarousel.cs.meta
+new Assets/Scripts/Combat/View/BattleJournal.cs
+new Assets/Scripts/Combat/View/BattleJournal.cs.meta
+updated Assets/Scripts/Combat/View/BoardOverlay.cs
+updated Assets/Scripts/Combat/View/BoardView.cs
+updated Assets/Scripts/Combat/View/CardPortrait.cs
+updated Assets/Scripts/Combat/View/TableDisplay.cs
+updated Assets/Scripts/Manager/CombatManager.cs
+new Assets/Scripts/UI/Combat/CombatOrders.cs
+new Assets/Scripts/UI/Combat/CombatOrders.cs.meta
+updated Assets/Scripts/UI/Combat/CombatUI.cs
+updated Assets/Tests/CombatPlayChecks.cs
+updated Assets/Tests/Editor/CombatSceneChecks.cs
+updated Assets/Tests/SpellPlayChecks.cs
+
+Prior revisions
+All pre-existing localization entries unchanged. Added 8 keys in both locales.
+Mysterious Cards · board card hover tooltip · 2026-12-13
+198 original .meta files unchanged, 1 new GUID, 199 unique total. No removed assets.
+Assets/Scenes/Combat.unity  boardArtwork -> Assets/Art/Maps/TwilightCourt.png  sha256 ef1a9501707863f33e6c2c81d03234a639ec47def40f64f066f748b2d7743e5d
+Assets/Scenes/CombatTest.unity  boardArtwork -> Assets/Art/Maps/AbyssCourt.png  sha256 e307543e26846633ef24b8fb7ee4b1b089fb3ef6885727e874c1ba62e8fe9e98
+Assets/Scenes/UI.unity  cardBack -> Assets/Art/Cards/CompassBack.png  sha256 db5a61f926355fbc99442f6767b951d3513c482835b6e8de03af4a7e7c192a54
+Original GameData, Logic, PNGs, project settings, Packages and pure test harness unchanged.
+All shipped scripts, scene files, localization and artwork match isolated Unity input.
+Changes since start of this layout task
+updated Assets/Locallization/Tables/GameTerms Shared Data.asset
+updated Assets/Locallization/Tables/GameTerms_en.asset
+updated Assets/Locallization/Tables/GameTerms_zh-Hans.asset
+updated Assets/Scripts/Combat/View/BoardGeometry.cs
+updated Assets/Scripts/Combat/View/BoardView.cs
+new Assets/Scripts/Combat/View/UnitTooltip.cs
+new Assets/Scripts/Combat/View/UnitTooltip.cs.meta
+updated Assets/Scripts/UI/Combat/CombatText.cs
+updated Assets/Scripts/UI/Combat/CombatUI.cs
+updated Assets/Tests/CombatPlayChecks.cs
+updated Assets/Tests/Editor/CombatSceneChecks.cs
+
+Prior revisions
+Mysterious Cards · floating deployment and two costs · 2026-12-13
+198 original .meta files unchanged, 0 new GUIDs, 198 unique total. No removed assets.
+Assets/Scenes/Combat.unity  boardArtwork -> Assets/Art/Maps/TwilightCourt.png  sha256 ef1a9501707863f33e6c2c81d03234a639ec47def40f64f066f748b2d7743e5d
+Assets/Scenes/CombatTest.unity  boardArtwork -> Assets/Art/Maps/AbyssCourt.png  sha256 e307543e26846633ef24b8fb7ee4b1b089fb3ef6885727e874c1ba62e8fe9e98
+Assets/Scenes/UI.unity  cardBack -> Assets/Art/Cards/CompassBack.png  sha256 db5a61f926355fbc99442f6767b951d3513c482835b6e8de03af4a7e7c192a54
+Original GameData, Logic, PNGs, project settings, Packages and pure test harness unchanged.
+All shipped scripts, scene files, localization and artwork match isolated Unity input.
+Changes since start of this layout task
+updated Assets/Scripts/Combat/View/BoardCard.cs
+updated Assets/Scripts/Combat/View/BoardView.cs
+updated Assets/Scripts/Combat/View/CardPortrait.cs
+updated Assets/Scripts/Combat/View/HandFan.cs
+updated Assets/Scripts/Combat/View/TileFeedback.cs
+updated Assets/Scripts/UI/Combat/CombatUI.cs
+updated Assets/Tests/CombatPlayChecks.cs
+
+Prior revisions
+Mysterious Cards · world-space cards · 2026-12-13
+197 original .meta files unchanged, 1 new GUID, 198 unique total. CourtFrame.cs replaced by BoardCard.cs with original GUID. All five scenes unchanged.
+Assets/Scenes/Combat.unity  boardArtwork -> Assets/Art/Maps/TwilightCourt.png  sha256 ef1a9501707863f33e6c2c81d03234a639ec47def40f64f066f748b2d7743e5d
+Assets/Scenes/CombatTest.unity  boardArtwork -> Assets/Art/Maps/AbyssCourt.png  sha256 e307543e26846633ef24b8fb7ee4b1b089fb3ef6885727e874c1ba62e8fe9e98
+Assets/Scenes/UI.unity  cardBack -> Assets/Art/Cards/CompassBack.png  sha256 db5a61f926355fbc99442f6767b951d3513c482835b6e8de03af4a7e7c192a54
+Original GameData, Logic, PNGs, project settings, Packages and pure test harness unchanged.
+All shipped scripts, scene files, localization and artwork match isolated Unity input.
+Changes since start of this layout task
+updated Assets/Art/Maps/CourtSurface.shader
+updated Assets/Scripts/Combat/CombatScene.cs
+updated Assets/Scripts/Combat/View/BoardCard.cs
+updated Assets/Scripts/Combat/View/BoardGeometry.cs
+updated Assets/Scripts/Combat/View/BoardOverlay.cs
+updated Assets/Scripts/Combat/View/BoardView.cs
+updated Assets/Scripts/Combat/View/CardPortrait.cs
+updated Assets/Scripts/Combat/View/TargetArrow.cs
+new Assets/Scripts/Combat/View/TileFeedback.cs
+new Assets/Scripts/Combat/View/TileFeedback.cs.meta
+updated Assets/Scripts/Combat/View/UnitView.cs
+updated Assets/Scripts/UI/Combat/CombatUI.cs
+updated Assets/Tests/CombatPlayChecks.cs
+
+Prior revisions
+Mysterious Cards · portrait and seats · 2026-12-13
+196 original .meta files unchanged, 1 new GUID, 197 unique total. No removed assets.
+Assets/Scenes/Combat.unity  boardArtwork -> Assets/Art/Maps/TwilightCourt.png  sha256 ef1a9501707863f33e6c2c81d03234a639ec47def40f64f066f748b2d7743e5d
+Assets/Scenes/CombatTest.unity  boardArtwork -> Assets/Art/Maps/AbyssCourt.png  sha256 e307543e26846633ef24b8fb7ee4b1b089fb3ef6885727e874c1ba62e8fe9e98
+Assets/Scenes/UI.unity  cardBack -> Assets/Art/Cards/CompassBack.png  sha256 db5a61f926355fbc99442f6767b951d3513c482835b6e8de03af4a7e7c192a54
+Original GameData, Logic, PNGs, project settings, Packages and pure test harness unchanged.
+All shipped scripts, scene files, localization and artwork match isolated Unity input.
+Changes since start of this layout task
+updated Assets/Art/Maps/CourtSurface.shader
+updated Assets/Scenes/Combat.unity
+updated Assets/Scenes/CombatTest.unity
+updated Assets/Scripts/Combat/CombatScene.cs
+updated Assets/Scripts/Combat/View/BoardGeometry.cs
+updated Assets/Scripts/Combat/View/BoardOverlay.cs
+updated Assets/Scripts/Combat/View/BoardView.cs
+updated Assets/Scripts/Combat/View/CardPortrait.cs
+new Assets/Scripts/Combat/View/CourtFrame.cs
+new Assets/Scripts/Combat/View/CourtFrame.cs.meta
+updated Assets/Scripts/Combat/View/CourtMotes.cs
+updated Assets/Scripts/Combat/View/HandFan.cs
+updated Assets/Scripts/Combat/View/TableDisplay.cs
+updated Assets/Scripts/Manager/CombatManager.cs
+updated Assets/Scripts/UI/Combat/CombatUI.cs
+updated Assets/Tests/CombatPlayChecks.cs
+updated Assets/Tests/Editor/CombatSceneChecks.cs
+updated Assets/Tests/Editor/CombatSessionChecks.cs
+updated Assets/Tests/SpellPlayChecks.cs
+
+Prior revisions
+Mysterious Cards · immersive table · 2026-12-13
+191 original .meta files unchanged, 5 new GUIDs, 196 unique total. No removed assets.
+Assets/Scenes/Combat.unity  boardArtwork -> Assets/Art/Maps/TwilightCourt.png  sha256 ef1a9501707863f33e6c2c81d03234a639ec47def40f64f066f748b2d7743e5d
+Assets/Scenes/CombatTest.unity  boardArtwork -> Assets/Art/Maps/AbyssCourt.png  sha256 e307543e26846633ef24b8fb7ee4b1b089fb3ef6885727e874c1ba62e8fe9e98
+Assets/Scenes/UI.unity  cardBack -> Assets/Art/Cards/CompassBack.png  sha256 db5a61f926355fbc99442f6767b951d3513c482835b6e8de03af4a7e7c192a54
+Original GameData, Logic, PNGs, project settings, Packages and pure test harness unchanged.
+All shipped scripts, scene files, localization and artwork match isolated Unity input.
+Changes since start of this layout task
+new Assets/Art/Cards/CompassBack.png
+new Assets/Art/Cards/CompassBack.png.meta
+new Assets/Art/Maps/AbyssCourt.png
+new Assets/Art/Maps/AbyssCourt.png.meta
+updated Assets/Art/Maps/CourtSurface.shader
+new Assets/Art/Maps/TwilightCourt.png
+new Assets/Art/Maps/TwilightCourt.png.meta
+updated Assets/Locallization/Tables/GameTerms_en.asset
+updated Assets/Locallization/Tables/GameTerms_zh-Hans.asset
+updated Assets/Scenes/Combat.unity
+updated Assets/Scenes/CombatTest.unity
+updated Assets/Scenes/UI.unity
+updated Assets/Scripts/Combat/View/BoardGeometry.cs
+updated Assets/Scripts/Combat/View/BoardOverlay.cs
+updated Assets/Scripts/Combat/View/BoardView.cs
+updated Assets/Scripts/Combat/View/CardPortrait.cs
+updated Assets/Scripts/Combat/View/CourtMotes.cs
+updated Assets/Scripts/Combat/View/CourtTile.cs
+new Assets/Scripts/Combat/View/HandFan.cs
+new Assets/Scripts/Combat/View/HandFan.cs.meta
+new Assets/Scripts/Combat/View/TableDisplay.cs
+new Assets/Scripts/Combat/View/TableDisplay.cs.meta
+updated Assets/Scripts/Manager/CombatManager.cs
+updated Assets/Scripts/UI/Combat/CombatUI.cs
+updated Assets/Scripts/UI/Layout/CombatHud.cs
+updated Assets/Tests/CombatPlayChecks.cs
+updated Assets/Tests/Editor/CombatSceneChecks.cs
+updated Assets/Tests/Editor/CombatSessionChecks.cs
+updated Assets/Tests/SpellPlayChecks.cs
+
+Prior revisions
+Vigil · four portraits and desktop URP · 2026-12-13
+190 original .meta files unchanged, 1 new GUID, 191 unique total. No removed assets.
+Assets/GameData/Cards/TestAdept.asset · Adept · Sprite reference only
+Assets/GameData/Cards/TestGuard.asset · Guard · Sprite reference only
+Assets/GameData/Cards/TestScout.asset · Scout · Sprite reference only
+Assets/GameData/Combat/CombatSetup.asset · Hero · Sprite reference only
+Assets/Scripts/Combat/View/CardPortrait.cs · draw art with the shared UI material on repaint
+Assets/Settings/PC_RPAsset.asset · GPU Resident Drawer disabled only
+Assets/Tests/CombatPlayChecks.cs · virtual input cleanup and deferred application exit in acceptance builds
+Assets/Art/Cards/Portraits.png  sha256 7d608f4a3a2f7a66b61dd48ca6ac94b450b4279c4450b61a21a2f4f97f774c83
+Assets/Art/Cards/Spells.png  sha256 2a490c3bea2838f4f73bac77da0523d4fd88cf6c06413cc8ab8bb78bb3146037
+Assets/Art/Cards/VigilPortraits.png  sha256 ad728b855548bc127055a6462224316821d82a67cea450d69455081e362735a9
+Assets/Art/Maps/DuskCourt.png  sha256 89edcc271d40d08155299148aad2ed0ee1fe7b55c62a92bfb44c517e160f5bc2
+Assets/Art/Maps/JadeCourt.png  sha256 6b724c4f0a20c9d5035fa5e505c4e6d4b7b40f2cc9b7c5a442d00ae59da24b01
+Maps, spell art, combat rules, packages, rule tests and project settings unchanged. Added opt-in macOS diagnostic launcher outside Assets.
+Art, game data, scenes, scripts, locales, tests and GPU Resident Drawer mode matched the Unity build copy.
+Build-only differences in PC_RPAsset: auto-generated prefilter values, 2D light and small shadow threshold defaults. Build-generated assets stayed in the temporary project.
+PASS
+
+Prior revisions
+Perspective tables, chibi portraits and spell art · 2026-12-13
+178 original .meta files unchanged, 12 new GUIDs, 190 unique total. No removed assets.
+Assets/GameData/Cards/TestAdept.asset: artwork only
+Assets/GameData/Cards/TestAegis.asset: artwork only
+Assets/GameData/Cards/TestChannel.asset: artwork only
+Assets/GameData/Cards/TestGuard.asset: artwork only
+Assets/GameData/Cards/TestPact.asset: artwork only
+Assets/GameData/Cards/TestScout.asset: artwork only
+Assets/GameData/Cards/TestWard.asset: artwork only
+Assets/GameData/Combat/CombatSetup.asset: artwork only
+Assets/Scenes/Combat.unity: new art, shaders, particle mode and cell depth only
+Assets/Scenes/CombatTest.unity: new art, shaders, particle mode and cell depth only
+Assets/Art/Cards/Portraits.png  sha256 7d608f4a3a2f7a66b61dd48ca6ac94b450b4279c4450b61a21a2f4f97f774c83
+Assets/Art/Cards/Spells.png  sha256 2a490c3bea2838f4f73bac77da0523d4fd88cf6c06413cc8ab8bb78bb3146037
+Assets/Art/Maps/DuskCourt.png  sha256 89edcc271d40d08155299148aad2ed0ee1fe7b55c62a92bfb44c517e160f5bc2
+Assets/Art/Maps/JadeCourt.png  sha256 6b724c4f0a20c9d5035fa5e505c4e6d4b7b40f2cc9b7c5a442d00ae59da24b01
+Art, scripts, tests, scenes, game data and locale files match the Unity build copy. Decks, combat rules, packages, project and render settings unchanged in the source tree.
+Unity refreshes URP settings and creates Addressables output in the isolated build copy. These generated files were not copied back.
+PASS
+
+Prior revisions
+Three test spells, 26-card decks, lower card statistics · 2026-12-13
+175 prior .meta files byte-identical, 3 new GUIDs (178 unique total). No assets removed.
+Assets/GameData/Cards/TestAegis.asset all script, ability and effect GUIDs present
+Assets/GameData/Cards/TestPact.asset all script, ability and effect GUIDs present
+Assets/GameData/Cards/TestChannel.asset all script, ability and effect GUIDs present
+Assets/GameData/Combat/CombatSetup.asset
+  Three added references. Default shuffle on, fixed seed off, optional seed 68020.
+Assets/GameData/Decks/TestDeckP1.asset
+  Original 20 copies plus two copies per new spell (26 total).
+Assets/GameData/Decks/TestDeckP2.asset
+  Original 20 copies plus two copies per new spell (26 total).
+Assets/Locallization/Tables/GameTerms Shared Data.asset
+  Six name/description entries added. All original values unchanged.
+Assets/Locallization/Tables/GameTerms_en.asset
+  Six name/description entries added. All original values unchanged.
+Assets/Locallization/Tables/GameTerms_zh-Hans.asset
+  Six name/description entries added. All original values unchanged.
+All original cards, abilities, effects, scenes and project settings unchanged.
+Scripts 136 files match verified copy
+GameData 45 files match verified copy
+Scenes 10 files match verified copy
+Locallization 32 files match verified copy
+Tests 9 files match verified copy
+PASS
+
+Prior revisions
+Drag from hand, deployment, spell targets and casters · 2026-12-13
+174 original .meta files byte-identical. 1 new test GUID (175 unique total). No previous assets deleted. No project setting changes.
+Assets/GameData/Cards/TestWard.asset
+  FirstAlly to Ally. Optional caster disabled. All card and effect references preserved.
+Assets/Locallization/Tables/GameTerms Shared Data.asset
+  11 keys added. Original entries unchanged.
+Assets/Locallization/Tables/GameTerms_en.asset
+  11 keys added. Updated 4 prompts for Ward and hand play.
+Assets/Locallization/Tables/GameTerms_zh-Hans.asset
+  11 keys added. Updated 4 prompts for Ward and hand play.
+Assets/Scenes/UI.unity
+  677 scene objects/components preserved. Only Confirm activation and Cancel button/label width changed. All references unchanged and all scene fileIDs resolve.
+Added Tests/EventTests.cs and Assets/Tests/SpellPlayChecks.cs. All prior tests retained as files.
+Decks, setup, heroes, other cards and four other scenes unchanged.
+Scripts 136 files match verified copy
+GameData 39 files match verified copy
+Scenes 10 files match verified copy
+Locallization 32 files match verified copy
+Tests 9 files match verified copy
+PASS
+
+Prior revisions
+Decks, hand instances, turn resources and fatigue · 2026-12-13
+168 unique GUIDs, 168 original .meta files byte-identical. 6 new GUIDs (174 total). No previous assets deleted. No project setting changes.
+Assets/GameData/Combat/CombatSetup.asset
+  Configured decks, drawing, placement toggle, gold growth, limits and starting gold. All old references preserved.
+Assets/Locallization/Tables/GameTerms Shared Data.asset
+  14 keys added. Original entries unchanged.
+Assets/Locallization/Tables/GameTerms_en.asset
+  14 keys added. Updated 1 prompt for hand play or reserve targeting.
+Assets/Locallization/Tables/GameTerms_zh-Hans.asset
+  14 keys added. Updated 2 prompts for hand play or reserve targeting.
+Assets/Scenes/UI.unity
+  624 prior scene objects/components with all original references preserved, 53 new objects/components for hand controls and player counters, 10 renamed, all scene fileID references resolve.
+Added Tests/DeckTests.cs. All previous test files retained.
+All 10 ordinary placements, hero configs, card assets unchanged. Placement disabled by default.
+Scripts 136 files match verified copy
+GameData 39 files match verified copy
+Scenes 10 files match verified copy
+Locallization 32 files match verified copy
+Tests 7 files match verified copy
+PASS
+
+Prior revisions
+Hero deployment, withdrawal and reserve targeting · 2026-12-13
+168 unique GUIDs, 168 original .meta files byte-identical. No additions or deletions under Assets. No project setting changes.
+Assets/Locallization/Tables/GameTerms Shared Data.asset
+  19 keys added, original keys and values unchanged.
+Assets/Locallization/Tables/GameTerms_en.asset
+  19 keys added, original keys and values unchanged.
+Assets/Locallization/Tables/GameTerms_zh-Hans.asset
+  19 keys added, original keys and values unchanged.
+Assets/Scenes/UI.unity
+  605 prior scene objects/components with all original references preserved, 19 new objects/components for hero controls and instructions, all scene fileID references resolve.
+Added Tests/ReserveTests.cs. All previous test files retained.
+All 10 ordinary placements, hero configs, card data and resources unchanged.
+Scripts 130 files match verified copy
+GameData 34 files match verified copy
+Scenes 10 files match verified copy
+Locallization 32 files match verified copy
+Tests 7 files match verified copy
+PASS
+
+Prior revisions
+Heroes and match result · 2026-12-13
+168 unique GUIDs, 168 original .meta files byte-identical. No additions or deletions under Assets. No project setting changes.
+Assets/GameData/Combat/CombatSetup.asset
+  Only p1Hero and p2Hero added, original 10 placements, resources and samples intact.
+Assets/Locallization/Tables/GameTerms Shared Data.asset
+  15 keys added, no IDs removed, only reserve label updated in previous entries.
+Assets/Locallization/Tables/GameTerms_en.asset
+  15 keys added, no IDs removed, only reserve label updated in previous entries.
+Assets/Locallization/Tables/GameTerms_zh-Hans.asset
+  15 keys added, no IDs removed, only reserve label updated in previous entries.
+Assets/Scenes/UI.unity
+  554 prior scene objects/components with all original references preserved, 51 new objects/components for hero bars and result review, all scene fileID references resolve.
+Scripts 130 files match verified copy
+GameData 34 files match verified copy
+Scenes 10 files match verified copy
+Locallization 32 files match verified copy
+Tests 7 files match verified copy
+PASS
+
+Prior revisions
+Expanded board and independent movement · 2026-12-13
+All 168 .meta files byte-identical, 168 unique GUIDs. No additions, deletions or moves under Assets.
+Assets/Locallization/Tables/GameTerms Shared Data.asset 4 obsolete lock strings removed, 5 action/preview strings added, other keys and values unchanged.
+Assets/Locallization/Tables/GameTerms_en.asset 4 obsolete lock strings removed, 5 action/preview strings added, other keys and values unchanged.
+Assets/Locallization/Tables/GameTerms_zh-Hans.asset 4 obsolete lock strings removed, 5 action/preview strings added, other keys and values unchanged.
+Assets/Scenes/Combat.unity cellSize
+Assets/Scenes/CombatTest.unity cellSize
+Assets/Scenes/UI.unity m_Alignment, m_AnchoredPosition, m_FontSize, m_IsActive, m_MaxSize, m_SizeDelta
+No change to serialized file IDs or GUID references, GameData or ProjectSettings.
+Updated scripts and standalone regression tests:
+  Assets/Scripts/Cards/Logic/UnitState.cs
+  Assets/Scripts/Cards/Logic/UnitTurnState.cs
+  Assets/Scripts/Combat/CombatScene.cs
+  Assets/Scripts/Combat/Logic/BattleAction.cs
+  Assets/Scripts/Combat/Logic/BattleRules.cs
+  Assets/Scripts/Combat/View/BoardOverlay.cs
+  Assets/Scripts/Combat/View/BoardView.cs
+  Assets/Scripts/Combat/View/CardPortrait.cs
+  Assets/Scripts/Editor/SceneWorkspace.cs
+  Assets/Scripts/Manager/CombatManager.cs
+  Assets/Scripts/UI/Combat/CombatUI.cs
+  Assets/Tests/CombatPlayChecks.cs
+  Assets/Tests/Editor/CombatSceneChecks.cs
+  Tests/CombatTests.cs
+  Tests/ApproachTests.cs
+Scripts 130 files match verified copy
+GameData 34 files match verified copy
+Scenes 10 files match verified copy
+Locallization 32 files match verified copy
+Tests 7 files match verified copy
+PASS
+
+Prior revisions
+Portrait cards and center-to-center parabolic aim
+All 167 pre-existing .meta files byte-identical. 168 unique GUIDs with CardPortrait.cs.
+Added only Assets/Scripts/Combat/View/CardPortrait.cs and its .meta under Assets. No deletions or moves.
+Combat and CombatTest changed only cellSize. UI changed sample layout, text styling and panel color.
+No scene fileIDs or GUID references changed. Both GameTerms locales changed only the test.choose string.
+GameData, pure rules, standalone rule tests and ProjectSettings unchanged.
+Byte comparison with Unity verification copy passed for Assets/Scripts (130 files), GameData (34),
+Scenes (10), Locallization (32) and Tests (7), including their internal .meta files.
+
+Card edge aiming and ordered targets
+All 166 pre-existing .meta files unchanged. 167 unique GUIDs with AimCurve.cs.
+Only AimCurve.cs and AimCurve.cs.meta added under Assets/Scripts/Combat/View.
+No assets removed or moved. All scenes, GameData, localization, standalone rule tests and ProjectSettings unchanged.
+Byte comparison with the final Unity copy passed for Assets/Scripts (128 files), GameData (34),
+Scenes (10), Locallization (32) and Tests (7), including their internal .meta files.
+
+Mirrored movement, drag attacks and ability aiming
+All 165 pre-existing .meta files unchanged, 166 unique GUIDs including TargetArrow.cs.
+New Assets files limited to Assets/Scripts/Combat/View/TargetArrow.cs and its .meta.
+No assets removed or moved. All scenes, game data and ProjectSettings unchanged.
+GameTerms shared keys, en and zh-Hans keep 128 entries and add 1800000000310–1800000000318.
+Byte comparison with the final Unity test copy passed for Assets/Scripts (126 files),
+GameData (34), Scenes (10), Locallization (32), Tests (7), including internal .meta files.
+
+Direct movement and melee · compared against the 7x7 project snapshot
+All 165 .meta files unchanged, 165 unique GUIDs. No Assets files added, deleted or moved.
+Only seven .cs files (including Player checks) and three GameTerms tables changed under Assets.
+GameTerms shared keys, en and zh-Hans each retain 120 original entries and add IDs 1800000000300–1800000000307.
+All scenes, sample cards, CombatSetup, other game data and ProjectSettings unchanged.
+Byte comparison with final Unity verification copy passed for Assets/Scripts (124 files),
+GameData (34), Scenes (10), Locallization (32) and Tests (7), including their internal .meta files.
+
+Dimension trial · all 165 original .meta files and unique GUIDs unchanged.
+References unchanged: Scenes/Combat.unity
+References unchanged: Scenes/CombatTest.unity
+References unchanged: GameData/Combat/CombatSetup.asset
+References unchanged: GameData/Cards/TestAdept.asset
+References unchanged: GameData/Cards/TestGuard.asset
+References unchanged: GameData/Cards/TestScout.asset
+ProjectSettings unchanged in dimension trial.
+Delivered scene, configuration, scripting, tests and localization match Unity verification copy.
+
+Previous scene-management refactor
+Original GUIDs retained 139 of 139 | Total unique GUIDs 166
+Moved with GUID 19
+Original test assets unchanged, 14/14
+Original scene external GUIDs retained in new scenes and setup 16
+Rule, card, effect, player and other pre-existing scripts outside management, view and verification unchanged
+Delivered scene, code, SO, localization, checks and build settings identical to test copy
+Other ProjectSettings files unchanged

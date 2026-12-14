@@ -1,0 +1,251 @@
+macOS Player · 1440x900 · 1123 assertions
+PASS all 14 reserve slots follow the camera with the acting hero below its own back rank
+PASS empty hand shows the correct pile message and offers hero entry without suggesting a card
+PASS only the two deployments appear in the journal while Conduit is still targeting
+PASS journal entry 3 records channel once with the acting side, caster and targets in slot order
+PASS no partial Twin Pact record after choosing one target and switching language
+PASS journal entry 4 records pact once with the acting side, caster and targets in slot order
+PASS journal entry 5 records aegis once with the acting side, caster and targets in slot order
+PASS journal entry 6 records channel once with the acting side, caster and targets in slot order
+JournalSpell 1440x900
+PASS a new match clears the journal and a blocked cast adds no record
+PASS a canceled automatic spell leaves the journal empty
+PASS journal entry 1 records ward once with the acting side, caster and targets in slot order
+PASS an invalid second target and cancellation create no journal entry
+PASS spell can travel four tiles through an ally despite the caster's three-tile ability range
+PASS click shows only the active skills of #2 and hides the old inspector
+PASS leaving the ability chooser cannot play a card
+PASS click shows only the active skills of #1 and hides the old inspector
+PASS unavailable shot stays visible without spending
+AbilityBlocked 1440x900
+PASS opening ability shows invalid aim even with no enemy in range
+PASS clicks on a passive unit then an empty tile never move it or open a skill picker
+PASS an adept can cast from the ability chooser and keep its movement
+PASS drag moves on release without journal entries
+PASS the approach, counter and second preview do not duplicate the one attack in the journal
+PASS no unfinished target choice before opening link at 31
+AbilityChoice 1440x900
+AbilityRotated 1440x900
+PASS switch map while choosing second skill target
+PASS single-target ability previews without spending
+PASS no repeated details or further casts after spending both attacks
+PASS no unfinished target choice before opening link at 23
+PASS melee skill from the ability chooser still waits for the second target
+PASS no unfinished target choice before opening link at 24
+PASS unavailable link stays visible without spending
+PASS a caster without spirit retains all five abilities and their reasons
+PASS the wheel rotates the skill cylinder
+PASS a horizontal drag rotates back without casting
+PASS chooser blocks end-turn click-through
+PASS right click exits without committing
+AbilityTrio 1440x900
+AbilityPair 1440x900
+PASS two owned abilities with only one legal option still require a choice
+AbilityOneReady 1440x900
+PASS a single manual ability skips the chooser and waits for its real target
+PASS one target completes the single ability once
+PASS self-only skill casts once on ability choice without an arrow or confirmation
+PASS one automatic active ability plus passive triggers casts once with no chooser
+PASS a second click on a single unaffordable ability reports its cost and adds nothing
+PASS clicking portrait and back rank cannot enter a hero
+PASS an occupied first-entry drop cannot displace its unit
+PASS right-click cancels a legal portrait drag without spending the hero's action
+PASS a stale release after UI reload cannot enter the hero or leave first-entry highlights
+PASS P2 portrait drag offers only empty home back-rank squares without spending
+HeroFirstEntry 1440x900
+PASS P2 first entry commits once, takes all actions and closes its reserve row
+PASS P1 portrait drag offers only empty home back-rank squares without spending
+PASS P1 first entry commits once, takes all actions and closes its reserve row
+PASS the reserve row is unavailable to a hero away from the back rank
+PASS a fresh turn outside the back rank cannot withdraw by dragging
+PASS both heroes' movements and entries leave only the twelve attacks and casts
+PASS scrolling older actions cannot submit an order
+PASS reverse scroll returns to the latest actions
+JournalHistory 1440x900
+PASS even a lateral move along the back rank prevents withdrawal this turn
+HeroWithdrawDrag 1440x900
+PASS P2 withdrawal on release spends the whole turn and remembers the departure square
+PASS withdraw remembers the last square, preserves health and status and exposes one hero across seven columns
+PASS no unfinished target choice before opening link at 32
+PASS the blocked diagonal and misaligned entry cannot fall back to the clear column
+PASS the occupied return square cannot be highlighted for re-entry
+PASS only the original square is highlighted when re-entry becomes legal
+HeroReturnDrag 1440x900
+PASS re-entry restores the same hero on the exact departure square with remaining health and timed status
+PASS P1 withdrawal on release spends the whole turn and remembers the departure square
+CombatPlayChecks PASS
+
+macOS Player · 1280x720 · 1123 assertions
+PASS all 14 reserve slots follow the camera with the acting hero below its own back rank
+PASS empty hand shows the correct pile message and offers hero entry without suggesting a card
+PASS only the two deployments appear in the journal while Conduit is still targeting
+PASS journal entry 3 records channel once with the acting side, caster and targets in slot order
+PASS no partial Twin Pact record after choosing one target and switching language
+PASS journal entry 4 records pact once with the acting side, caster and targets in slot order
+PASS journal entry 5 records aegis once with the acting side, caster and targets in slot order
+PASS journal entry 6 records channel once with the acting side, caster and targets in slot order
+JournalSpell 1280x720
+PASS a new match clears the journal and a blocked cast adds no record
+PASS a canceled automatic spell leaves the journal empty
+PASS journal entry 1 records ward once with the acting side, caster and targets in slot order
+PASS an invalid second target and cancellation create no journal entry
+PASS spell can travel four tiles through an ally despite the caster's three-tile ability range
+PASS click shows only the active skills of #2 and hides the old inspector
+PASS leaving the ability chooser cannot play a card
+PASS click shows only the active skills of #1 and hides the old inspector
+PASS unavailable shot stays visible without spending
+AbilityBlocked 1280x720
+PASS opening ability shows invalid aim even with no enemy in range
+PASS clicks on a passive unit then an empty tile never move it or open a skill picker
+PASS an adept can cast from the ability chooser and keep its movement
+PASS drag moves on release without journal entries
+PASS the approach, counter and second preview do not duplicate the one attack in the journal
+PASS no unfinished target choice before opening link at 31
+AbilityChoice 1280x720
+AbilityRotated 1280x720
+PASS switch map while choosing second skill target
+PASS single-target ability previews without spending
+PASS no repeated details or further casts after spending both attacks
+PASS no unfinished target choice before opening link at 23
+PASS melee skill from the ability chooser still waits for the second target
+PASS no unfinished target choice before opening link at 24
+PASS unavailable link stays visible without spending
+PASS a caster without spirit retains all five abilities and their reasons
+PASS the wheel rotates the skill cylinder
+PASS a horizontal drag rotates back without casting
+PASS chooser blocks end-turn click-through
+PASS right click exits without committing
+AbilityTrio 1280x720
+AbilityPair 1280x720
+PASS two owned abilities with only one legal option still require a choice
+AbilityOneReady 1280x720
+PASS a single manual ability skips the chooser and waits for its real target
+PASS one target completes the single ability once
+PASS self-only skill casts once on ability choice without an arrow or confirmation
+PASS one automatic active ability plus passive triggers casts once with no chooser
+PASS a second click on a single unaffordable ability reports its cost and adds nothing
+PASS clicking portrait and back rank cannot enter a hero
+PASS an occupied first-entry drop cannot displace its unit
+PASS right-click cancels a legal portrait drag without spending the hero's action
+PASS a stale release after UI reload cannot enter the hero or leave first-entry highlights
+PASS P2 portrait drag offers only empty home back-rank squares without spending
+HeroFirstEntry 1280x720
+PASS P2 first entry commits once, takes all actions and closes its reserve row
+PASS P1 portrait drag offers only empty home back-rank squares without spending
+PASS P1 first entry commits once, takes all actions and closes its reserve row
+PASS the reserve row is unavailable to a hero away from the back rank
+PASS a fresh turn outside the back rank cannot withdraw by dragging
+PASS both heroes' movements and entries leave only the twelve attacks and casts
+PASS scrolling older actions cannot submit an order
+PASS reverse scroll returns to the latest actions
+JournalHistory 1280x720
+PASS even a lateral move along the back rank prevents withdrawal this turn
+HeroWithdrawDrag 1280x720
+PASS P2 withdrawal on release spends the whole turn and remembers the departure square
+PASS withdraw remembers the last square, preserves health and status and exposes one hero across seven columns
+PASS no unfinished target choice before opening link at 32
+PASS the blocked diagonal and misaligned entry cannot fall back to the clear column
+PASS the occupied return square cannot be highlighted for re-entry
+PASS only the original square is highlighted when re-entry becomes legal
+HeroReturnDrag 1280x720
+PASS re-entry restores the same hero on the exact departure square with remaining health and timed status
+PASS P1 withdrawal on release spends the whole turn and remembers the departure square
+CombatPlayChecks PASS
+
+macOS Player · 1920x1114 · 1123 assertions
+PASS all 14 reserve slots follow the camera with the acting hero below its own back rank
+PASS empty hand shows the correct pile message and offers hero entry without suggesting a card
+PASS only the two deployments appear in the journal while Conduit is still targeting
+PASS journal entry 3 records channel once with the acting side, caster and targets in slot order
+PASS no partial Twin Pact record after choosing one target and switching language
+PASS journal entry 4 records pact once with the acting side, caster and targets in slot order
+PASS journal entry 5 records aegis once with the acting side, caster and targets in slot order
+PASS journal entry 6 records channel once with the acting side, caster and targets in slot order
+JournalSpell 1920x1114
+PASS a new match clears the journal and a blocked cast adds no record
+PASS a canceled automatic spell leaves the journal empty
+PASS journal entry 1 records ward once with the acting side, caster and targets in slot order
+PASS an invalid second target and cancellation create no journal entry
+PASS spell can travel four tiles through an ally despite the caster's three-tile ability range
+PASS click shows only the active skills of #2 and hides the old inspector
+PASS leaving the ability chooser cannot play a card
+PASS click shows only the active skills of #1 and hides the old inspector
+PASS unavailable shot stays visible without spending
+AbilityBlocked 1920x1114
+PASS opening ability shows invalid aim even with no enemy in range
+PASS clicks on a passive unit then an empty tile never move it or open a skill picker
+PASS an adept can cast from the ability chooser and keep its movement
+PASS drag moves on release without journal entries
+PASS the approach, counter and second preview do not duplicate the one attack in the journal
+PASS no unfinished target choice before opening link at 31
+AbilityChoice 1920x1114
+AbilityRotated 1920x1114
+PASS switch map while choosing second skill target
+PASS single-target ability previews without spending
+PASS no repeated details or further casts after spending both attacks
+PASS no unfinished target choice before opening link at 23
+PASS melee skill from the ability chooser still waits for the second target
+PASS no unfinished target choice before opening link at 24
+PASS unavailable link stays visible without spending
+PASS a caster without spirit retains all five abilities and their reasons
+PASS the wheel rotates the skill cylinder
+PASS a horizontal drag rotates back without casting
+PASS chooser blocks end-turn click-through
+PASS right click exits without committing
+AbilityTrio 1920x1114
+AbilityPair 1920x1114
+PASS two owned abilities with only one legal option still require a choice
+AbilityOneReady 1920x1114
+PASS a single manual ability skips the chooser and waits for its real target
+PASS one target completes the single ability once
+PASS self-only skill casts once on ability choice without an arrow or confirmation
+PASS one automatic active ability plus passive triggers casts once with no chooser
+PASS a second click on a single unaffordable ability reports its cost and adds nothing
+PASS clicking portrait and back rank cannot enter a hero
+PASS an occupied first-entry drop cannot displace its unit
+PASS right-click cancels a legal portrait drag without spending the hero's action
+PASS a stale release after UI reload cannot enter the hero or leave first-entry highlights
+PASS P2 portrait drag offers only empty home back-rank squares without spending
+HeroFirstEntry 1920x1114
+PASS P2 first entry commits once, takes all actions and closes its reserve row
+PASS P1 portrait drag offers only empty home back-rank squares without spending
+PASS P1 first entry commits once, takes all actions and closes its reserve row
+PASS the reserve row is unavailable to a hero away from the back rank
+PASS a fresh turn outside the back rank cannot withdraw by dragging
+PASS both heroes' movements and entries leave only the twelve attacks and casts
+PASS scrolling older actions cannot submit an order
+PASS reverse scroll returns to the latest actions
+JournalHistory 1920x1114
+PASS even a lateral move along the back rank prevents withdrawal this turn
+HeroWithdrawDrag 1920x1114
+PASS P2 withdrawal on release spends the whole turn and remembers the departure square
+PASS withdraw remembers the last square, preserves health and status and exposes one hero across seven columns
+PASS no unfinished target choice before opening link at 32
+PASS the blocked diagonal and misaligned entry cannot fall back to the clear column
+PASS the occupied return square cannot be highlighted for re-entry
+PASS only the original square is highlighted when re-entry becomes legal
+HeroReturnDrag 1920x1114
+PASS re-entry restores the same hero on the exact departure square with remaining health and timed status
+PASS P1 withdrawal on release spends the whole turn and remembers the departure square
+CombatPlayChecks PASS
+
+Diagnostics from the final build, editor sessions and three signed player runs
+build4
+  11 Thread prematurely finalized
+sessions4
+  37 Thread prematurely finalized
+compact4
+   1 Shader 'Hidden/Universal Render Pipeline/BokehDepthOfField' is not supported or has been stripped from the build (in 'DepthOfFieldBokehPostProcessPass'). PostProcessing render
+   2 Shader 'Hidden/Universal Render Pipeline/GaussianDepthOfField' is not supported or has been stripped from the build (in 'DepthOfFieldGaussianPostProcessPass'). PostProcessing 
+   1 Shader 'Hidden/Universal Render Pipeline/PaniniProjection' is not supported or has been stripped from the build (in 'PaniniProjectionPostProcessPass'). PostProcessing render p
+  18 Thread prematurely finalized
+normal4
+   1 Shader 'Hidden/Universal Render Pipeline/BokehDepthOfField' is not supported or has been stripped from the build (in 'DepthOfFieldBokehPostProcessPass'). PostProcessing render
+   2 Shader 'Hidden/Universal Render Pipeline/GaussianDepthOfField' is not supported or has been stripped from the build (in 'DepthOfFieldGaussianPostProcessPass'). PostProcessing 
+   1 Shader 'Hidden/Universal Render Pipeline/PaniniProjection' is not supported or has been stripped from the build (in 'PaniniProjectionPostProcessPass'). PostProcessing render p
+  18 Thread prematurely finalized
+wide4
+   1 Shader 'Hidden/Universal Render Pipeline/BokehDepthOfField' is not supported or has been stripped from the build (in 'DepthOfFieldBokehPostProcessPass'). PostProcessing render
+   2 Shader 'Hidden/Universal Render Pipeline/GaussianDepthOfField' is not supported or has been stripped from the build (in 'DepthOfFieldGaussianPostProcessPass'). PostProcessing 
+   1 Shader 'Hidden/Universal Render Pipeline/PaniniProjection' is not supported or has been stripped from the build (in 'PaniniProjectionPostProcessPass'). PostProcessing render p
+  18 Thread prematurely finalized

@@ -36,7 +36,22 @@ public enum CardAffiliationType
 
 public enum AbilityTargetType
 {
-    Self,
+    Self = 0, Ally = 1, Enemy = 2, FirstAlly = 3
+}
+
+public enum ActionType
+{
+    Melee = 0, Ranged = 1
+}
+
+public enum AbilityTrigger
+{
+    Unseal = 0, Echoes = 1, Activate = 2, TurnStart = 3
+}
+
+public enum EffectType
+{
+    Damage = 0, Heal = 1, Armor = 2, RemoveArmor = 3, AddStatus = 4, Cleanse = 5, Modify = 6
 }
 #endregion
 
