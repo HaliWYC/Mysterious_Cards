@@ -11,6 +11,7 @@ internal class CombatSetupInspector : Editor
 
     public override void OnInspectorGUI()
     {
+        CombatAssetSave.Draw(targets, "对战配置");
         var setup = (CombatSetup_SO)target;
         EditorGUILayout.LabelField("开局预览    7 × 7 战区与双方场外行", EditorStyles.boldLabel);
         System.Array.Clear(cells, 0, cells.Length);
@@ -57,7 +58,7 @@ internal class CombatSetupInspector : Editor
                     EditorGUI.DrawRect(rect, Color.Lerp(Color.black, tint, 0.42f));
                     string hint = $"P{-order} 场外英雄 #{entries.Length - order}  瞄准列 {col}";
                     if (hero != null)
-                        hint += $"  生命 {hero.maxHealth}  攻击 {hero.attack}  护甲 {hero.armor}";
+                        hint += $"  生命 {hero.maxHealth}  攻击 {hero.attack}  护甲 {hero.armor}  步幅 {hero.movementRange}";
                     GUI.Label(rect, new GUIContent($"H{-order}", hint), EditorStyles.centeredGreyMiniLabel);
                     continue;
                 }

@@ -1,0 +1,78 @@
+Mysterious Cards · 2026-12-14 · Unity 6000.6.0f1 · 7148ad3 + working changes
+All project game scripts, scenes, data, artwork, localization and tests compared with isolated copies. Unity regenerated URP settings in those copies only.
+./Tests/run.sh   通过 117/117，失败 0
+CombatSceneChecks PASS · 5 个场景 · 2 位英雄，2 副牌，7 种卡，6 张语言表。
+CombatSessionChecks PASS 6 starts x 2 sessions; 12 map switches, 12 UI reloads, 12 edit state restores
+
+macOS Player · Input System · -diag-job-temp-memory-leak-validation
+1280x720   1231 assertions   CombatPlayChecks PASS
+1440x900   1231 assertions   CombatPlayChecks PASS
+1920x1114   1231 assertions   CombatPlayChecks PASS
+-combatCheckQuit
+PASS battle menu has a localized, clickable Quit Game button
+QuitMenu 1440x900
+CombatQuitCheck PASS
+No JobTempAlloc, expired allocation, invalid font reference or managed exception found in these Player logs.
+URP depth of field and Panini shader messages and Unity thread finalization messages at shutdown remain. No credentials for Unity Cloud Diagnostics symbol upload.
+
+Selected 1440x900 checks
+PASS each world-space card keeps its three numbers and distinct non-interactive stat icons
+PASS FXPact shows Damage on #1
+PASS FXPact shows Armor on #3
+FXPact 1440x900
+PASS FXBlock shows Block on #3
+PASS FXBlock shows Damage on #3
+FXBlock 1440x900
+PASS positive modifiers and zero damage have distinct feedback
+PASS aiming alone never starts the cast, injury or curse
+PASS FXShot shows Cast on #1
+PASS FXShot shows Damage on #9
+PASS FXShot shows Debuff on #9
+FXShot 1440x900
+PASS transient effects expire without another command or a second application
+PASS a pure mark never looks like lost health
+PASS FXMark shows Cast on #1
+PASS FXMark shows Debuff on #2
+FXMark 1440x900
+PASS skipping feedback removes the effects but retains the curse
+PASS FXMelee shows Strike on #6
+PASS FXMelee shows Damage on #6
+PASS FXMelee shows Damage on #5
+FXMelee 1440x900
+PASS a blocked cast cannot signal a successful hit
+PASS the final drain choice signals both damage and the zero heal on a full-health ally
+PASS FXCleanse shows Cast on #2
+PASS FXCleanse shows Cleanse on #6
+FXCleanse 1440x900
+PASS reset clears the old effect even when unit IDs repeat
+PASS simultaneous deaths still signal both fallen units and both armor recipients
+PASS FXHeal shows Cast on #1
+PASS FXHeal shows Heal on #12
+FXHeal 1440x900
+
+Win64 Playtest Succeeded StandaloneWindows64 ForceOptimizeScriptCompilation, Il2CPP, CompressTextures, StripDebugSymbols, ShaderLivelinkSupport, CompressWithLz4HC 134567305 bytes, 0 errors, 0 warnings
+Windows release package checked on macOS. No Windows runtime test.
+Windows x64 PE verified Mysterious_Cards.exe
+Windows x64 PE verified UnityPlayer.dll
+Windows x64 PE verified UnityCrashHandler64.exe
+Windows x64 PE verified MonoBleedingEdge/EmbedRuntime/mono-2.0-bdwgc.dll
+Windows x64 PE verified D3D12/D3D12Core.dll
+Windows x64 PE verified dstorage.dll
+Windows x64 PE verified dstoragecore.dll
+Windows x64 PE verified Mysterious_Cards_Data/Plugins/x86_64/lib_burst_generated.dll
+Windows x64 PE verified Mysterious_Cards_Data/Plugins/x86_64/libonigwrap.dll
+Release game assembly contains the current combat controls and omits the automated player tests.
+UnityFS 6000.6.0f1 430 blocks decoded; 19 entries
+Both localization bundles present.
+scene entries ['Boot', 'Persistent', 'UI', 'Combat', 'CombatTest'] [98728, 98756, 98792, 98820, 98852]
+Files 195 Uncompressed bytes 134341463
+ZIP decompressed and compared byte for byte.
+Builds/MysteriousCards-Win64-CombatFX.zip 68376724 bytes
+sha256 490c3d97dc5554a83ce92a1d8334b396f6b0ec3df46ae1ae1bc1447232463dc6
+
+ImageGen · built-in image_gen · transparent background
+Assets/Art/Combat/CombatSymbols.png
+sha256 21964afc97719777f78b184d14b004378dfdb75f4883edfa1a849e2682dbbdca
+Final prompt
+Design a single ultra-minimal 2D HUD icon atlas, the kind of clean flat symbols used on strategy game tokens at only 20 pixels. Square transparent PNG with SIX isolated glyphs, exact arrangement 3 columns by 2 rows with big gaps of fully transparent background between glyphs. No letters, no numerals, no captions, no grid. All six are precise graphic vector silhouettes like road signage. ONLY SOLID FLAT COLORS. No highlights, no gradients, no 3D, no filigree, no textures, no tiny ornaments, no outlines around the whole atlas. Perfectly upright, symmetric, clear at tiny size. Each glyph same size and visually centered in its cell.
+Top row: (1) a simple amber 8-point blunt comic impact sunburst silhouette, with a large circular dark espresso colored disk occupying the center, suitable for superimposing a digit. (2) rounded classic heart silhouette with a thick coral red single border and a solid dark burgundy center. (3) classic simple shield silhouette, thick sky-blue border, very dark navy solid center. Keep the large dark centers of the three top icons TOTALLY BLANK for overlaying text later. Bottom row: (1) simple off-white four-pointed sparkle star solid, (2) a simple off-white medical plus sign solid, (3) a single smooth stylized off-white S-shaped curling tapered wisp of mist like brush calligraphy. These three lower icons are each a single flat white silhouette on transparent. Absolutely minimal, six total icons.

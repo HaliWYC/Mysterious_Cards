@@ -23,6 +23,209 @@ internal static partial class CombatTests
         return action;
     }
 
+    private static void RunSupportSpells()
+    {
+        CardDefinition Spell(string id, int gold, AbilityTargetType target, EffectDefinition effect) =>
+            new(id, new[] { Auto(id, AbilityTrigger.Unseal, target, effect) }, baseCost: new ResourceCost(gold, 0));
+        var mend = Spell("mend", 1, Ally, heal);
+        var insight = Spell("insight", 3, Owner, new EffectDefinition(EffectType.Draw, 2));
+        var veil = Spell("veil", 1, Ally, new EffectDefinition(EffectType.Shield, 1));
+
+        // 关闭自然抽牌，观测效果本身引起的手牌和疲劳变化。
+        void Deal(BattleRules battle, int opening, int limit, params string[] ids) =>
+            battle.PrepareDecks(ids, ids, new DeckRules(opening, 0, limit, false, 0, 10, 10, shuffle: false), 1);
+
+        Test("治疗魔法", "一费恢复指定友军五点生命，场外英雄只记录实际回复量", () =>
+        {
+            var battle = new BattleRules(new[] { mend, Unit("pawn"), Unit("foe", attack: 6) }, gold: 2);
+            var hero = battle.SpawnReserveHero(0, Unit("hero"));
+            var ally = battle.Spawn("pawn", 0, 1);
+            var foe = battle.Spawn("foe", 1, 0);
+            var other = battle.Spawn("pawn", 1, 2);
+            Deal(battle, 2, 2, "mend", "mend");
+            Equal(true, battle.BeginTurn(1, 1));
+            Accept(battle, Hit(battle, 0, 1));
+            Accept(battle, AtCells(BattleAction.Melee(1, other.Id, hero.Id), BoardState.Reserve(0, 2)));
+            Equal(true, battle.BeginTurn(0, 2));
+            var player = battle.Player(0);
+            Reject(battle, PlayEvent(player.Hand[0], foe), FailureReason.NeedAlly);
+            var first = Accept(battle, PlayEvent(player.Hand[0], ally));
+            Equal((9, 8, 1, 5), (ally.CurrentHealth, hero.CurrentHealth, player.Gold,
+                first.Events.Single(e => e.Kind == BattleEventType.Heal).Amount));
+            var second = Accept(battle, AtCells(PlayEvent(player.Hand.Single(), hero), BoardState.Reserve(0, 6)));
+            Equal((10, 0, 2, 2), (hero.CurrentHealth, player.Gold, player.DiscardCount,
+                second.Events.Single(e => e.Kind == BattleEventType.Heal).Amount));
+        });
+
+        Test("抽牌魔法", "三费无目标抽两张，预览不抽牌，满手时先腾出施法牌的位置", () =>
+        {
+            Equal(true, insight.IsAutomaticEvent);
+            var poor = new BattleRules(new[] { insight }, gold: 2);
+            Deal(poor, 1, 1, "insight");
+            Equal(true, poor.BeginTurn(0, 1));
+            Reject(poor, PlayFromHand(poor.Player(0).Hand.Single()), FailureReason.Gold);
+            foreach (int limit in new[] { 1, 2 })
+            {
+                var battle = new BattleRules(new[] { insight, mend, veil }, gold: 3);
+                Deal(battle, 1, limit, "insight", "mend", "veil");
+                Equal(true, battle.BeginTurn(1, 1));
+                var player = battle.Player(1);
+                var cast = PlayFromHand(player.Hand.Single());
+                string before = Snapshot(battle);
+                Equal(true, battle.Preview(cast).Success);
+                Equal(before, Snapshot(battle));
+                var events = Accept(battle, cast).Events;
+                Equal((0, 10, 0, 3 - limit), (player.Gold, player.Spirituality, player.DeckCount, player.DiscardCount));
+                Equal(true, player.Hand.Select(c => c.Card).SequenceEqual(new[] { mend, veil }.Take(limit)));
+                Equal(true, player.Hand.All(c => c.OwnerId == 1 && c.DrawnTurn == 1));
+                Equal(limit, events.Single(e => e.Kind == BattleEventType.Drawn).Amount);
+                Equal(2 - limit, events.Where(e => e.Kind == BattleEventType.HandFull).Sum(e => e.Amount));
+                if (limit == 1)
+                    Equal(veil, events.Single(e => e.Kind == BattleEventType.HandFull).Overflow.Single().Card);
+                Equal((1, 2), (battle.Player(0).Hand.Count, battle.Player(0).DeckCount));
+                Reject(battle, cast, FailureReason.NotInHand);
+            }
+        });
+
+        Test("抽牌疲劳", "空库逐张扣英雄生命，保留护罩与护甲，首次疲劳致死即停止", () =>
+        {
+            foreach (int hp in new[] { 10, 1 })
+            {
+                var battle = new BattleRules(new[] { veil, insight }, gold: 4);
+                var hero = battle.SpawnReserveHero(0, new UnitDefinition("hero", hp, 2, 4, 2, 1, 1, 0,
+                    Array.Empty<AbilityDefinition>()));
+                Deal(battle, 2, 2, "veil", "insight");
+                Equal(true, battle.BeginTurn(0, 1));
+                var player = battle.Player(0);
+                Accept(battle, AtCells(PlayEvent(player.Hand[0], hero), BoardState.Reserve(0, 3)));
+                var events = Accept(battle, PlayFromHand(player.Hand.Single())).Events;
+                Equal((4, hp == 1 ? 0 : 7), (hero.CurrentArmor, hero.CurrentHealth));
+                Equal(false, events.Any(e => e.Kind == BattleEventType.ShieldBroken));
+                Equal(hp == 1 ? "1" : "1,2", string.Join(",", events.Where(e => e.Kind == BattleEventType.Fatigue)
+                    .Select(e => e.Amount)));
+                Equal(hp == 1, battle.IsFinished);
+                if (battle.IsFinished)
+                    Equal((1, BattleEventType.MatchEnded), (battle.WinnerId, events.Last().Kind));
+                else
+                    Equal(true, hero.HasShield);
+            }
+        });
+
+        Test("抽牌遗响", "对方回合触发的抽牌仍由能力拥有者取牌", () =>
+        {
+            var echo = Auto("draw", AbilityTrigger.Echoes, Owner, new EffectDefinition(EffectType.Draw, 1));
+            var battle = new BattleRules(new[] { mend, Unit("foe", attack: 10), Unit("pawn", abilities: new[] { echo }) });
+            battle.Spawn("foe", 0, 0);
+            battle.Spawn("pawn", 1, 1);
+            Deal(battle, 0, 1, "mend");
+            Equal(true, battle.BeginTurn(0, 1));
+            var result = Accept(battle, Hit(battle, 0, 1));
+            Equal((0, mend, 1), (battle.Player(0).Hand.Count, battle.Player(1).Hand.Single().Card,
+                result.Events.Single(e => e.Kind == BattleEventType.Drawn).PlayerId));
+        });
+
+        Test("满手遗响", "对手回合抽到的溢出牌归遗响持有者，不进入任意一方的手牌", () =>
+        {
+            var echo = Auto("draw", AbilityTrigger.Echoes, Owner, new EffectDefinition(EffectType.Draw, 1));
+            var battle = new BattleRules(new[] { mend, veil, Unit("foe", attack: 10), Unit("pawn", abilities: new[] { echo }) });
+            battle.Spawn("foe", 0, 0);
+            battle.Spawn("pawn", 1, 1);
+            Deal(battle, 1, 1, "mend", "veil");
+            Equal(true, battle.BeginTurn(0, 1));
+            var full = Accept(battle, Hit(battle, 0, 1)).Events.Single(e => e.Kind == BattleEventType.HandFull);
+            var copy = full.Overflow.Single();
+            Equal((1, 1, 1, veil), (full.PlayerId, full.Amount, copy.OwnerId, copy.Card));
+            Equal(mend, battle.Player(0).Hand.Single().Card);
+            Equal(mend, battle.Player(1).Hand.Single().Card);
+        });
+
+        Test("玩家目标槽", "抽牌只绑定玩家，与手选护罩共用同一能力时仍只需选一次友军", () =>
+        {
+            var draw = new EffectDefinition(EffectType.Draw, 2);
+            Throws<ArgumentException>(() => Active("bad", Ally, draw));
+            Throws<ArgumentException>(() => Active("bad", Owner, heal));
+            var entry = new AbilityDefinition("both", 1, AbilityTrigger.Unseal, new[] { Owner, Ally },
+                new[] { draw, new EffectDefinition(EffectType.Shield, 1, targetIndex: 1) });
+            var both = new CardDefinition("both", new[] { entry });
+            Equal(Ally, both.PlayTargets.Single());
+            var battle = new BattleRules(new[] { both, mend, Unit("pawn") });
+            var pawn = battle.Spawn("pawn", 0, 0);
+            var hero = battle.SpawnReserveHero(0, Unit("hero"));
+            Deal(battle, 1, 2, "both", "mend");
+            Equal(true, battle.BeginTurn(0, 1));
+            var copy = battle.Player(0).Hand.Single();
+            Reject(battle, PlayFromHand(copy), FailureReason.MissingTarget);
+            var result = Accept(battle, PlayEvent(copy, pawn));
+            Equal((mend, 9, true), (battle.Player(0).Hand.Single().Card, hero.CurrentHealth, pawn.HasShield));
+            Equal("Played,Triggered,Drawn,Fatigue,Shield", string.Join(",", result.Events.Select(e => e.Kind)));
+        });
+
+        Test("英雄护罩", "进退场保留护罩，场外跨列受击共用同一层且不反击", () =>
+        {
+            var battle = new BattleRules(new[] { veil, Unit("foe") });
+            var hero = battle.SpawnReserveHero(0, Unit("hero"));
+            var foe = battle.Spawn("foe", 1, 2);
+            Deal(battle, 1, 1, "veil");
+            Equal(true, battle.BeginTurn(0, 1));
+            Accept(battle, AtCells(PlayEvent(battle.Player(0).Hand.Single(), hero), BoardState.Reserve(0, 6)));
+            Accept(battle, BattleAction.Return(0, hero.Id, 0));
+            Equal(true, hero.HasShield);
+            Equal(true, battle.BeginTurn(1, 2));
+            Equal(true, battle.BeginTurn(0, 3));
+            Accept(battle, BattleAction.Withdraw(0, hero.Id));
+            Equal(true, battle.BeginTurn(1, 4));
+            BattleAction Attack(int column) => AtCells(BattleAction.Melee(1, foe.Id, hero.Id), BoardState.Reserve(0, column));
+            var first = Accept(battle, Attack(2));
+            Equal(hero.Id, first.Events.Single(e => e.Kind == BattleEventType.ShieldBroken).TargetId);
+            Equal((false, 10), (hero.HasShield, hero.CurrentHealth));
+            Accept(battle, Attack(3));
+            Equal((8, 10), (hero.CurrentHealth, foe.CurrentHealth));
+        });
+
+        Test("护罩与近战", "一费保护单个友军且不叠层，普攻与反击分别先破盾，再次交锋才扣护甲和血", () =>
+        {
+            var battle = new BattleRules(new[] { veil, Unit("pawn", armor: 2, attack: 3) }, gold: 2);
+            var ally = battle.Spawn("pawn", 0, 0);
+            var foe = battle.Spawn("pawn", 1, 1);
+            Deal(battle, 2, 2, "veil", "veil");
+            Equal(true, battle.BeginTurn(0, 1));
+            var player = battle.Player(0);
+            Reject(battle, PlayEvent(player.Hand[0], foe), FailureReason.NeedAlly);
+            var cast = Accept(battle, PlayEvent(player.Hand[0], ally));
+            Equal((true, false, 1, 1), (ally.HasShield, foe.HasShield, player.Gold,
+                cast.Events.Single(e => e.Kind == BattleEventType.Shield).Amount));
+            Accept(battle, PlayEvent(player.Hand.Single(), ally));
+            Equal(true, battle.BeginTurn(1, 2));
+            Accept(battle, PlayEvent(battle.Player(1).Hand[0], foe));
+            var first = Accept(battle, Hit(battle, 1, 0)).Events;
+            Equal(2, first.Count(e => e.Kind == BattleEventType.ShieldBroken && e.Amount == 3));
+            Equal(false, first.Any(e => e.Kind == BattleEventType.Damage));
+            foreach (var unit in new[] { ally, foe })
+                Equal((false, 2, 10), (unit.HasShield, unit.CurrentArmor, unit.CurrentHealth));
+            Accept(battle, Hit(battle, 1, 0));
+            foreach (var unit in new[] { ally, foe })
+                Equal((0, 9), (unit.CurrentArmor, unit.CurrentHealth));
+        });
+
+        Test("护罩与能力", "零伤与减益不消耗护罩，同次能力只挡第一段伤害，减益照常生效", () =>
+        {
+            var caster = Ranged(new[] { Active("mark", Enemy, new OnceDamageEffectDefinition(0), mark),
+                Active("burst", Enemy, damage, mark, damage) });
+            var battle = new BattleRules(new[] { veil, caster, Unit("pawn", armor: 1) });
+            var pawn = battle.Spawn("pawn", 0, 0);
+            battle.Spawn("caster", 1, 1);
+            Deal(battle, 1, 1, "veil");
+            Equal(true, battle.BeginTurn(0, 1));
+            Accept(battle, PlayEvent(battle.Player(0).Hand.Single(), pawn));
+            Equal(true, battle.BeginTurn(1, 2));
+            Accept(battle, Cast(battle, 1, "mark", 0));
+            Equal((true, 1, 1), (pawn.HasShield, pawn.Attack, pawn.Statuses.Count));
+            var result = Accept(battle, Cast(battle, 1, "burst", 0));
+            Equal((false, 0, 2, 0, 8), (pawn.HasShield, pawn.Attack, pawn.Statuses.Count, pawn.CurrentArmor, pawn.CurrentHealth));
+            Equal("Activated,ShieldBroken,Added,Damage", string.Join(",", result.Events.Select(e => e.Kind)));
+        });
+    }
+
     private static void RunEventTests()
     {
         var gift = Auto("gift", AbilityTrigger.Unseal, Ally, new EffectDefinition(EffectType.Armor, 3));

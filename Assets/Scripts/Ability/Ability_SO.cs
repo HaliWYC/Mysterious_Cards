@@ -8,7 +8,7 @@ namespace Mysterious_Cards.Ability
     {
         [SerializeField, Min(1)] private int abilityId;
         [SerializeField] private LocalizedString abilityName = new();
-        [SerializeField] private LocalizedString description = new();
+        [SerializeField, InlineDescription] private LocalizedString description = new();
 
         public int AbilityId => abilityId;
         public LocalizedString AbilityName => abilityName;

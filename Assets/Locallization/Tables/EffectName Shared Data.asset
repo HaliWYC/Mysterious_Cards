@@ -31,6 +31,70 @@ MonoBehaviour:
     m_Key: effect.bleed
     m_Metadata:
       m_Items: []
+  - m_Id: 1800000000510
+    m_Key: effect.Draw
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000511
+    m_Key: effect.Shield
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000512
+    m_Key: effect.Scry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000535
+    m_Key: effect.ReadHand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000960
+    m_Key: effect.Dream
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000961
+    m_Key: effect.CrisisSense
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001215
+    m_Key: effect.Stealth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001308
+    m_Key: effect.Fire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001416
+    m_Key: effect.TemporaryGold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001530
+    m_Key: effect.Discover
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001531
+    m_Key: effect.ProtectDivination
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001532
+    m_Key: effect.PredictGold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001533
+    m_Key: effect.GainRevelation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001610
+    m_Key: effect.GrantKeyword
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001611
+    m_Key: effect.RemoveKeyword
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001662
+    m_Key: effect.PredictHarm
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

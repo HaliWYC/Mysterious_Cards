@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using Mysterious_Cards.Cards;
 using UnityEngine;
-using UnityEngine.Sprites;
 
 namespace Mysterious_Cards.Combat
 {
@@ -12,7 +11,56 @@ namespace Mysterious_Cards.Combat
         private static readonly Color Armor = new Color32(146, 207, 250, 255);
         private const float NarrowWidth = 68;
         private readonly Dictionary<string, Sprite> artwork = new();
+        private readonly Dictionary<(PathwayType, SequenceRank), Sprite> sequenceArt = new();
+        private readonly CardManager.FrameSet portraitFrames = new();
         private Texture2D captionFade;
+
+        internal void RegisterPortrait(SequenceData_SO sequence)
+        {
+            if (!sequence)
+                return;
+            if (sequence.Artwork)
+                sequenceArt[(sequence.Pathway, sequence.Rank)] = sequence.Artwork;
+            if (sequence.GoatArtwork)
+                SetArtwork(AdvancementRecipe.GoatCardId, sequence.GoatArtwork);
+            if (sequence.RoseArtwork)
+                SetArtwork(AdvancementRecipe.RoseCardId, sequence.RoseArtwork);
+        }
+
+        internal Sprite Portrait(CardDefinition card)
+        {
+            if (card is UnitDefinition hero && hero.CardId == CombatSetup_SO.HeroCardId &&
+                sequenceArt.TryGetValue((hero.CardAffiliation.Pathway, hero.Rank), out var sprite))
+                return sprite;
+            return Artwork(card.CardId);
+        }
+
+        internal Material ShieldMaterial { get; set; }
+
+        private void DrawPortraitEffects(Rect face, UnitState unit, bool avatar = false)
+        {
+            if (unit.IsStealthed)
+            {
+                Shape(Box(face.center, face.width - 4, face.height - 4), CardFrame.Mist);
+                float y = avatar ? face.yMin + 11 : face.yMax - 34 * CaptionScale(face);
+                DrawStealthBadge(new Vector2(face.xMin + 20, y), unit.StealthTurns);
+            }
+            if (unit.HasShield && ShieldMaterial && Event.current.type == EventType.Repaint)
+                Graphics.DrawTexture(BoardCard.ShieldBounds(face), Texture2D.whiteTexture, BoardCard.ShieldUV,
+                    0, 0, 0, 0, Color.white, ShieldMaterial);
+        }
+
+        private void DrawStealthBadge(Vector2 center, int turns)
+        {
+            var badge = Box(center, turns > 0 ? 36 : 22, 18);
+            Shape(badge, Ink, 0, 7);
+            Shape(badge, Fade(CardFrame.MistLight, 0.7f), 1, 7);
+            var eye = turns > 0 ? center - Vector2.right * 7 : center;
+            foreach (var (from, to) in CardFrame.ClosedEye)
+                Line(eye + from * 0.5f, eye + to * 0.5f, CardFrame.MistLight, 2);
+            if (turns > 0)
+                Text(center + Vector2.right * 8, 15, turns.ToString(), CardFrame.MistLight, 13, true);
+        }
 
         internal Texture2D CaptionFade
         {
@@ -26,6 +74,7 @@ namespace Mysterious_Cards.Combat
 
         public void Dispose()
         {
+            portraitFrames.Dispose();
             if (captionFade)
                 UnityEngine.Object.Destroy(captionFade);
         }
@@ -64,27 +113,26 @@ namespace Mysterious_Cards.Combat
 
         internal Sprite Artwork(string id) => artwork.TryGetValue(id, out var sprite) ? sprite : null;
 
-        // 按图框比例居中裁切，不拉宽人物。只使用当前 Sprite 的 UV 区域。
-        internal static Rect Crop(Sprite sprite, float aspect)
-        {
-            var uv = DataUtility.GetOuterUV(sprite);
-            var crop = Rect.MinMaxRect(uv.x, uv.y, uv.z, uv.w);
-            var center = crop.center;
-            float ratio = aspect / (sprite.rect.width / sprite.rect.height);
-            if (ratio < 1)
-                crop.width *= ratio;
-            else
-                crop.height /= ratio;
-            crop.center = center;
-            return crop;
-        }
+        private static Vector2 PortraitSize(float height) => new(height * CardManager.PortraitAspect, height);
 
-        private static void DrawArtwork(Rect rect, Sprite sprite, bool soften)
+        private static Rect PortraitBox(Vector2 center, float height) => Box(center, height * CardManager.PortraitAspect, height);
+
+        // 按图框比例居中裁切，不拉宽人物。只使用当前 Sprite 的 UV 区域。
+        internal static Rect Crop(Sprite sprite, float aspect, bool alignTop = false) =>
+            CardManager.PortraitCrop(sprite, aspect, alignTop ? 0 : 0.5f);
+
+        private static void DrawArtwork(Rect rect, Sprite sprite, bool soften, bool alignTop = false, float hiddenTop = 0)
         {
             if (Event.current.type != EventType.Repaint)
                 return;
 
-            var crop = Crop(sprite, rect.width / rect.height);
+            var crop = Crop(sprite, rect.width / rect.height, alignTop);
+            // 手牌下端已离屏时只平移可见窗口，仍按整张立绘的比例取样。
+            if (hiddenTop > 0)
+            {
+                crop.yMax -= crop.height * hiddenTop / rect.height;
+                rect.height -= hiddenTop;
+            }
             // 用界面共用材质采样 sRGB 图集，避免线性空间下深色部位发灰。保留拖拽透明度。
             var material = UnityEngine.UI.Graphic.defaultGraphicMaterial;
             var texture = sprite.texture;
@@ -125,12 +173,12 @@ namespace Mysterious_Cards.Combat
             return card.CardId == "guard" ? Jade : Brass;
         }
 
-        private void DrawPortrait(Rect rect, CardDefinition card, Color frame, bool soften = false)
+        private void DrawPortrait(Rect rect, CardDefinition card, Color frame, bool soften = false, float hiddenTop = 0)
         {
             Shape(rect, Ink);
-            var sprite = Artwork(card.CardId);
+            var sprite = Portrait(card);
             if (sprite)
-                DrawArtwork(rect, sprite, soften);
+                DrawArtwork(rect, sprite, soften, card.CardId == AdvancementRecipe.GoatCardId, hiddenTop);
             else
                 DrawCrest(rect, card, Accent(card));
 
@@ -261,7 +309,7 @@ namespace Mysterious_Cards.Combat
                 return;
 
             float width = rect.width - 3;
-            float height = (card is UnitDefinition ? 52 : 34) * CaptionScale(rect);
+            float height = (card is UnitDefinition ? 38 : 34) * CaptionScale(rect);
             var fade = new Rect(rect.x + 1.5f, rect.yMax - height - 1.5f, width, height);
             var color = Color.Lerp(Ink, tint, 0.06f);
             GUI.DrawTexture(fade, CaptionFade, ScaleMode.StretchToFill, true, 0,
@@ -271,28 +319,27 @@ namespace Mysterious_Cards.Combat
         private static float CaptionScale(Rect rect) => Mathf.Clamp(rect.width / 90, 0.95f, 1.6f);
 
         // 详情图在数值之间显示名称，拖拽时只显示攻甲血。
-        private void DrawCaption(Rect rect, string name, Color nameColor, int attack, int armor, int health,
+        private void DrawCaption(Rect rect, string name, Color nameColor, int? attack, int armor, int health,
             Color healthColor)
         {
             float scale = CaptionScale(rect);
-            float y = rect.yMax - 14 * scale;
             float inset = 13 * scale;
-            float left = rect.xMin + inset;
+            float y = rect.yMax - inset;
             float right = rect.xMax - inset;
-            float width = 21 * scale;
-            int size = Mathf.RoundToInt(18 * scale);
-            float badge = width + 1;
-            Shape(Box(new Vector2(right, y - 19 * scale), badge, 16 * scale), Fade(Ink, 0.8f), 0, 5);
-            Text(new Vector2(left, y), width, attack.ToString(), Brass, size, true, true);
-            Text(new Vector2(right, y), width, health.ToString(), healthColor, size, true, true);
-            Text(new Vector2(right, y - 19 * scale), width, armor.ToString(), Armor,
-                Mathf.RoundToInt(15 * scale), true, true);
+            if (attack.HasValue)
+                DrawStat(CombatSymbol.Attack, new Vector2(rect.xMin + inset, y), 23 * scale, attack.Value, Brass);
+            DrawStat(CombatSymbol.Health, new Vector2(right, y), 23 * scale, health, healthColor);
+            if (armor > 0)
+                DrawStat(CombatSymbol.Armor, new Vector2(right, y - 21 * scale), 18 * scale, armor, Armor);
             if (!string.IsNullOrEmpty(name))
-                Text(new Vector2(rect.center.x, y), rect.width - 49 * scale, name, Fade(nameColor, 0.93f),
+            {
+                float extra = attack.HasValue ? 0 : 24 * scale;
+                Text(new Vector2(rect.center.x - extra / 2, y), rect.width - 58 * scale + extra, name, Fade(nameColor, 0.93f),
                     Mathf.RoundToInt(13 * scale), true, true);
+            }
         }
 
-        // 在牌片最终会落下的四角留出金色标记。边列的斜率和换边都沿用真实牌面的投影。
+        // 直接使用牌面的投影坐标，换边后四个金色落点标记仍与牌角重合。
         internal void DrawLanding(BoardGeometry geometry, int cell)
         {
             for (int x = 0; x <= 1; x++)
@@ -316,30 +363,41 @@ namespace Mysterious_Cards.Combat
         {
             Shape(Box(face.center + new Vector2(3, 6), face.width + 6, face.height + 6), Fade(Ink, 0.55f), 0, 5);
             DrawFace(hero.Card, face, legal ? Brass : Silver, true);
+            DrawPortraitEffects(face, hero);
             DrawCaption(face, null, Paper, hero.Attack, hero.CurrentArmor, hero.CurrentHealth, BoardView.HealthColor(hero));
             DrawCrown(face.center - Vector2.up * (face.height / 2 - 9), 0.78f, Brass);
         }
 
-        internal void DrawDeployment(Rect face, CardDefinition card, Rect? target, bool legal)
+        internal void DrawDeployment(Rect face, CardDefinition card, bool legal)
         {
-            // 战区的着色由地砖负责，只有场外英雄行还需要画出列的位置。
-            var tint = legal ? Jade : target.HasValue ? Danger : Silver;
-            if (target.HasValue)
-            {
-                var slot = target.Value;
-                Shape(Box(slot.center, slot.width + 3, slot.height + 3), tint, 2);
-                if (legal)
-                    DrawCorners(slot, Mathf.Min(14, slot.height / 3), Brass);
-            }
-
+            // 场外英雄的合法列和悬停提示统一由 DrawFrame 绘制。
+            var tint = legal ? Jade : Silver;
             if (face.width <= 0)
                 return;
 
+            if (DrawPathwayCard(face, card, legal)) return;
             Shape(Box(face.center + new Vector2(3, 6), face.width + 6, face.height + 6), Fade(Ink, 0.55f), 0, 5);
             DrawFace(card, face, legal && card is UnitDefinition ? Brass : tint, true);
             DrawCosts(face, card);
             if (card is UnitDefinition unit)
                 DrawCaption(face, null, Paper, unit.BaseAttack, unit.BaseArmor, unit.BaseMaxHealth, Color.white);
+        }
+
+        // 拖牌和占卜候选使用与构筑卡池相同的角标锚点。
+        private bool DrawPathwayCard(Rect face, CardDefinition card, bool hot)
+        {
+            if (!portraitFrames.TryDrawPathway(face, card, Portrait(card), hot)) return false;
+            DrawCosts(CardManager.PathwayCost(face, false), CardManager.PathwayCost(face, true), card);
+            if (card is UnitDefinition unit)
+            {
+                float size = Mathf.Clamp(face.width * .19f, 21, 36);
+                var health = CardManager.PathwayStat(face, true);
+                DrawStat(CombatSymbol.Attack, CardManager.PathwayStat(face, false), size, unit.BaseAttack, Brass);
+                DrawStat(CombatSymbol.Health, health, size, unit.BaseMaxHealth, Color.white);
+                if (unit.BaseArmor > 0)
+                    DrawStat(CombatSymbol.Armor, health - Vector2.up * size, size * .8f, unit.BaseArmor, Armor);
+            }
+            return true;
         }
 
         // 无需指定单位的事件以整个战区为落点，场外英雄行不计入范围。
@@ -371,31 +429,33 @@ namespace Mysterious_Cards.Combat
         }
 
         // 放大查看保留名称、阵营和单位编号。
-        internal void DrawInspection(Rect rect, UnitState unit, Func<string, string> text)
+        internal void DrawInspection(Rect rect, UnitState unit, CombatText terms)
         {
-            var tint = unit.OwnerId == 0 ? Coral : Jade;
+            var tint = TeamColor(unit.OwnerId);
             Shape(rect, Ink);
             Shape(rect, Fade(tint, 0.62f), 1, 4);
-            float width = Mathf.Min(rect.width - 10, (rect.height - 72) * 0.7f);
-            float height = width / 0.7f;
+            float width = Mathf.Min(rect.width - 10, (rect.height - 72) * CardManager.PortraitAspect);
+            float height = width / CardManager.PortraitAspect;
             float bottom = Mathf.Min(24, (rect.height - height) / 4);
             var face = new Rect(rect.center.x - width / 2, rect.yMax - bottom - height, width, height);
             DrawFace(unit.Definition, face, unit.IsHero ? Brass : tint, false);
-            DrawCaption(face, text("test." + unit.Card.CardId), unit.IsHero ? Brass : Paper,
-                unit.Attack, unit.CurrentArmor, unit.CurrentHealth, BoardView.HealthColor(unit));
+            DrawPortraitEffects(face, unit);
+            DrawCaption(face, terms.UnitName(unit), unit.IsHero ? Brass : Paper,
+                unit.IsIngredient ? null : unit.Attack, unit.CurrentArmor, unit.CurrentHealth, BoardView.HealthColor(unit));
             if (unit.IsDead)
             {
                 Shape(face, Fade(Ink, 0.72f));
                 Shape(Box(face.center, width, 32), Fade(Ink, 0.88f));
-                Text(face.center, width, text("log.Died"), Paper, 16, true);
+                Text(face.center, width, terms.Text("log.Died"), Paper, 16, true);
             }
             var heading = new Vector2(rect.center.x, (rect.y + face.y) / 2);
-            Text(heading, width, $"P{unit.OwnerId + 1}    #{unit.Id}", tint, 19, true);
+            Text(heading, width, $"{terms.OwnerName(unit.OwnerId)}    #{unit.Id}", tint, 19, true);
+            float margin = unit.IsNeutralCreature ? 88 : 58;
             for (int sign = -1; sign <= 1; sign += 2)
             {
                 var direction = Vector2.right * sign;
-                Diamond(heading + direction * 58, 5, tint);
-                Line(heading + direction * 68, heading + direction * (width / 2 - 10), Fade(tint, 0.52f));
+                Diamond(heading + direction * margin, 5, tint);
+                Line(heading + direction * (margin + 10), heading + direction * (width / 2 - 10), Fade(tint, 0.52f));
             }
         }
     }

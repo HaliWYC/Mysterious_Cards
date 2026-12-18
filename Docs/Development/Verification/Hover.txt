@@ -1,0 +1,81 @@
+Mysterious Cards · 2026-12-14 · Unity 6000.6.0f1 · 7148ad3 + working changes
+Assets/*.cs compared byte for byte with both isolated project copies.
+./Tests/run.sh   通过 117/117，失败 0
+CombatSceneChecks PASS · 5 个场景 · 2 位英雄，2 副牌，7 种卡，6 张语言表。
+CombatSessionChecks PASS 6 starts x 2 sessions; 12 map switches, 12 UI reloads, 12 edit state restores
+
+macOS Player · Input System · -diag-job-temp-memory-leak-validation
+1280x720  1200 assertions  CombatPlayChecks PASS  exit 0
+1440x900  1200 assertions  CombatPlayChecks PASS  exit 0
+1920x1114  1200 assertions  CombatPlayChecks PASS  exit 0
+No JobTempAlloc / expired allocation / invalid font reference / managed exception matched.
+Unity emitted URP depth of field and Panini shader messages and thread finalization messages during shutdown.
+Unity Cloud Diagnostics symbol upload unavailable (no authentication token).
+
+Selected 1440x900 assertions and screenshots
+PASS hand slot 1 starts a fresh hover delay without opening either side panel
+PASS delayed hand tooltip for guard #2 fits above slot 1/10 and is read-only
+PASS hand slot 10 starts a fresh hover delay without opening either side panel
+PASS delayed hand tooltip for guard #20 fits above slot 10/10 and is read-only
+PASS delayed hand tooltip for guard #2 fits above slot 1/6 and is read-only
+HandTooltipBlocked 1440x900
+PASS hand slot 3 starts a fresh hover delay without opening either side panel
+PASS delayed hand tooltip for scout #6 fits above slot 3/6 and is read-only
+PASS hand slot 6 starts a fresh hover delay without opening either side panel
+PASS delayed hand tooltip for scout #12 fits above slot 6/6 and is read-only
+PASS pressing the second scout closes the tooltip before the drag threshold
+PASS hand slot 2 starts a fresh hover delay without opening either side panel
+PASS delayed hand tooltip for adept #3 fits above slot 2/5 and is read-only
+HandTooltipUnit 1440x900
+PASS P1 ranged deployment highlights only its own back row and keeps the hand tooltip hidden throughout the drag
+PASS delayed hand tooltip for pact #6 fits above slot 3/5 and is read-only
+HandTooltipSpell 1440x900
+PASS leaving the hand immediately closes its tooltip
+PASS hand slot 4 starts a fresh hover delay without opening either side panel
+PASS delayed hand tooltip for channel #8 fits above slot 4/5 and is read-only
+HandTooltipSpellEn 1440x900
+PASS changing language clears the previous spell tooltip
+PASS Twin Pact asks for an ally without reopening the card details
+PASS Starveil keeps its automatic recipient and shows only the drop instruction
+PASS P2 confirming an empty path deselects without moving
+PASS P2 Space commits the keyboard path as one movement without a journal entry
+PASS P1 confirming an empty path deselects without moving
+PASS P1 Space commits the keyboard path as one movement without a journal entry
+PASS closing the ability chooser releases the actor
+PASS clicking the same actor again deselects without moving
+PASS an unreachable destination ends click selection for free
+PASS second left click moves once and clears the selection
+AfterClickMove 1440x900
+PASS dragging back to the source releases the selection
+PASS invalid drop clears selection without a partial move
+PASS first right click over the selected caster only cancels movement
+PASS drag movement releases the caster before the next right click
+PASS a rejected cast releases the caster without a cancel click
+PASS C-40 right click cancels after the first target without reopening skills
+PASS cancelling a partial ability releases the actor
+PASS an invalid second skill target releases the actor without partial effects
+PASS C-16 the second target releases the caster with movement still available
+AfterAbility 1440x900
+PASS single-target skill applies immediately and pays once
+PASS holding a hand card over a valid spell recipient suppresses its tooltip throughout the drag
+PASS right click exits and deselects without committing
+
+Windows x64 · build and package checks only · no Windows runtime test
+CombatSceneChecks PASS · 5 个场景 · 2 位英雄，2 副牌，7 种卡，6 张语言表。
+Win64 Playtest Succeeded StandaloneWindows64 ForceOptimizeScriptCompilation, Il2CPP, CompressTextures, StripDebugSymbols, ShaderLivelinkSupport, CompressWithLz4HC 131749600 bytes, 0 errors, 0 warnings
+Windows x64 PE verified Mysterious_Cards.exe
+Windows x64 PE verified UnityPlayer.dll
+Windows x64 PE verified UnityCrashHandler64.exe
+Windows x64 PE verified MonoBleedingEdge/EmbedRuntime/mono-2.0-bdwgc.dll
+Windows x64 PE verified D3D12/D3D12Core.dll
+Windows x64 PE verified dstorage.dll
+Windows x64 PE verified dstoragecore.dll
+Windows x64 PE verified Mysterious_Cards_Data/Plugins/x86_64/lib_burst_generated.dll
+Windows x64 PE verified Mysterious_Cards_Data/Plugins/x86_64/libonigwrap.dll
+Release game assembly contains the current combat controls and omits the automated player tests.
+Both localization bundles present.
+scene entries ['Boot', 'Persistent', 'UI', 'Combat', 'CombatTest'] [98696, 98724, 98760, 98788, 98820]
+Files 195 Uncompressed bytes 131523442
+ZIP decompressed and compared byte for byte.
+Builds/MysteriousCards-Win64-Hover.zip 66100046 bytes
+sha256 61b162fe0cdf60a5d84518d94d721cc098ff74faa6e57865f115e8c418b993c5

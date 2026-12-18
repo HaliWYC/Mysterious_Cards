@@ -22,3 +22,12 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:a5079a9b8ab91405ca0df7b0342cc402
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: cardAbility.Activate.desc
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []

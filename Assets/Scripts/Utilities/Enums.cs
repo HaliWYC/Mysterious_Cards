@@ -24,7 +24,27 @@ public enum ItemType
 
 public enum CardRarity
 {
-    Standard = 0, Grade3 = 1, Grade2 = 2, Grade1 = 3, Grade0 = 4
+    // 4 级档案沿用 Standard 和原始序号，保持既有卡表、联机数据及筛选顺序兼容。
+#if UNITY_EDITOR
+    [UnityEngine.InspectorName("4 级档案")]
+#endif
+    Standard = 0,
+#if UNITY_EDITOR
+    [UnityEngine.InspectorName("3 级档案")]
+#endif
+    Grade3 = 1,
+#if UNITY_EDITOR
+    [UnityEngine.InspectorName("2 级档案")]
+#endif
+    Grade2 = 2,
+#if UNITY_EDITOR
+    [UnityEngine.InspectorName("1 级档案")]
+#endif
+    Grade1 = 3,
+#if UNITY_EDITOR
+    [UnityEngine.InspectorName("0 级档案")]
+#endif
+    Grade0 = 4
 }
 
 public enum CardAffiliationType
@@ -36,7 +56,8 @@ public enum CardAffiliationType
 
 public enum AbilityTargetType
 {
-    Self = 0, Ally = 1, Enemy = 2, FirstAlly = 3
+    Self = 0, Ally = 1, Enemy = 2, FirstAlly = 3, Owner = 4, AllEnemies = 5, Cell = 6, Hero = 7,
+    EnemyCharacter = 8 // 敌方单位与英雄，排除材料生物
 }
 
 public enum ActionType
@@ -44,16 +65,39 @@ public enum ActionType
     Melee = 0, Ranged = 1
 }
 
+// 关键词的数值同时用于卡表和房间快照。每项占用一个独立的位。
+[System.Flags]
+public enum UnitKeyword
+{
+    None = 0,
+    Vigil = 1
+}
+
 public enum AbilityTrigger
 {
-    Unseal = 0, Echoes = 1, Activate = 2, TurnStart = 3
+    Unseal = 0, Echoes = 1, Activate = 2, TurnStart = 3, Advance = 4, Passive = 5, Fulfillment = 6,
+    HeroProtected = 7, ActiveMove = 8
 }
+
+public enum ChargeTrigger { CardPlayed = 0, TurnStart = 1, TurnEnd = 2, Deployed = 3, PreciseKill = 4 }
+public enum ChargeCount { Fixed = 0, AlliedUnits = 1, StartingDeck = 2 }
+
+// 每个能力条目独立配置。None 时不展示启示选项。
+public enum RevelationEffect { None = 0, Retry = 1, Preserve = 2, Draw = 3, DivineGold = 4, SecondAlly = 5 }
 
 public enum EffectType
 {
-    Damage = 0, Heal = 1, Armor = 2, RemoveArmor = 3, AddStatus = 4, Cleanse = 5, Modify = 6
+    Damage = 0, Heal = 1, Armor = 2, RemoveArmor = 3, AddStatus = 4, Cleanse = 5, Modify = 6,
+    Draw = 7, Shield = 8, Scry = 9, ReadHand = 10, Dream = 11, CrisisSense = 12, Stealth = 13, Fire = 14,
+    TemporaryGold = 15, Discover = 16, ProtectDivination = 17, PredictGold = 18, GainRevelation = 19,
+    GrantKeyword = 20, RemoveKeyword = 21, PredictHarm = 22,
+    ReduceCrisisCooldown = 23, EnsureCrisis = 24, TemporaryMovement = 25, StepAttack = 26,
+    RetreatStealth = 27, ReplayOnPrecision = 28, ConjureKnives = 29, PreciseDraw = 30, PreciseReturn = 31
 }
 #endregion
+
+[System.Flags]
+public enum ClownAct { None = 0, Safe = 1, Precision = 2, Dance = 4 }
 
 #region Sequence
 

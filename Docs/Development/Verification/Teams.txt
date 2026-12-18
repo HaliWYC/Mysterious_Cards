@@ -1,0 +1,42 @@
+2026-12-14 · Unity 6000.6.0f1 · Teams
+通过 117/117，失败 0
+CombatSceneChecks PASS · 5 个场景 · 2 位英雄，2 副牌，7 种卡，6 张语言表。
+CombatSessionChecks PASS 6 starts x 2 sessions; 12 map switches, 12 UI reloads, 12 edit state restores
+macOS 1440x900 · 1280 assertions (includes repeat checks) · CombatPlayChecks PASS · exit 0
+macOS 1280x720 · 1280 assertions (includes repeat checks) · CombatPlayChecks PASS · exit 0
+Ad hoc signed macOS build verified with codesign. No Windows runtime test.
+
+PASS a repeatable first ally remains eligible after UI reload checks team and targeting on 6 cards from P2's side
+PASS aim Conduit from the chosen scout checks team and targeting on 2 cards from P2's side
+PASS automatic event has no individual targets checks team and targeting on 2 cards from P1's side
+PASS cancelled drain checks team and targeting on 10 cards from P2's side
+PASS cancelled multi-target spell checks team and targeting on 6 cards from P2's side
+PASS caster-free ally targeting across identical scouts checks team and targeting on 6 cards from P2's side
+PASS corner heal checks team and targeting on 14 cards from P1's side
+PASS drain switches from enemy to ally without dimming the chosen enemy checks team and targeting on 10 cards from P2's side
+PASS enemy mark checks team and targeting on 10 cards from P2's side
+PASS front blocker remains eligible while the enemy behind it is dimmed checks team and targeting on 5 cards from P2's side
+PASS melee drag without dimming other cards checks team and targeting on 10 cards from P2's side
+PASS opposing copies of the adept use distinct team colors
+PASS pending drain after map switch checks team and targeting on 10 cards from P2's side
+PASS pick a Conduit caster checks team and targeting on 2 cards from P2's side
+PASS reserve target does not focus a battlefield unit checks team and targeting on 2 cards from P2's side
+PASS same adept portraits after changing perspective checks team and targeting on 14 cards from P1's side
+PASS same adept portraits after changing perspective checks team and targeting on 14 cards from P2's side
+PASS same ally under both targeting numbers checks team and targeting on 6 cards from P2's side
+PASS the first ally remains a legal second target without paying or confirming
+PASS top center of the portrait remains clear of stat labels and opaque bars
+
+Win64 Playtest Succeeded StandaloneWindows64 ForceOptimizeScriptCompilation, Il2CPP, CompressTextures, StripDebugSymbols, ShaderLivelinkSupport, CompressWithLz4HC 126154542 bytes, 0 errors, 0 warnings
+Windows x64 PE verified Mysterious_Cards.exe
+Release game assembly contains the current combat controls and omits the automated player tests.
+UnityFS 6000.6.0f1 430 blocks decoded; 19 entries
+Art asset in UnityFS NocturneCourt
+Art asset in UnityFS TideCourt
+Art asset in UnityFS NocturneChibi
+Both localization bundles present.
+scene entries ['Boot', 'Persistent', 'UI', 'Combat', 'CombatTest'] [98760, 98788, 98824, 98852, 98884]
+Files 195 Uncompressed bytes 125929352
+ZIP decompressed and compared byte for byte.
+Builds/MysteriousCards-Win64-Teams.zip 61213968 bytes
+sha256 86b0e6dad1eaae6e47aa6cad4178d3fe2acfa602e83d5cb3bc84db9026e761b8

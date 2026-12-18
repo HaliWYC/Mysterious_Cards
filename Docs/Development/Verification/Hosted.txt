@@ -1,0 +1,30 @@
+诡秘卡牌 · Host 好友房间试玩包
+2026-12-14 至 2026-12-15    Unity 6000.6.0f1    Apple 芯片 Mac
+
+日常检查
+./Tests/run.sh    193/193 通过
+./Server/test.sh    6 组通过，包括单独监听回环地址、带密钥路径、浏览器请求拒绝和连接器状态
+CombatSessionChecks.Begin    6 个场景入口各两轮，12 次换图、UI 重载、双方视角及编辑状态还原均通过
+
+双端检查
+./Tests/LocalRooms.command --check-host-local
+    两个 Mac 客户端。本机模拟隧道，实际启动随包服务端，取消创建后可以重新建房。
+./Tests/LocalRooms.command --check-host
+    同一台 Mac 上两个独立客户端。P1 从游戏内启动服务和真实 Cloudflare 隧道。
+    P2 未启动服务，读取完整邀请后通过公网 WSS 加入。测试通过临时文件传递复制内容，不改系统剪贴板。
+    双方准备、开局能力、己方朝下、英雄进场、私有占卜、断线恢复、部署、投降、再战保持服务、
+    退出停止服务、本地双人、教学与人机通过。测试完成后无自启服务或隧道残留。
+./Tests/LocalRooms.command --check
+    两个 Mac 游戏进程走 127.0.0.1，六位码建房、加入、对战、重连和再战通过。
+
+试玩包
+Windows x64    Unity 编译 0 错误 0 警告。验证 ZIP、x64 PE、Unity 运行文件及 win-x64 服务端的 331 项运行依赖。
+macOS 通用版    Unity 编译 0 错误 3 警告，涉及 iOS 本地化元数据、Intel 架构未来弃用、Unity Cloud 未上传调试符号。
+    验证 ZIP、临时签名、应用启动和退出。Apple 芯片与 Intel 两套服务端各验证 328 项运行依赖。
+    分别原生和通过 Rosetta 启动云隧道工具查询版本，再以模拟隧道验证服务端启动、私有路径和退出。
+    未经 Apple 公证。未在 Intel Mac 或 Windows 真机测试，未验证两地或跨境网络质量。
+两端检查了五个场景、双语资源、无测试入口、随包 .NET 10.0.16、cloudflared 2026.12.0 摘要、许可证及 game.json 一致性。
+
+SHA-256
+71eefd84cae2ea1f52980d1a7ae2587bc7a623d932711a8895eaf7ef71682e37  MysteriousCards-Win64-Host.zip
+61b6928e7a5eded341085cb2711899bbeb7fa3b3a4b0412f6ceb73c6597618da  MysteriousCards-macOS-Host.zip

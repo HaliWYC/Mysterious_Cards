@@ -18,8 +18,8 @@ public class CombatScene : MonoBehaviour
     public Shader courtShader;
     [Tooltip("地图两侧的环境粒子，留空关闭。")] public Shader moteShader;
     [InspectorName("以气泡替代星火")] public bool bubbles;
-    [Tooltip("世界格宽与平均纵深。45° 俯视时按相机距离分配各排纵深，使远近牌面比例一致。")]
-    public Vector2 cellSize = new(1.15f, 2.08f);
+    [Tooltip("地砖宽度与平均纵深。在 45° 透视下逐排补偿纵深，靠近玩家的两排略微加高。")]
+    public Vector2 cellSize = new(1.15f, 2.12f);
     public Color upper = new Color32(49, 38, 43, 255);
     public Color lower = new Color32(25, 51, 57, 255);
     public Color common = new Color32(39, 45, 52, 255);
@@ -44,6 +44,12 @@ public class CombatScene : MonoBehaviour
                 if (card && card.Artwork)
                     View.SetArtwork(card.CardId, card.Artwork);
             View.SetArtwork(CombatSetup_SO.HeroCardId, setup.heroArtwork);
+            foreach (var hero in new[] { setup.p1Hero, setup.p2Hero })
+            {
+                View.Overlay.RegisterPortrait(hero.sequence);
+                if (hero.sequence)
+                    View.Overlay.RegisterPortrait(hero.sequence.NextSequence);
+            }
             Bind(battle);
         }
         catch
@@ -62,10 +68,10 @@ public class CombatScene : MonoBehaviour
         RefreshBoard();
     }
 
-    // 本地轮流操作跟随行动方。联机时可在此改用本机玩家的席位。
+    // 本地轮流操作跟随行动方，联机和人机固定在本机席位。
     internal void RefreshBoard()
     {
-        View.Sync(Battle.Board, Battle.CurrentPlayer);
+        View.Sync(Battle);
     }
 
     public void Detach()

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Mysterious_Cards.Ability;
+using Mysterious_Cards.Effects;
 #if UNITY_5_3_OR_NEWER
 using UnityEngine;
 #endif
@@ -80,12 +81,22 @@ namespace Mysterious_Cards.Cards
         public IReadOnlyList<AbilityTargetType> PlayTargets { get; }
         public bool RequiresCaster { get; }
         public int SpellRange { get; }
-        public bool IsAutomaticEvent => CardType == CardType.Event && !RequiresCaster && PlayTargets.Count == 0;
+        public bool IsDivination { get; }
+        public bool IsToken { get; }
+        public bool IsKnife { get; }
+        public bool UsesHeroCaster => RequiresCaster && IsToken && IsKnife;
+        public bool Evanescent { get; }
+        public int Sequence { get; }
+        // 选格法术提交逻辑格号，不将该格上的单位当作手选目标。
+        public EffectDefinition FireEffect { get; }
+        public bool TargetsCell => FireEffect != null;
+        public bool IsAutomaticEvent => CardType == CardType.Event && !RequiresCaster && !TargetsCell && PlayTargets.Count == 0;
 
         public CardDefinition(string cardId, IEnumerable<AbilityDefinition> abilities,
             CardType cardType = CardType.Event, ResourceCost baseCost = default,
             CardRarity cardRarity = CardRarity.Standard, CardAffiliation? cardAffiliation = null,
-            bool requiresCaster = false, int spellRange = 0)
+            bool requiresCaster = false, int spellRange = 0, bool isDivination = false,
+            bool isToken = false, bool isKnife = false, bool evanescent = false, int sequence = 9)
         {
             if (string.IsNullOrWhiteSpace(cardId) || cardId != cardId.Trim())
                 throw new ArgumentException("卡牌ID不能为空或带首尾空格。", nameof(cardId));
@@ -121,15 +132,26 @@ namespace Mysterious_Cards.Cards
                 if (!entryIds.Add(ability.EntryId))
                     throw new ArgumentException($"卡牌 {cardId} 有重复条目 {ability.EntryId}。");
 
+                if (ability.Effects[0].Type is EffectType.Discover or EffectType.PredictGold or EffectType.PredictHarm &&
+                    (cardType != CardType.Event || requiresCaster || copy.Count != 1))
+                    throw new NotSupportedException("发现与占卜法术需要单独一项启封能力且无需指定施法者。");
+
+                if (ability.Targets.Contains(AbilityTargetType.Cell))
+                {
+                    if (cardType != CardType.Event || requiresCaster || copy.Count != 1 || ability.Effects.Count != 1)
+                        throw new NotSupportedException("选格法术使用一个独立的启封效果，无需指定施法者。");
+                    FireEffect = ability.Effects[0];
+                }
+
                 if (cardType == CardType.Event &&
                     (ability.Trigger != AbilityTrigger.Unseal || ability.Targets.Contains(AbilityTargetType.Self)))
-                    throw new NotSupportedException($"事件条目 {ability.EntryId} 需要打出触发和场上单位目标。");
+                    throw new NotSupportedException($"事件条目 {ability.EntryId} 必须使用打出触发，且不能以事件牌自身为目标。");
 
                 if (ability.Trigger == AbilityTrigger.Unseal)
                 {
                     foreach (var slot in ability.Targets)
                     {
-                        if (slot != AbilityTargetType.Ally && slot != AbilityTargetType.Enemy)
+                        if (!AbilityDefinition.IsManualTarget(slot))
                             continue;
                         if (cardType != CardType.Event)
                             throw new NotSupportedException($"单位启封条目 {ability.EntryId} 需要自动确定目标。");
@@ -147,6 +169,11 @@ namespace Mysterious_Cards.Cards
             PlayTargets = playTargets.AsReadOnly();
             RequiresCaster = requiresCaster;
             SpellRange = spellRange;
+            IsDivination = isDivination;
+            IsToken = isToken;
+            IsKnife = isKnife;
+            Evanescent = evanescent;
+            Sequence = sequence;
         }
     }
 }

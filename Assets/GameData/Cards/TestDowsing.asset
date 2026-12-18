@@ -1,0 +1,93 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c377ff7d09b471889915988cd8c5d49, type: 3}
+  m_Name: TestDowsing
+  m_EditorClassIdentifier: Assembly-CSharp::Mysterious_Cards.Cards.EventCardData_SO
+  cardId: dowsing
+  cardRarity: 1
+  isDivination: 0
+  isToken: 0
+  isKnife: 0
+  evanescent: 0
+  cardName:
+    m_TableReference:
+      m_TableCollectionName: GUID:3d10e115ca3e84d84909ed35765d637e
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: test.dowsing
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  artwork: {fileID: 21300000, guid: e0377f53fbb04557af256008a0f8518e, type: 3}
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:3d10e115ca3e84d84909ed35765d637e
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: test.dowsing.desc
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  baseCost:
+    gold: 1
+    spirituality: 1
+  cardAffiliation:
+    type: 2
+    pathway: 1
+  cardAbilities:
+  - entryId: unseal
+    description:
+      m_TableReference:
+        m_TableCollectionName: GUID:3d10e115ca3e84d84909ed35765d637e
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: test.dowsing.desc
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    successDescription:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    failureDescription:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    template: {fileID: 11400000, guid: 7a9cf6ce30554e0cac4b7e81cb271be2, type: 2}
+    cost:
+      gold: 0
+      spirituality: 0
+    chargeCost: 0
+    revelation: 3
+    range: 0
+    targets: 04000000i
+    effects:
+    - targetIndex: 0
+      effect: {fileID: 11400000, guid: 56ded3aca24f4d18a866e86b9dacc329, type: 2}
+  sequence: 9
+  archiveTags: []
+  derivatives: []
+  requiresCaster: 0
+  spellRange: 3
+  references:
+    version: 2
+    RefIds: []

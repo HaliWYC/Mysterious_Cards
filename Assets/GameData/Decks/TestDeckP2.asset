@@ -14,16 +14,38 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DeckData_SO
   entries:
   - card: {fileID: 11400000, guid: 4ff90d43d181433a9e60938a8bbd0a32, type: 2}
-    count: 5
+    count: 2
   - card: {fileID: 11400000, guid: e29523638415423f82c055e3ff67ac28, type: 2}
-    count: 5
+    count: 2
   - card: {fileID: 11400000, guid: a7ad838ca2104110816cdd22b5bbd06d, type: 2}
-    count: 5
+    count: 2
   - card: {fileID: 11400000, guid: ded176958a0a49f092d78f1b6073c29d, type: 2}
-    count: 5
-  - card: {fileID: 11400000, guid: 4596b5c14ce340219c2384c72806e471, type: 2}
     count: 2
-  - card: {fileID: 11400000, guid: 76b0c53f9a424debadd90d5d926475df, type: 2}
+  - card: {fileID: 11400000, guid: cca3b15478464ed4a50d87128f23dc71, type: 2}
     count: 2
-  - card: {fileID: 11400000, guid: 2f5a28723db649a1af0027fb6bb9aaa1, type: 2}
+  - card: {fileID: 11400000, guid: 5aa759d811864838bb75a2f2760b7d05, type: 2}
+    count: 2
+  - card: {fileID: 11400000, guid: 64852cefa2094c8593162ac102fa75a8, type: 2}
+    count: 2
+  - card: {fileID: 11400000, guid: f735fd2ce0ca475faf261bb4721ee0b1, type: 2}
+    count: 2
+  - card: {fileID: 11400000, guid: 004b2b8c00c24609adfe007060afce66, type: 2}
+    count: 2
+  - card: {fileID: 11400000, guid: 9de08fa291894d3d854991a99dcdb5f1, type: 2}
+    count: 2
+  - card: {fileID: 11400000, guid: 4020281e5b6d46d1b366b694db52e839, type: 2}
+    count: 2
+  - card: {fileID: 11400000, guid: 944d11db8d984ce3ba1fd0646c166641, type: 2}
+    count: 2
+  - card: {fileID: 11400000, guid: 70ea989483654783a95de8a788c5bf60, type: 2}
+    count: 2
+  - card: {fileID: 11400000, guid: d67288bb45ed42a0a27501e13eacb7f4, type: 2}
+    count: 2
+  - card: {fileID: 11400000, guid: 9cb7f12b860a41d79157ab0e6abee67a, type: 2}
+    count: 2
+  - card: {fileID: 11400000, guid: 98caa491b195473f833d4eb9e6d49b4c, type: 2}
+    count: 2
+  - card: {fileID: 11400000, guid: e8452b74b1cb4fd089454598b2800d9d, type: 2}
+    count: 2
+  - card: {fileID: 11400000, guid: d80d3e0d5e604ab99591634f6b797244, type: 2}
     count: 2

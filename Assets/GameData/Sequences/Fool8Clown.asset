@@ -1,0 +1,90 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79f14b96ca74b4a56aa873067871805a, type: 3}
+  m_Name: Fool8Clown
+  m_EditorClassIdentifier: Assembly-CSharp::SequenceData_SO
+  pathway: 1
+  rank: 8
+  sequenceName:
+    m_TableReference:
+      m_TableCollectionName: GUID:3d10e115ca3e84d84909ed35765d637e
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: test.clown
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  digestionLimit: 12
+  digestionInterval: 2
+  artwork: {fileID: 21300000, guid: f877e103cc1547029b03720223fb902b, type: 3}
+  spiritBonus: 2
+  goldCost: 3
+  recipe: {fileID: 11400000, guid: 76ab37ab76a2408cb64fb9016d54a444, type: 2}
+  nextSequence: {fileID: 0}
+  candidates:
+  - entryId: agile
+    description:
+      m_TableReference:
+        m_TableCollectionName: GUID:3d10e115ca3e84d84909ed35765d637e
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: test.agile.desc
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    template: {fileID: 11400000, guid: 4ba6551aade648e69469c09694736612, type: 2}
+    cost:
+      gold: 0
+      spirituality: 0
+    range: 0
+    targets: 00000000
+    effects:
+    - targetIndex: 0
+      effect: {fileID: 11400000, guid: 1700064e57514381816083925c7b7705, type: 2}
+  - entryId: cardThrow
+    description:
+      m_TableReference:
+        m_TableCollectionName: GUID:3d10e115ca3e84d84909ed35765d637e
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: test.cardThrow.desc
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    template: {fileID: 11400000, guid: bed24ae7899b4b6f9f5df9f001a5556d, type: 2}
+    cost:
+      gold: 0
+      spirituality: 1
+    range: 4
+    targets: 00000000
+    effects:
+    - targetIndex: 0
+      effect: {fileID: 11400000, guid: 42f3c21faf754b9f8c9a4937608023d9, type: 2}
+  - entryId: crisisSense
+    description:
+      m_TableReference:
+        m_TableCollectionName: GUID:3d10e115ca3e84d84909ed35765d637e
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: test.crisisSense.desc
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    template: {fileID: 11400000, guid: a796e89866094e05ba326687eb4c3d19, type: 2}
+    cost:
+      gold: 0
+      spirituality: 0
+    range: 0
+    targets: 00000000
+    effects:
+    - targetIndex: 0
+      effect: {fileID: 11400000, guid: cef6ed492f264784bad89f02117a1e9b, type: 2}

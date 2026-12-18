@@ -12,16 +12,20 @@ namespace Mysterious_Cards.Combat
         private static readonly float Sin = Mathf.Sin(Pitch * Mathf.Deg2Rad);
         private static readonly float Cos = Mathf.Cos(Pitch * Mathf.Deg2Rad);
         // 近边为远边的 (1 + r) / (1 - r) 倍。保留桌面纵深，卡图始终按自身比例裁切。
-        private const float DepthRatio = 0.16f;
-        private const float FarMargin = 34;
-        private const float NearMargin = 44;
+        private const float DepthRatio = 0.15f;
+        private const float NearRowBias = 0.085f;
+        private const float ReserveBand = 32;
         public const float GroundHeight = -0.20f;
-        private const float Gap = 0.02f;
-
-        private const float CardWidth = 0.938f;
-        private const float CardLength = 0.946f;
+        // 只收窄地砖和牌面，不挪动格心、场外列或相机。
+        private const float ColumnGap = 0.035f;
+        private const float RowGap = 0.02f;
+        private const float TileWidth = 1 - ColumnGap;
+        private const float TileDepth = 1 - RowGap;
+        // 纵向保留原牌高，横向按各排投影后的立绘比例收窄，不越过地砖边缘。
+        private const float CardCoverage = 0.958f / 0.98f;
         private const float Thickness = 0.012f;
         private readonly float[] edges = new float[BoardState.Rows + 1];
+        private readonly float[] cardWidthCoverage = new float[BoardState.Rows];
         private readonly Vector3 origin;
         private readonly Vector2 step;
         private readonly Vector2 principal;
@@ -34,8 +38,9 @@ namespace Mysterious_Cards.Combat
             return edges[row] - edges[row + 1];
         }
 
-        public Vector3 TileSize(int cell) => new(step.x * (1 - Gap), 0.067f, Length(cell) * (1 - Gap));
-        public Vector3 CardSize(int cell) => new(step.x * CardWidth, Thickness, Length(cell) * CardLength);
+        public Vector3 TileSize(int cell) => new(step.x * TileWidth, 0.067f, Length(cell) * TileDepth);
+        public Vector3 CardSize(int cell) => new(step.x * TileWidth * cardWidthCoverage[cell / BoardState.Columns], Thickness,
+            Length(cell) * TileDepth * CardCoverage);
 
         // 只调整显示尺寸。棋盘索引、距离及技能射线始终使用原行列。
         public int ViewerId { get; private set; }
@@ -47,13 +52,25 @@ namespace Mysterious_Cards.Combat
                 throw new ArgumentOutOfRangeException(nameof(viewerId));
             ViewerId = viewerId;
 
-            // 同一视角下，投影宽度与相机深度成反比，高度则是前后边深度倒数之差。
-            // 让相邻边的深度成等比数列，七排的投影宽高比就一致，远处仍然显小。
+            // 从远到近按相机深度等比划分，再把中间几道分界线略向远处移。
+            // 修正在两端和第一排的下沿为零，保留最远排的尺寸，最近排增高约 5%。
+            const float firstEdge = 1f / BoardState.Rows;
             for (int i = 0; i <= BoardState.Rows; i++)
             {
                 float t = (ViewerId == 0 ? BoardState.Rows - i : i) / (float)BoardState.Rows;
+                t -= NearRowBias * t * (1 - t) * (t - firstEdge);
                 float depth = (1 + DepthRatio) * Mathf.Pow((1 - DepthRatio) / (1 + DepthRatio), t);
                 edges[i] = Facing * distance * (depth - 1) / Cos;
+            }
+
+            // 以每排中央格的两条中线计算，边列只随桌面倾斜，保持相同的裁切范围。
+            for (int row = 0; row < BoardState.Rows; row++)
+            {
+                int cell = BoardState.Index(row, BoardState.Columns / 2);
+                float width = Mathf.Abs(TilePoint(cell, 1, 0.5f, Thickness).x - TilePoint(cell, 0, 0.5f, Thickness).x);
+                float height = Mathf.Abs(TilePoint(cell, 0.5f, 0.5f + CardCoverage / 2, Thickness).y -
+                    TilePoint(cell, 0.5f, 0.5f - CardCoverage / 2, Thickness).y);
+                cardWidthCoverage[row] = Mathf.Min(CardCoverage, height * CardManager.PortraitAspect / width);
             }
         }
 
@@ -68,12 +85,12 @@ namespace Mysterious_Cards.Combat
             float length = step.y * BoardState.Rows;
             // 近边较宽。先依近边宽度、全场高度取较小缩放，再补偿远近两半的投影高度差。
             distance = length * Cos / (2 * DepthRatio);
-            SetViewer(viewerId);
             float scale = Mathf.Min((Table.width - 130) * (1 - DepthRatio) / width,
-                (Table.height - FarMargin - NearMargin) * (1 - DepthRatio * DepthRatio) / (length * Sin));
+                (Table.height - ReserveBand * 2) * (1 - DepthRatio * DepthRatio) / (length * Sin));
             focal = scale * distance;
             float halfHeight = scale * length * Sin / (2 * (1 - DepthRatio * DepthRatio));
-            principal = Table.center - Vector2.up * (halfHeight * DepthRatio + (NearMargin - FarMargin) / 2);
+            principal = Table.center - Vector2.up * (halfHeight * DepthRatio);
+            SetViewer(viewerId);
         }
 
         // 偏轴透视让光轴通过棋盘原点，窗口宽高比不改变瞄准点。
@@ -113,7 +130,7 @@ namespace Mysterious_Cards.Combat
             float width = art.width * factor;
             float height = art.height * factor;
             var shift = principal - viewport.center;
-            material.SetFloat("_TileAspect", step.y * Sin / step.x);
+            material.SetFloat("_TileAspect", step.y * TileDepth * Sin / (step.x * TileWidth));
             material.SetVector("_Ground", new Vector4(origin.x, origin.z,
                 step.x * BoardState.Columns / 2, step.y * BoardState.Rows / 2));
             // 手绘道具有固定的上下方向。换边时左右互换，同时保留竖直朝向。
@@ -137,9 +154,13 @@ namespace Mysterious_Cards.Combat
                 * (focal / (distance + delta.z * Cos - height * Sin));
         }
 
+        public Vector2 TilePoint(int cell, float x, float y, float height = 0) =>
+            GridPoint(cell / BoardState.Columns + 0.5f + (y - 0.5f) * TileDepth,
+                cell % BoardState.Columns + 0.5f + (x - 0.5f) * TileWidth, height);
+
         public Vector2 CardPoint(int cell, float x, float y) =>
-            GridPoint(cell / BoardState.Columns + 0.5f + (y - 0.5f) * CardLength,
-                cell % BoardState.Columns + 0.5f + (x - 0.5f) * CardWidth, Thickness);
+            TilePoint(cell, 0.5f + (x - 0.5f) * cardWidthCoverage[cell / BoardState.Columns],
+                0.5f + (y - 0.5f) * CardCoverage, Thickness);
 
         // Tooltip 只在牌面内触发，反投影到牌片顶面，排除格边和斜边外的空白。
         public bool ContainsCard(int cell, Vector2 point)
@@ -191,8 +212,8 @@ namespace Mysterious_Cards.Combat
                 row++;
             float y = row + Mathf.InverseLerp(edges[row], edges[row + 1], local.z);
             int col = Mathf.FloorToInt(x);
-            if (!includeGaps && Mathf.Min(Mathf.Min(x - col, col + 1 - x),
-                    Mathf.Min(y - row, row + 1 - y)) < Gap / 2)
+            if (!includeGaps && (Mathf.Min(x - col, col + 1 - x) < ColumnGap / 2 ||
+                    Mathf.Min(y - row, row + 1 - y) < RowGap / 2))
                 return -1;
             return BoardState.Index(row, col);
         }
@@ -200,13 +221,11 @@ namespace Mysterious_Cards.Combat
         // 只供路径和提示图标使用，取梯形内的安全范围。
         public Rect Cell(int cell)
         {
-            int row = cell / BoardState.Columns;
-            var center = GridPoint(row + 0.5f, cell % BoardState.Columns + 0.5f);
-            int col = cell % BoardState.Columns;
-            var a = GridPoint(row + Gap / 2, col + Gap / 2);
-            var b = GridPoint(row + Gap / 2, col + 1 - Gap / 2);
-            var c = GridPoint(row + 1 - Gap / 2, col + Gap / 2);
-            var d = GridPoint(row + 1 - Gap / 2, col + 1 - Gap / 2);
+            var center = TilePoint(cell, 0.5f, 0.5f);
+            var a = TilePoint(cell, 0, 0);
+            var b = TilePoint(cell, 1, 0);
+            var c = TilePoint(cell, 0, 1);
+            var d = TilePoint(cell, 1, 1);
             // 换边后，原来的左上角会出现在右下角。取四边到格心的最短距离。
             float halfWidth = Mathf.Min(
                 Mathf.Min(Mathf.Abs(a.x - center.x), Mathf.Abs(b.x - center.x)),
@@ -215,7 +234,8 @@ namespace Mysterious_Cards.Combat
             return new Rect(center - half, 2 * half);
         }
 
-        // 瞄准点和反馈锚定在牌面中心。此矩形不参与牌面绘制或点击判定。
+        // 取两条中线的投影跨度作立绘裁切比例，避免边列的斜边导致额外裁切。
+        // 矩形中心也是反馈和瞄准锚点。点击判定仍用实际牌面。
         public Rect CardBounds(int cell)
         {
             var size = new Vector2(Mathf.Abs(CardPoint(cell, 1, 0.5f).x - CardPoint(cell, 0, 0.5f).x),
@@ -229,7 +249,7 @@ namespace Mysterious_Cards.Combat
             if (side < 0 || side > 1 || column < 0 || column >= BoardState.Columns)
                 throw new ArgumentOutOfRangeException();
 
-            float y = side == ViewerId ? Table.yMax - 15 : Table.y + 16;
+            float y = side == ViewerId ? Table.yMax - ReserveBand / 2 : Table.y + ReserveBand / 2;
             float width = step.x * ScaleAt(new Vector2(principal.x, y), 0);
             var center = new Vector2(principal.x + Facing * (column + 0.5f - BoardState.Columns * 0.5f) * width, y);
             var size = new Vector2(width - 4, 25);

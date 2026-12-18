@@ -2,13 +2,14 @@ using System.Collections.Generic;
 
 namespace Mysterious_Cards.Cards
 {
-    // 手牌不参与场上单位的遍历。编号在一局内唯一，起手的抽取回合为 0。
+    // 每张牌从建库起持有局内唯一编号。未抽取时回合为 -1，起手为 0。
     public sealed class HandCard
     {
         public int Id { get; }
         public int OwnerId { get; }
         public CardDefinition Card { get; }
-        public int DrawnTurn { get; }
+        public int DrawnTurn { get; internal set; }
+        public bool IsSealed { get; internal set; }
 
         internal HandCard(int id, int ownerId, CardDefinition card, int drawnTurn)
         {
@@ -25,7 +26,7 @@ namespace Mysterious_Cards.Cards
 
         public int Id { get; }
         public int OwnerId { get; }
-        public CardDefinition Card { get; }
+        public CardDefinition Card { get; private protected set; }
 
         // 准备阶段预置的单位和英雄没有手牌来源。
         internal HandCard Origin { get; }
@@ -40,6 +41,12 @@ namespace Mysterious_Cards.Cards
         }
 
         public int Uses(string entryId) => uses.TryGetValue(entryId, out int count) ? count : 0;
+
+        internal void RestoreUses(string entryId, int count)
+        {
+            if (count > 0)
+                uses[entryId] = count;
+        }
 
         internal void RecordUse(string entryId)
         {

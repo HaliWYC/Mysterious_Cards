@@ -8,6 +8,8 @@ Shader "Mysterious Cards/Court Surface"
         [HideInInspector] _TileHighlight("Highlight", Color) = (0,0,0,0)
         [HideInInspector] _TileFocus("Focus", Float) = 0
         [HideInInspector] _TileBlocked("Blocked", Float) = 0
+        [HideInInspector] _FirePhase("Fire phase", Float) = 0
+        [HideInInspector] _CourtClock("Court clock", Vector) = (0,0,0,0)
     }
     SubShader
     {
@@ -31,7 +33,10 @@ Shader "Mysterious Cards/Court Surface"
                 half4 _TileHighlight;
                 half _TileFocus;
                 half _TileBlocked;
+                float _FirePhase;
+                float4 _CourtClock;
             CBUFFER_END
+            #include "../Combat/CourtFire.hlsl"
 
             struct Interpolators
             {
@@ -80,40 +85,48 @@ Shader "Mysterious Cards/Court Surface"
 
             half4 Frag(Interpolators input) : SV_Target
             {
-                // 桌面纹章平铺在 XZ 平面上，随近远透视缩短。桌外场景保持原画的构图。
+                // 原画已有俯视透视。地砖和底板按同一个投影采样，让跨越棋盘边界的纹章连续。
                 float2 pos = input.floorXZ;
-                float2 uv = 0.5 + pos * _Projection.xy;
-                if (_Backdrop > 0.5)
-                    uv = (pos * _Projection.xy + float2(0, input.height * _Framing.z)) /
-                        (1 + pos.y * _Projection.z - input.height * _Projection.w) + _Framing.xy;
+                float2 uv = (pos * _Projection.xy + float2(0, input.height * _Framing.z)) /
+                    (1 + pos.y * _Projection.z - input.height * _Projection.w) + _Framing.xy;
                 half3 paint = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, uv).rgb;
+                // 只收暗场景两翼，保留角色、交互高亮和界面的亮度。
+                float screenX = GetNormalizedScreenSpaceUV(input.positionCS).x;
+                paint *= 1.0 - 0.54 * smoothstep(0.29, 0.50, abs(screenX - 0.5));
                 half light = smoothstep(0.28, 0.86, max(paint.r, paint.g));
-                half flicker = sin(_Time.y * 2.2 + uv.x * 18) * 0.04 + sin(_Time.y * 4.7 + uv.y * 23) * 0.02;
+                float time = CourtTime();
+                half flicker = sin(time * 2.2 + uv.x * 18) * 0.04 + sin(time * 4.7 + uv.y * 23) * 0.02;
                 paint *= 1.0 + light * flicker;
                 if (_Backdrop > 0.5)
                 {
-                    // 仅压暗地砖下的缝隙，战区外保持底图原貌。
+                    // 在地砖下压暗缝隙。
                     float2 inside = _Ground.zw - abs(pos);
                     half seam = smoothstep(0.0, 0.045, min(inside.x, inside.y));
                     return half4(paint * (1 - 0.6 * seam), 1);
                 }
 
-                // 竖砖内沿镶一圈磨旧的细铜线，四角稍亮。按投影比例维持上下、左右近似等宽。
+                // 用一条平色细边区分格子，按投影比例保持上下、左右近似等宽。
                 float3 n = normalize(input.normalWS);
                 float2 inset = (0.5 - abs(input.local)) * float2(1, _TileAspect);
                 float edge = min(inset.x, inset.y);
-                half corner = 1.0 - smoothstep(0.085, 0.17, max(inset.x, inset.y));
                 float aa = max(0.004, 0.5 * fwidth(edge));
                 half trace = 1.0 - smoothstep(0.011 - aa, 0.011 + aa, abs(edge - 0.045));
                 half3 zone = _Tint.rgb / max(0.001, max(_Tint.r, max(_Tint.g, _Tint.b)));
                 half3 stone = paint * (0.64 + 0.26 * zone) + 0.013 * zone;
                 stone *= 0.65 + 0.35 * smoothstep(0.0, 0.065, edge);
-                stone += half3(0.22, 0.14, 0.064) * trace * (0.19 + 0.52 * corner);
+                stone += half3(0.052, 0.035, 0.019) * trace;
                 half topLight = saturate(dot(n, normalize(float3(-0.58,0.55,0.6))));
                 half3 bevel = stone * (0.74 + 0.39 * topLight) + half3(0.011,0.008,0.005) * topLight;
                 if (n.y < 0.2)
                     bevel = 0.57 * stone;
                 half3 surface = n.y > 0.99 ? stone : bevel;
+                // 火焰随地砖透视，换边后仍朝画面上方。交互边线最后画，瞄准时保留可见的火势。
+                if (_FirePhase > 0)
+                {
+                    half4 fire = CourtFire(0.5 + input.local * sign(_Projection.y), _FirePhase, false);
+                    half opacity = fire.a * smoothstep(0.0, 0.052, edge);
+                    surface = lerp(surface, fire.rgb, opacity * (1.0 - 1.5 * _TileHighlight.a));
+                }
                 if (_TileHighlight.a > 0)
                     surface = Highlight(surface, inset, n.y);
                 return half4(surface, 1);

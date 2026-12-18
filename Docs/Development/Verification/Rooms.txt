@@ -1,0 +1,114 @@
+macOS arm64 · Unity 6000.6.0f1 · localhost 127.0.0.1:8787
+./Tests/run.sh
+通过 193/193，失败 0
+./Server/test.sh
+PASS create, join, capacity, ping, ready, opening, private snapshots and mirrors
+PASS stale/illegal commands, forged player and hand IDs, dream, scry and hidden choices
+PASS resume, hero entry, movement, play, melee, concession, stale concession rejection, rematch and leave
+PASS timeout and room cleanup
+CombatSessionChecks PASS 6 starts x 2 sessions; 12 map switches, 12 UI reloads, 12 frame checks for both players, 12 edit state restores
+./Tests/LocalRooms.command --check
+P1
+RoomPlayChecks PASS multiplayer menu input
+[Room] P1 round=0 v=1 create lobby
+RoomPlayChecks PASS connected as P1
+[Room] P1 round=0 v=2 join lobby
+[Room] P1 round=0 v=3 ready lobby
+[Room] P1 round=1 v=4 start game
+RoomPlayChecks PASS own hand and camera turn 1
+[Room] P1 round=1 v=5 opening game
+[Room] P1 round=1 v=6 opening game
+[Room] P1 round=1 v=7 action game
+[Room] P1 round=1 v=8 end game
+RoomPlayChecks PASS own hand and camera turn 2
+RoomPlayChecks PASS hero deployed
+[Room] P1 round=1 v=9 action game
+RoomPlayChecks PASS private scry
+[Room] P1 round=1 v=10 guess game
+[Room] P1 round=1 v=11 finish game
+[Room] P1 round=1 v=12 end game
+RoomPlayChecks PASS own hand and camera turn 3
+[Room] P1 round=1 v=13 action game
+[Room] P1 round=1 v=14 disconnect game
+[Room] P1 round=1 v=15 resume game
+[Room] P1 round=1 v=16 end game
+[Room] P1 round=1 v=17 action game
+[Room] P1 round=1 v=18 end game
+RoomPlayChecks PASS own hand and camera turn 5
+RoomPlayChecks PASS shared positions
+[Room] P1 round=1 v=19 action game
+[Room] P1 round=1 v=20 concede finished
+RoomPlayChecks PASS winner after concede
+[Room] P1 round=1 v=21 ready finished
+[Room] P1 round=2 v=22 start game
+RoomPlayChecks PASS rematch
+RoomPlayChecks PASS single player menu
+RoomPlayChecks PASS tutorial
+RoomPlayChecks PASS computer turn
+RoomPlayChecks DONE
+P2
+RoomPlayChecks PASS multiplayer menu input
+RoomPlayChecks PASS code field focus
+RoomPlayChecks PASS room code keyboard entry length 6
+[Room] P2 round=0 v=2 join lobby
+RoomPlayChecks PASS connected as P2
+[Room] P2 round=0 v=3 ready lobby
+[Room] P2 round=1 v=4 start game
+[Room] P2 round=1 v=5 opening game
+RoomPlayChecks PASS own hand and camera turn 1
+[Room] P2 round=1 v=6 opening game
+[Room] P2 round=1 v=7 action game
+[Room] P2 round=1 v=8 end game
+RoomPlayChecks PASS own hand and camera turn 2
+RoomPlayChecks PASS hero deployed
+[Room] P2 round=1 v=9 action game
+RoomPlayChecks PASS hidden opponent scry
+[Room] P2 round=1 v=10 guess game
+[Room] P2 round=1 v=11 finish game
+[Room] P2 round=1 v=12 end game
+RoomPlayChecks PASS own hand and camera turn 3
+[Room] P2 round=1 v=13 action game
+[Room] test disconnect
+[Room] P2 round=1 v=15 resume game
+RoomPlayChecks PASS resumed after disconnect
+[Room] P2 round=1 v=16 end game
+[Room] P2 round=1 v=17 action game
+[Room] P2 round=1 v=18 end game
+RoomPlayChecks PASS own hand and camera turn 5
+RoomPlayChecks PASS shared positions
+[Room] P2 round=1 v=19 action game
+RoomPlayChecks PASS play hand copy
+[Room] P2 round=1 v=20 concede finished
+RoomPlayChecks PASS winner after concede
+[Room] P2 round=1 v=21 ready finished
+[Room] P2 round=2 v=22 start game
+RoomPlayChecks PASS rematch
+RoomPlayChecks PASS local menu
+RoomPlayChecks PASS pass and play
+RoomPlayChecks DONE
+Server
+      Room #1 round=0 v=1 P1 create phase=lobby
+      Room #1 round=0 v=2 P2 join phase=lobby
+      Room #1 round=0 v=3 P1 ready phase=lobby
+      Room #1 round=1 v=4 P2 start phase=game
+      Room #1 round=1 v=5 P1 opening phase=game
+      Room #1 round=1 v=6 P2 opening phase=game
+      Room #1 round=1 v=7 P2 action phase=game
+      Room #1 round=1 v=8 P2 end phase=game
+      Room #1 round=1 v=9 P1 action phase=game
+      Room #1 round=1 v=10 P1 guess phase=game
+      Room #1 round=1 v=11 P1 finish phase=game
+      Room #1 round=1 v=12 P1 end phase=game
+      Room #1 round=1 v=13 P2 action phase=game
+      Room #1 round=1 v=14 P2 disconnect phase=game
+      Room #1 round=1 v=15 P2 resume phase=game
+      Room #1 round=1 v=16 P2 end phase=game
+      Room #1 round=1 v=17 P1 action phase=game
+      Room #1 round=1 v=18 P1 end phase=game
+      Room #1 round=1 v=19 P2 action phase=game
+      Room #1 round=1 v=20 P2 concede phase=finished
+      Room #1 round=1 v=21 P2 ready phase=finished
+      Room #1 round=2 v=22 P1 start phase=game
+      Room #1 round=2 v=23 P2 leave phase=finished
+      Room #1 round=2 v=24 P1 leave phase=finished
+      Application is shutting down...

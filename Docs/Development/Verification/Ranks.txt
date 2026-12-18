@@ -1,0 +1,47 @@
+2026-12-14 · Unity 6000.6.0f1 · 近排卡牌纵深微调
+通过 121/121，失败 0
+CombatSceneChecks PASS · 5 个场景 · 2 位英雄，2 副牌，7 种卡，6 张语言表。
+
+macOS 1440×900 · 1326 checks including repeats · CombatPlayChecks PASS · exit 0
+PASS P1 45 degree perspective on Combat · Dusk Court, far (68.30, 89.71), middle (77.57, 99.77), near (88.40, 122.17)
+PASS P1 45 degree perspective on Combat · Jade Court, far (68.28, 89.71), middle (77.55, 99.77), near (88.38, 122.17)
+PASS P1 near ranks gain height toward the viewer, front (84.52, 112.97), back (88.38, 122.17), relative height/width 1.052
+PASS P1 near ranks gain height toward the viewer, front (84.54, 112.97), back (88.40, 122.17), relative height/width 1.052
+PASS P1 projected mesh widths on Combat · Dusk Court, near 658.6px, far 487.2px, ratio 1.352
+PASS P1 projected mesh widths on Combat · Jade Court, near 658.4px, far 487.1px, ratio 1.352
+PASS P2 45 degree perspective on Combat · Dusk Court, far (68.30, 89.71), middle (77.57, 99.77), near (88.40, 122.17)
+PASS P2 45 degree perspective on Combat · Jade Court, far (68.28, 89.71), middle (77.55, 99.77), near (88.38, 122.17)
+PASS P2 near ranks gain height toward the viewer, front (84.52, 112.97), back (88.38, 122.17), relative height/width 1.052
+PASS P2 near ranks gain height toward the viewer, front (84.54, 112.97), back (88.40, 122.17), relative height/width 1.052
+PASS P2 projected mesh widths on Combat · Dusk Court, near 658.6px, far 487.2px, ratio 1.352
+PASS P2 projected mesh widths on Combat · Jade Court, near 658.4px, far 487.1px, ratio 1.352
+
+macOS 1280×720 · 1326 checks including repeats · CombatPlayChecks PASS · exit 0
+PASS P1 45 degree perspective on Combat · Dusk Court, far (68.30, 89.71), middle (77.57, 99.77), near (88.40, 122.17)
+PASS P1 45 degree perspective on Combat · Jade Court, far (68.28, 89.71), middle (77.55, 99.77), near (88.38, 122.17)
+PASS P1 near ranks gain height toward the viewer, front (84.52, 112.97), back (88.38, 122.17), relative height/width 1.052
+PASS P1 near ranks gain height toward the viewer, front (84.54, 112.97), back (88.40, 122.17), relative height/width 1.052
+PASS P1 projected mesh widths on Combat · Dusk Court, near 526.9px, far 389.8px, ratio 1.352
+PASS P1 projected mesh widths on Combat · Jade Court, near 526.7px, far 389.7px, ratio 1.352
+PASS P2 45 degree perspective on Combat · Dusk Court, far (68.30, 89.71), middle (77.57, 99.77), near (88.40, 122.17)
+PASS P2 45 degree perspective on Combat · Jade Court, far (68.28, 89.71), middle (77.55, 99.77), near (88.38, 122.17)
+PASS P2 near ranks gain height toward the viewer, front (84.52, 112.97), back (88.38, 122.17), relative height/width 1.052
+PASS P2 near ranks gain height toward the viewer, front (84.54, 112.97), back (88.40, 122.17), relative height/width 1.052
+PASS P2 projected mesh widths on Combat · Dusk Court, near 526.9px, far 389.8px, ratio 1.352
+PASS P2 projected mesh widths on Combat · Jade Court, near 526.7px, far 389.7px, ratio 1.352
+
+PASS all 49 projected cards match their row's portrait aspect and all 196 corners align with the tiles, including both slanted wings
+PASS all 14 reserve slots align with their columns within 2–5 units of each back rank
+PASS automatic spells alone cover all 84 internal edges on the projected battlefield
+PASS automatic spells reject the margins beyond both sloped sides
+PASS target corners and center keep one stable center lock 3 -> 6
+PASS Shift replaces the tooltip with an enlarged board portrait without changing the selection
+PASS top center of the portrait remains clear of stat labels and opaque bars
+
+macOS ad hoc signature verified. Unity logged missing iOS localization metadata, unavailable Cloud Diagnostics symbol upload credentials and thread finalization notices at shutdown.
+Windows x64 cross-build only. No Windows runtime test.
+Win64 Playtest Succeeded StandaloneWindows64 ForceOptimizeScriptCompilation, Il2CPP, CompressTextures, StripDebugSymbols, ShaderLivelinkSupport, CompressWithLz4HC 126157922 bytes, 0 errors, 0 warnings
+Files 195 Uncompressed bytes 125933533
+ZIP decompressed and compared byte for byte.
+Builds/MysteriousCards-Win64-Ranks.zip 61215740 bytes
+sha256 ca7b5a8fbb02dfaff40d1b75bf2d0179cc96939f7a4a87535b602700f2774c5a

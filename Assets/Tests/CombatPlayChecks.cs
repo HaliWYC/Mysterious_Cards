@@ -1,4 +1,4 @@
-#if COMBAT_CHECKS
+#if UNITY_EDITOR || COMBAT_CHECKS
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -14,6 +14,157 @@ using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.SceneManagement;
 
+// 编辑器批处理和专用验收 Player 共用同一套真实输入步骤。调用者提供设备和截图方式。
+internal static class CardInspectionChecks
+{
+    // 实际显示的内容与当前资产一致，不依赖字号、颜色或加粗标签。
+    internal static string PlainText(string text) =>
+        System.Text.RegularExpressions.Regex.Replace(text, "<[^<>]+>", "");
+
+    internal static bool ShowsEffects(string text, CardDefinition card, CombatText terms)
+    {
+        bool ContainsLines(string value) => !string.IsNullOrWhiteSpace(value) &&
+            value.Split('\n').All(line => text.Contains(line.Trim()));
+        if (card is not UnitDefinition)
+            return ContainsLines(terms.CardDescription(card));
+        return card.Abilities.Count > 0 && card.Abilities.All(skill =>
+            ContainsLines(terms.Description(card, skill).text) &&
+            (skill.Trigger != AbilityTrigger.Activate || text.Contains(terms.Text("cardAbility.Activate")) &&
+             text.Contains(terms.AbilityName(skill))));
+    }
+
+    internal static IEnumerable Run(CombatManager manager, Keyboard keyboard, Action<MouseState> move,
+        Action<bool, string> check, Action<string> capture)
+    {
+        var ui = TransitionManager.Instance.UI;
+        var battle = manager.Battle;
+        var hand = manager.Hand.ToArray();
+        int revision = manager.Revision, execution = battle.ExecutionId;
+        float scale = Mathf.Min(Screen.width / 1440f, Screen.height / 900f);
+        var screen = new Rect(Vector2.zero, new Vector2(Screen.width, Screen.height) / scale)
+            { center = new Vector2(720, 450) };
+        var frame = new WaitForEndOfFrame();
+        // 在常规更新阶段投递，输入经过下一帧 LateUpdate 和绘制后再断言。
+        IEnumerator Send(Vector2 position, Key key = Key.None, MouseButton? button = null)
+        {
+            yield return null;
+            var state = new MouseState
+            {
+                position = new Vector2(position.x - screen.xMin, screen.yMax - position.y) * scale
+            };
+            move(button.HasValue ? state.WithButton(button.Value, true) : state);
+            InputSystem.QueueStateEvent(keyboard, key == Key.None ? new KeyboardState() : new KeyboardState(key));
+            yield return null;
+            yield return frame;
+        }
+        bool ReadOnly() => manager.Battle == battle && battle.ExecutionId == execution &&
+            manager.Hand.SequenceEqual(hand) && !ui.MenuOpen && !ui.IsDragging && ui.Carousel == null;
+        bool Showing(CardDefinition card) => ui.IsInspecting && ui.InspectedCard == card && ui.CurrentTooltip == null;
+        var terms = new CombatText(TransitionManager.Instance.English, ui.tables, TransitionManager.Instance.Current.setup);
+        bool ShowsCard(CardDefinition card) => ui.CurrentTooltip is { } tip &&
+            ShowsEffects(PlainText(string.Join("\n", tip.KeywordLines.Select(line => line.text))), card, terms);
+
+        int cell = BoardState.Index(6, 3);
+        var unit = battle.Board.At(cell);
+        var point = manager.View.Center(cell);
+        var blank = new Vector2(720, 24);
+        yield return frame;
+        yield return Send(point);
+        yield return new WaitForSecondsRealtime(CombatUI.TooltipDelay + .15f);
+        yield return frame;
+        capture("InspectTooltip");
+        check(ui.TooltipUnit == unit && unit.Card.CardId == "adept" && ShowsCard(unit.Card),
+            "秘术师悬停展示驱动、治疗与虚弱及各自的实际效果");
+        yield return Send(point, Key.LeftShift);
+        check(Showing(unit.Card), "Shift 打开档案并收起悬停说明");
+        yield return Send(screen.center);
+        yield return Send(screen.center, button: MouseButton.Left);
+        yield return Send(screen.center);
+        check(Showing(unit.Card) && manager.Revision == revision && ReadOnly(), "松开 Shift 或点击正文保留同一份档案");
+        capture("CardZoom");
+        yield return Send(blank, button: MouseButton.Left);
+        yield return Send(blank);
+        check(!ui.IsInspecting && manager.Revision == revision && ReadOnly(), "点击背景返回战场，不执行底层操作");
+
+        yield return Send(point);
+        yield return Send(point, button: MouseButton.Left);
+        yield return Send(point);
+        check(manager.Selected == unit && manager.Mode == ActionKind.Move, "左键选中己方单位");
+        var empty = manager.View.Center(BoardState.Index(4, 3));
+        yield return Send(empty);
+        yield return Send(empty, Key.RightShift);
+        yield return Send(empty);
+        check(Showing(unit.Card), "移出卡面后按右 Shift 仍可查阅已选单位");
+        yield return Send(point, button: MouseButton.Right);
+        yield return Send(point);
+        check(!ui.IsInspecting && ReadOnly() && manager.Selected == unit && manager.Mode == ActionKind.Move,
+            "右键只关闭档案，未穿透或取消已有移动选择");
+        manager.CancelSelection();
+
+        int enemy = BoardState.Index(1, 6);
+        var enemyPoint = manager.View.Center(enemy);
+        yield return Send(enemyPoint);
+        yield return Send(enemyPoint, Key.LeftShift);
+        yield return Send(screen.center);
+        check(Showing(battle.Board.At(enemy).Card), "可查阅场上的敌方单位");
+        yield return Send(blank, button: MouseButton.Left);
+        var back = new Vector2(screen.center.x, screen.yMin + 10);
+        yield return Send(back);
+        yield return Send(back, Key.LeftShift);
+        yield return Send(back);
+        check(!ui.IsInspecting && ui.TooltipHand == null && ReadOnly(), "不能从对手的手牌背面读取档案");
+
+        var copy = hand.First(c => c.Card.CardId is "dowsing" or "scout");
+        var slot = HandFan.Slot(screen, Array.IndexOf(hand, copy), hand.Length, false).center;
+        yield return Send(slot);
+        yield return new WaitForSecondsRealtime(CombatUI.TooltipDelay + .1f);
+        yield return frame;
+        check(ui.TooltipHand == copy && ShowsCard(copy.Card), "己方手牌悬停展示卡牌自身的效果");
+        if (copy.Card.CardId == "dowsing")
+            check(ui.CurrentTooltip.Keywords.Any(k => k.Id == "keyword.Revelation") &&
+                ui.CurrentTooltip.Keywords.Any(k => k.Id == "keyword.Discover"), "卜杖寻物保留可启示和发现两个关键词");
+        capture("InspectHandTooltip");
+        yield return Send(slot, Key.LeftShift);
+        yield return Send(screen.center);
+        check(Showing(copy.Card), "手牌档案不随手牌收起而切换目标");
+        capture("InspectHand");
+        yield return Send(screen.center, Key.Escape);
+        yield return Send(screen.center);
+        check(!ui.IsInspecting && manager.Playing == null && ReadOnly(), "Esc 只返回战场，不打开菜单或打出手牌");
+
+        int encore = Array.FindIndex(hand, c => c.Card.CardId == "endlessEncore");
+        if (encore >= 0)
+        {
+            var pointOnCard = HandFan.Slot(screen, encore, hand.Length, false).center;
+            yield return Send(pointOnCard);
+            yield return Send(pointOnCard, Key.LeftShift);
+            yield return Send(screen.center);
+            check(Showing(hand[encore].Card) && ReadOnly(), "战场档案使用手牌中的永不谢幕");
+            capture("InspectEncore");
+            yield return Send(blank, button: MouseButton.Right);
+            yield return Send(blank);
+            check(!ui.IsInspecting && ReadOnly(), "关闭永不谢幕档案不消耗手牌");
+        }
+
+        var portrait = BoardOverlay.HeroPortrait(screen).center;
+        yield return Send(portrait);
+        yield return Send(portrait, Key.LeftShift);
+        yield return Send(screen.center);
+        check(Showing(battle.Hero(battle.ViewerId).Card), "从场外英雄头像查看当前英雄的序列能力");
+        capture("InspectHero");
+        var rail = new Vector2(990, 653);
+        yield return Send(rail, button: MouseButton.Left);
+        yield return Send(rail);
+        check(Showing(battle.Hero(battle.ViewerId).Card) && ReadOnly(), "展开英雄的长文本不改变战场");
+        capture("InspectHeroScrolled");
+        yield return Send(screen.center, button: MouseButton.Right);
+        yield return Send(blank);
+        check(!ui.IsInspecting && manager.Selected == null && ReadOnly(), "英雄档案关闭后未进入技能瞄准");
+    }
+}
+#endif
+
+#if COMBAT_CHECKS
 // 只在专用验收构建且显式指定输出目录时运行，不影响普通 Play。
 [DefaultExecutionOrder(-100)]
 public partial class CombatPlayChecks : MonoBehaviour
@@ -163,10 +314,22 @@ public partial class CombatPlayChecks : MonoBehaviour
             ui.SetMenuOpen(false);
     }
 
+    private void CheckQuitButton()
+    {
+        var quit = Hud.quit;
+        var hits = new List<RaycastResult>();
+        var pointer = new PointerEventData(EventSystem.current) { position = ButtonPoint(quit) };
+        EventSystem.current.RaycastAll(pointer, hits);
+        Require(quit.button.isActiveAndEnabled && quit.button.IsInteractable() &&
+            quit.title.text == (transition.English ? "Quit Game" : "退出游戏") &&
+            hits.Count > 0 && hits[0].gameObject.GetComponentInParent<HudButton>() == quit,
+            "battle menu has a localized, clickable Quit Game button");
+    }
+
     private IEnumerable ClickMenuItem(HudButton control)
     {
         bool sceneChange = control == Hud.switchMap || control == Hud.reloadUI;
-        Require(!transition.UI.MenuOpen && !control.button.isActiveAndEnabled,
+        Require(!transition.UI.MenuOpen && !control.button.isActiveAndEnabled && !Hud.quit.button.isActiveAndEnabled,
             $"closed menu hides {control.name}");
         foreach (var step in Click(ButtonPoint(Hud.menu)))
             yield return step;
@@ -174,6 +337,7 @@ public partial class CombatPlayChecks : MonoBehaviour
             $"opened menu exposes {control.name}");
         Require(Hud.logs.All(label => label.gameObject.activeInHierarchy) && !Hud.commands.gameObject.activeInHierarchy &&
             !Hud.endTurn.button.isActiveAndEnabled, "menu shows logs and blocks battlefield controls");
+        CheckQuitButton();
         if (!sceneChange && !transition.English && !manager.Battle.IsFinished)
             Screenshot("BattleMenu");
         foreach (var step in Click(ButtonPoint(control)))
@@ -184,7 +348,7 @@ public partial class CombatPlayChecks : MonoBehaviour
         if (transition.UI.MenuOpen)
             foreach (var step in Click(ButtonPoint(Hud.menu)))
                 yield return step;
-        Require(!transition.UI.MenuOpen, "closing the menu returns to the battlefield");
+        Require(!transition.UI.MenuOpen && !Hud.quit.button.isActiveAndEnabled, "closing the menu returns to the battlefield");
     }
 
     private HudButton HandButton(string cardId)
@@ -203,6 +367,12 @@ public partial class CombatPlayChecks : MonoBehaviour
         foreach (var step in Point(point))
             yield return step;
     }
+
+    private bool SelectionCleared() => manager.Selected == null && !manager.InspectingUnit && manager.Mode == null &&
+        manager.Legal.Count == 0 && manager.Chosen.Count == 0 && manager.TargetCells.Count == 0 &&
+        manager.Ability == null && manager.SpellCaster == null && manager.PlannedPath == null &&
+        !transition.UI.IsDragging && transition.UI.Carousel == null && !manager.View.AimVisible &&
+        !Hud.cancel.gameObject.activeInHierarchy;
 
     private IEnumerable OpenSkills(Vector2 point)
     {
@@ -265,6 +435,7 @@ public partial class CombatPlayChecks : MonoBehaviour
             Screenshot("AbilityBlocked");
             foreach (var step in Click(ScreenPoint(picker.Center(AbilityCarousel.Close))))
                 yield return step;
+            Require(SelectionCleared(), "closing the ability chooser releases the actor");
         }
         Require(transition.UI.Carousel == null && manager.Hand.SequenceEqual(hand),
             "leaving the ability chooser cannot play a card");
@@ -298,6 +469,14 @@ public partial class CombatPlayChecks : MonoBehaviour
             SceneManager.GetActiveScene() == scene, "one current combat map");
         Require(Hud.mapName.text == transition.UI.Text(map.mapKey) && Hud.players.Length == 2 &&
             Enumerable.Range(0, 2).All(PlayerPanelMatches), "current map, both resource pools, hands and deck counts");
+        var overlay = map.View.Overlay;
+        Require(map.setup.resourceSymbols && overlay.ResourceSymbols == map.setup.resourceSymbols,
+            "the two player panels share the resource atlas of the current map");
+        Require(map.setup.revelationSymbols && overlay.RevelationSymbols == map.setup.revelationSymbols,
+            "both player panels and the divination choices use the current map's revelation atlas");
+        Require(map.setup.heroArtwork && overlay.Artwork(CombatSetup_SO.HeroCardId) == map.setup.heroArtwork &&
+            map.setup.cards.All(card => card.Artwork && overlay.Artwork(card.CardId) == card.Artwork),
+            "hero and hand cards resolve to the configured artwork on the current map");
         var cells = map.boardRoot.GetComponentsInChildren<Renderer>().Where(r => r.name.StartsWith("Cell (")).ToArray();
         Require(cells.Length == BoardState.Size && cells.All(c => c.gameObject.scene == scene) &&
             cells.GroupBy(c => c.transform.parent).Count(row => row.Count() == BoardState.Columns) == BoardState.Rows,
@@ -340,7 +519,17 @@ public partial class CombatPlayChecks : MonoBehaviour
     {
         var player = manager.Battle.Player(id);
         var panel = Hud.players[id];
-        return panel.gold.text.Replace(" ", "").EndsWith($"{player.Gold}/{player.MaxGold}") &&
+        var hero = manager.Battle.Hero(id);
+        bool Matches(PlayerHud.Resource meter, int value, int limit) =>
+            meter.Value == $"{value}/{limit}" &&
+            Mathf.Approximately(meter.Fraction, limit == 0 ? 0 : Mathf.Clamp01(value / (float)limit));
+        int bonus = player.TemporaryGold + player.PendingGold;
+        return Matches(panel.Digestion, hero.Digestion, hero.DigestionLimit) &&
+            Matches(panel.Spirit, player.Spirituality, player.MaxSpirituality) &&
+            Matches(panel.Gold, player.Gold, player.MaxGold) &&
+            panel.GoldBonus.amount == (bonus == 0 ? null : "+" + bonus) &&
+            panel.GoldBonus.pending == (player.PendingGold > 0) &&
+            panel.gold.text.Replace(" ", "").EndsWith($"{player.Gold}/{player.MaxGold}") &&
             panel.spirit.text.Replace(" ", "").EndsWith($"{player.Spirituality}/{player.MaxSpirituality}") &&
             panel.handLabel.text.EndsWith(player.Hand.Count.ToString()) &&
             panel.deckLabel.text.EndsWith(player.DeckCount.ToString());
@@ -360,7 +549,7 @@ public partial class CombatPlayChecks : MonoBehaviour
                 !rows.Take(i).Any(previous => rect.Overlaps(previous)) &&
                 !BoardState.Contains(geometry.HitTest(rect.center, true))).All(ok => ok),
             "all 49 cells and both player rows fit without overlapping the reserve slots");
-        CheckPerspective(map, geometry, tiles, slots, viewer);
+        CheckProjection(map, geometry, tiles, slots, viewer);
 
         // 全屏战场中的扇形手牌允许露出屏幕边缘。悬浮操作必须避开所有战区和场外目标。
         Require(!Hud.switchMap.gameObject.activeInHierarchy && !Hud.reloadUI.gameObject.activeInHierarchy &&
@@ -375,7 +564,7 @@ public partial class CombatPlayChecks : MonoBehaviour
             }), "no debug strip and no interactive controls covering any of the 63 target centers");
     }
 
-    private static void CheckPerspective(CombatScene map, BoardGeometry geometry, Renderer[] tiles,
+    private static void CheckProjection(CombatScene map, BoardGeometry geometry, Renderer[] tiles,
         Renderer[] slots, int viewer)
     {
         var camera = Only<Camera>();
@@ -401,9 +590,13 @@ public partial class CombatPlayChecks : MonoBehaviour
             view.Center(BoardState.Index(away, 3)).y < view.Center(Ally).y &&
             view.Center(Ally).y < view.Center(BoardState.Index(home, 3)).y &&
             far.x < middle.x && middle.x < near.x && far.y < middle.y && middle.y < near.y &&
-            far.x >= 64 && far.y >= 83 && middle.x >= 73 && middle.y >= 96 &&
-            near.x >= 84 && near.y >= 111,
+            far.x >= 62 && far.y >= 89 && middle.x >= 69 && middle.y >= 99 && near.x >= 85 && near.y >= 121,
             $"P{viewer + 1} 45 degree perspective on {map.name}, far {far}, middle {middle}, near {near}");
+
+        var front = Extent(home - sign);
+        Require(new[] { far, middle, front, near }.All(size => Mathf.Abs(size.x / size.y - 0.7f) < 0.001f) &&
+            front.y > 112 && front.y < near.y,
+            $"P{viewer + 1} near ranks grow in perspective at a constant 7:10 portrait aspect, front {front}, back {near}");
 
         // 直接用相机的四角射线检查世界空间地面，宽屏区域也必须有底图。
         var ground = map.boardRoot.GetComponentsInChildren<Renderer>().Single(r => r.name == "Base");
@@ -452,15 +645,17 @@ public partial class CombatPlayChecks : MonoBehaviour
         {
             int owner = BoardState.ReserveOwner(i), column = i % BoardState.Columns;
             var point = view.Center(i);
+            var rect = geometry.PlayerCell(owner, column);
+            var edge = geometry.GridPoint(owner * BoardState.Rows, column + 0.5f);
+            float gap = owner == viewer ? rect.yMin - edge.y : edge.y - rect.yMax;
             return slotNames.TryGetValue($"Player Slot ({owner}, {column})", out var slot) &&
-                Vector2.Distance(geometry.PlayerCell(owner, column).center, point) < 0.01f &&
-                ProjectsTo(Top(slot.transform), point, 1) &&
-                (owner == viewer ? point.y > geometry.GridPoint(viewer * BoardState.Rows, 3.5f).y :
-                    point.y < geometry.GridPoint((1 - viewer) * BoardState.Rows, 3.5f).y) &&
+                Vector2.Distance(rect.center, point) < 0.01f && ProjectsTo(Top(slot.transform), point, 1) &&
+                Mathf.Abs(geometry.World(point, 0).x - geometry.GridWorld(owner * BoardState.Rows, column + 0.5f).x) < 0.001f &&
+                gap >= 2 && gap <= 5 &&
                 (column == 0 || (point.x - view.Center(i - 1).x) * sign > 0);
-        }), "all 14 reserve slots follow the camera with the acting hero below its own back rank");
+        }), "all 14 reserve slots align with their columns within 2–5 units of each back rank");
 
-        // 投影后的边界向远端收拢，不能按屏幕包围盒均分。战区内的缝仅对无目标魔法开放。
+        // 战区内的缝仅对无目标魔法开放。
         bool AreaOnly(Vector2 gap) => view.HitTest(gap) == -1 && BoardState.Contains(view.HitTest(gap, true));
         Require(Enumerable.Range(0, BoardState.Size).All(i =>
         {
@@ -468,6 +663,17 @@ public partial class CombatPlayChecks : MonoBehaviour
             return (column == 0 || AreaOnly(geometry.GridPoint(row + 0.5f, column))) &&
                 (row == 0 || AreaOnly(geometry.GridPoint(row, column + 0.5f)));
         }), "automatic spells alone cover all 84 internal edges on the projected battlefield");
+        // 离边线 1.4% 时仍在列缝内，但已越过行缝。再向格内移至 2% 就应命中地砖。
+        Require(Enumerable.Range(0, BoardState.Size).All(i =>
+        {
+            int row = i / BoardState.Columns, column = i % BoardState.Columns;
+            return AreaOnly(geometry.GridPoint(row + 0.5f, column + 0.014f)) &&
+                AreaOnly(geometry.GridPoint(row + 0.5f, column + 0.986f)) &&
+                view.HitTest(geometry.GridPoint(row + 0.5f, column + 0.02f)) == i &&
+                view.HitTest(geometry.GridPoint(row + 0.5f, column + 0.98f)) == i &&
+                view.HitTest(geometry.GridPoint(row + 0.014f, column + 0.5f)) == i &&
+                view.HitTest(geometry.GridPoint(row + 0.986f, column + 0.5f)) == i;
+        }), "both column edges have a wider gap than the unchanged row edges on all 49 tiles");
         Require(Enumerable.Range(0, BoardState.Rows).All(row =>
         {
             var left = geometry.GridPoint(row + 0.5f, 0) - Vector2.right * (4 * sign);
@@ -504,14 +710,65 @@ public partial class CombatPlayChecks : MonoBehaviour
         return true;
     }
 
+    // 零甲时保留池内组件，数字和图案必须同时隐藏。攻击和生命始终显示。
+    private static bool StatsMatch(UnitView unit)
+    {
+        var labels = unit.GetComponentsInChildren<UnityEngine.UI.Text>();
+        var icons = unit.GetComponentsInChildren<UnityEngine.UI.RawImage>()
+            .Where(icon => labels.Any(number => icon.name == number.name + " Icon")).ToArray();
+        bool Pair(string name, int value, bool visible = true) =>
+            labels.Any(t => t.name == name && t.enabled == visible && (!visible || t.text == value.ToString())) &&
+            icons.Any(i => i.name == name + " Icon" && i.enabled == visible && i.texture && !i.raycastTarget);
+        var state = unit.State;
+        return labels.Length == 5 && unit.Surface.Frame.StealthTurns == state.StealthTurns &&
+            labels.Any(t => t.name == "StealthTurns" && !t.raycastTarget &&
+                t.enabled == (state.StealthTurns > 0) && (!t.enabled || t.text == state.StealthTurns.ToString())) &&
+            labels.Any(t => t.name == "Charges" && !t.raycastTarget &&
+                t.enabled == unit.Surface.Frame.ShowCharges && (!t.enabled || t.text == state.Charges.ToString())) &&
+            icons.Length == 3 && icons.Select(i => (i.texture, i.uvRect)).Distinct().Count() == 3 &&
+            Pair("Attack", state.Attack) && Pair("Health", state.CurrentHealth) && Pair("Armor", state.CurrentArmor, state.CurrentArmor > 0);
+    }
+
+    // Point 和 Click 已等待实际绘制完成。遍历场上实例，避免只检验指针下的牌，漏掉其他牌的残留高亮。
+    private void CheckCardFrames(string phase, int focus = -1, bool casting = false)
+    {
+        var units = transition.Current.unitRoot.GetComponentsInChildren<UnitView>();
+        int viewer = manager.View.ViewerId;
+        foreach (var unit in units)
+        {
+            var frame = unit.Surface.Frame;
+            bool friendly = unit.State.OwnerId == viewer;
+            bool eligible = !manager.AutomaticEvent && manager.Legal.Contains(unit.Cell);
+            bool focused = eligible && unit.Cell == focus;
+            bool dimmed = casting && !eligible && unit.State != manager.Selected &&
+                unit.State != manager.SpellCaster && !manager.Chosen.Contains(unit.Cell);
+            if (!frame || !frame.isActiveAndEnabled || frame.raycastTarget || frame.Friendly != friendly ||
+                frame.Eligible != eligible || frame.Focused != focused || frame.Dimmed != dimmed)
+                throw new InvalidOperationException($"{phase} P{viewer + 1} 格 {unit.Cell} #{unit.State.Id} 牌框异常，" +
+                    $"预期友方 {friendly}，可选 {eligible}，聚焦 {focused}，压暗 {dimmed}");
+        }
+        Require(units.Length > 0 && viewer == manager.Battle.CurrentPlayer &&
+            units.Length == Enumerable.Range(0, BoardState.Size).Count(i => manager.Battle.Board.At(i) != null) &&
+            (focus < 0 || units.Any(u => u.Cell == focus && u.Surface.Frame.Focused)),
+            $"{phase} checks team and targeting on {units.Length} cards from P{viewer + 1}'s side");
+    }
+
     private static void CheckPhysicalCards(CombatScene map, BoardGeometry geometry, Camera camera)
     {
         var probes = FaceCorners.Append(Vector2.one * 0.5f).ToArray();
+        float RowAspect(int cell)
+        {
+            var center = geometry.CardBounds(BoardState.Index(cell / BoardState.Columns, BoardState.Columns / 2));
+            return center.width / center.height;
+        }
+
         for (int cell = 0; cell < BoardState.Size; cell++)
         {
             var tile = geometry.TileSize(cell);
-            var size = new Vector3(tile.x * (0.938f / 0.98f), 0.012f, tile.z * (0.946f / 0.98f));
-            if (Vector3.Distance(geometry.CardSize(cell), size) > 0.001f)
+            const float coverage = 0.958f / 0.98f;
+            var size = geometry.CardSize(cell);
+            if (size.x <= 0 || size.x > tile.x * coverage + 0.001f ||
+                Mathf.Abs(size.y - 0.012f) > 0.0001f || Mathf.Abs(size.z - tile.z * coverage) > 0.001f)
                 throw new InvalidOperationException($"格 {cell} 牌面与当前行地砖尺寸不符");
             foreach (var uv in probes)
             {
@@ -522,18 +779,20 @@ public partial class CombatPlayChecks : MonoBehaviour
                     throw new InvalidOperationException($"格 {cell} 牌面 {uv} 的投影、格内命中或牌心不符");
             }
 
-            // 比较牌面纵轴与对应地砖纵轴。边列必须出现可见斜率，近边必须比远边宽。
+            // 各排的两条投影中线保持同一立绘比例，边列依旧沿地砖方向倾斜。
+            float aspect = RowAspect(cell);
             int row = cell / BoardState.Columns, column = cell % BoardState.Columns;
             var tileAxis = geometry.GridPoint(row + 1, column + 0.5f) - geometry.GridPoint(row, column + 0.5f);
             var axis = geometry.CardPoint(cell, 0.5f, 1) - geometry.CardPoint(cell, 0.5f, 0);
             float Width(float v) => Vector2.Distance(geometry.CardPoint(cell, 0, v), geometry.CardPoint(cell, 1, v));
             if (Vector2.Dot(axis.normalized, tileAxis.normalized) < 0.9999f ||
-                Mathf.Abs(Width(0.5f) / Mathf.Abs(axis.y) - 0.77f) > 0.02f ||
-                ((column == 0 || column == BoardState.Columns - 1) && Mathf.Abs(axis.x) < 6) ||
+                Mathf.Abs(Width(0.5f) / Mathf.Abs(axis.y) - aspect) > 0.001f ||
+                Mathf.Abs(aspect - CardManager.PortraitAspect) > 0.001f ||
+                ((column == 0 || column == BoardState.Columns - 1) && Mathf.Abs(axis.x) < 8) ||
                 Width(geometry.ViewerId) <= Width(1 - geometry.ViewerId))
-                throw new InvalidOperationException($"格 {cell} 牌面未沿地砖方向透视，牌面 {axis}，地砖 {tileAxis}");
+                throw new InvalidOperationException($"格 {cell} 牌面未沿地砖方向透视或宽高比不一致，牌面 {axis}，地砖 {tileAxis}");
         }
-        Debug.Log("PASS all 49 projected card centers and 196 corners align with the tiles, including both slanted wings");
+        Debug.Log("PASS all 49 projected cards match their row's portrait aspect and all 196 corners align with the tiles, including both slanted wings");
 
         int sign = geometry.ViewerId == 1 ? 1 : -1;
         foreach (var unit in map.unitRoot.GetComponentsInChildren<UnitView>())
@@ -547,13 +806,25 @@ public partial class CombatPlayChecks : MonoBehaviour
                 !CanvasFitsCard(unit.GetComponentInChildren<Canvas>(), geometry, unit.Cell))
                 throw new InvalidOperationException($"格 {unit.Cell} 世界空间牌面未与棋盘同向平铺，或换边后尺寸、位置不正确");
 
-            var labels = unit.GetComponentsInChildren<UnityEngine.UI.Text>().Where(t => t.enabled).ToArray();
-            bool HasNumber(string name, int value) => labels.Any(t => t.name == name && t.text == value.ToString());
-            if (labels.Length != 3 || !HasNumber("Attack", unit.State.Attack) || !HasNumber("Health", unit.State.CurrentHealth) ||
-                !HasNumber("Armor", unit.State.CurrentArmor))
-                throw new InvalidOperationException($"格 {unit.Cell} 卡面应仅显示本单位攻击、生命、护甲三个数字");
+            var sprite = map.View.Overlay.Artwork(unit.State.Definition.CardId);
+            var face = unit.GetComponentsInChildren<UnityEngine.UI.RawImage>().SingleOrDefault(i => i.name == "Portrait");
+            if (!sprite || !face || !face.enabled || face.texture != sprite.texture)
+                throw new InvalidOperationException($"格 {unit.Cell} 的牌面未显示对应立绘。");
+            var uv = UnityEngine.Sprites.DataUtility.GetOuterUV(sprite);
+            var region = Rect.MinMaxRect(uv.x, uv.y, uv.z, uv.w);
+            var crop = face.uvRect;
+            if (crop.center != region.center || crop.width <= 0 || crop.height <= 0 ||
+                crop.width > region.width + 0.00001f || crop.height > region.height + 0.00001f)
+                throw new InvalidOperationException($"格 {unit.Cell} 的牌面未在 {sprite.name} 切片内居中裁切。");
+            float cropAspect = crop.width * sprite.texture.width / (crop.height * sprite.texture.height);
+            float aspect = RowAspect(unit.Cell);
+            if (Mathf.Abs(cropAspect - aspect) > 0.002f)
+                throw new InvalidOperationException($"格 {unit.Cell} 立绘裁切比例 {cropAspect} 与牌面投影比例 {aspect} 不符");
+
+            if (!StatsMatch(unit))
+                throw new InvalidOperationException($"格 {unit.Cell} 属性图案或数值错误，护甲大于零时才显示盾牌和数字");
         }
-        Debug.Log("PASS each live card and its world-space canvas align with the camera and display only attack, health and armor");
+        Debug.Log("PASS world-space attack and health stay visible, armor icon and number appear only above zero");
     }
 
     // 只读取场景中网格的实际世界包围盒和相机，不借助布局函数推导近远宽度。
@@ -578,7 +849,7 @@ public partial class CombatPlayChecks : MonoBehaviour
         }
         float near = EdgeWidth(sign > 0 ? field.min.z : field.max.z);
         float far = EdgeWidth(sign > 0 ? field.max.z : field.min.z);
-        Require(Mathf.Abs(near / far - 1.38f) < 0.02f,
+        Require(Mathf.Abs(near / far - 1.35f) < 0.015f,
             $"P{map.View.ViewerId + 1} projected mesh widths on {map.name}, near {near:F1}px, far {far:F1}px, ratio {near / far:F3}");
     }
 
@@ -632,22 +903,19 @@ public partial class CombatPlayChecks : MonoBehaviour
         var frame = new WaitForEndOfFrame();
         Press(Hud.language);
         yield return frame;
-        // 收起技能结算后剩余的移动提示，切图和重载应保留原选中单位与整副手牌。
-        Press(Hud.cancel);
-        yield return frame;
 
         void CheckState()
         {
             Require(manager.Battle == game && transition.Current.Battle == game && game.ExecutionId == OpeningMoves + 2 &&
-                game.CurrentPlayer == 1 && game.TurnNumber == 3 && game.Board.At(Caster) == adept &&
+                game.CurrentPlayer == 1 && game.TurnNumber == 5 && game.Board.At(Caster) == adept &&
                 manager.View.BoundAt(Foe) == foe && foe.CurrentHealth == 3 && foe.Statuses.Single() == status &&
                 status.RemainingTurns == remaining && foe.Attack == 2 && adept.AttacksLeft == 0 &&
-                adept.MovesLeft == 1 && game.Player(1).Spirituality == 4 && game.Player(1).Gold == 8 &&
+                adept.MovesLeft == 1 && game.Player(1).Spirituality == 5 && game.Player(1).Gold == 8 &&
                 manager.History.SequenceEqual(history) && manager.Journal.Count == 2 && manager.Journal[1].Fact.EntryId == "mark", "same battle, status, independent action counts, costs and history");
             Require(transition.English && transition.UI.Text("test.adept") == "Adept" &&
-                manager.Selected == adept && DeploymentClosed() && manager.Chosen.Count == 0 &&
+                SelectionCleared() && DeploymentClosed() &&
                 game.Board.At(Deployment) == null && player.Hand.SequenceEqual(hand) && player.DeckCount == deckCount,
-                "language, selected unit, hand instances and deck retained without a pending action");
+                "language, hand and deck retained without restoring the previous selection");
         }
 
         CheckState();
@@ -703,7 +971,7 @@ public partial class CombatPlayChecks : MonoBehaviour
         RemoveMouse();
         Require(DeploymentClosed() && game.ExecutionId == OpeningMoves + 3 && game.Board.At(Deployment)?.SourceHandId == guard.Id &&
             game.Board.At(Deployment).Card == guard.Card && player.Hand.SequenceEqual(hand.Where(c => c.Id != guard.Id)) &&
-            game.Player(1).Gold == 6 && game.Player(1).Spirituality == 4,
+            game.Player(1).Gold == 6 && game.Player(1).Spirituality == 5,
             "fresh drop after UI reload spends only the guard once");
         Press(Hud.language);
         yield return frame;
@@ -930,14 +1198,15 @@ public partial class CombatPlayChecks : MonoBehaviour
 
         CheckFan(true);
         Require(original.Select((p, i) => ButtonPoint(Hud.samples[i]).y > p.y).All(ok => ok) &&
-            manager.Hand.SequenceEqual(hand) && Hud.instruction.text.StartsWith(transition.UI.Text("test." + hand[index].Card.CardId)),
+            manager.Hand.SequenceEqual(hand) && ui.HandHover == index && !Hud.commands.gameObject.activeInHierarchy &&
+            !Hud.targeting.gameObject.activeInHierarchy,
             $"P{manager.Battle.CurrentPlayer + 1} raises the whole fan but inspects exactly slot {index + 1}");
         Screenshot(screenshot);
         if (!leave)
             yield break;
         foreach (var step in Point(outside))
             yield return step;
-        Require(ui.HandHover < 0 && Mathf.Approximately(ui.HandLift, 0) && manager.Hand.SequenceEqual(hand) &&
+        Require(ui.HandHover < 0 && ui.TooltipHand == null && Mathf.Approximately(ui.HandLift, 0) && manager.Hand.SequenceEqual(hand) &&
             original.Select((p, i) => Vector2.Distance(ButtonPoint(Hud.samples[i]), p) < 0.5f).All(ok => ok),
             "leaving the fan restores every visible slot without drifting or reordering the hand");
     }
@@ -958,15 +1227,19 @@ public partial class CombatPlayChecks : MonoBehaviour
             yield return step;
         Require(hits.Count >= 2 && hits[0].gameObject.GetComponentInParent<HudButton>() == Hud.samples[5] &&
             hits[1].gameObject.GetComponentInParent<HudButton>() == Hud.samples[4] &&
-            Hud.instruction.text.StartsWith(transition.UI.Text("test." + copies[5].Card.CardId)),
+            transition.UI.HandHover == 5 && transition.UI.TooltipHand == null,
             "overlapping card edges resolve to the frontmost hand slot");
+        foreach (int edge in new[] { 0, copies.Length - 1 })
+            foreach (var step in CheckHandTooltip(edge))
+                yield return step;
         for (int i = 0; i < copies.Length; i++)
         {
             var copy = copies[i];
             bool playable = manager.PreviewHand(copy) == FailureReason.None;
             foreach (var step in DragHandTo(Hud.samples[i], Ally))
                 yield return step;
-            Require(transition.UI.IsDragging == playable && manager.PlayingCopy == (playable ? copy : null),
+            Require(transition.UI.IsDragging == playable && manager.PlayingCopy == (playable ? copy : null) &&
+                transition.UI.TooltipHand == null && !Hud.commands.gameObject.activeInHierarchy,
                 $"full hand slot {i + 1} starts only its own eligible copy");
             foreach (var step in Point(point, true, true))
                 yield return step;
@@ -978,27 +1251,60 @@ public partial class CombatPlayChecks : MonoBehaviour
         }
     }
 
+    // 在真实绘制帧观察发牌。等待期间手牌副本和顺序都必须与已完成的结算一致。
+    private IEnumerable CheckDraw(int own, int other, string screenshot = null)
+    {
+        var overlay = manager.View.Overlay;
+        var hand = manager.Hand.ToArray();
+        Require(overlay.OwnDraws == own && overlay.OtherDraws == other,
+            $"deal the final {own} active cards and {other} opposing backs exactly once");
+        double deadline = Time.realtimeSinceStartupAsDouble + 5;
+        var frame = new WaitForEndOfFrame();
+        bool captured = false;
+        while (overlay.OwnDraws + overlay.OtherDraws > 0)
+        {
+            if (Time.realtimeSinceStartupAsDouble >= deadline)
+                throw new TimeoutException("抽牌动画没有结束");
+            float first = overlay.DrawProgress(0);
+            if (!captured && first >= 0.56f)
+            {
+                if (own > 1)
+                    Require(first > overlay.DrawProgress(1), "multiple draws leave the pile in order");
+                if (screenshot != null)
+                    Screenshot(screenshot);
+                captured = true;
+            }
+            yield return frame;
+        }
+        Require(captured && manager.Hand.SequenceEqual(hand) && HandMatches(),
+            "draw animation settles without changing hand identities, order or controls");
+    }
+
     // 正常开局不改配置。双方只结束回合，逐个核对抽牌、金镑、满手弃置以及场外英雄疲劳。
     private IEnumerable CheckOpeningDeck()
     {
-        const int deckSize = 26;
+        const int deckSize = 36;
         const int afterOpening = deckSize - 4;
         const int firstFatigue = 2 * afterOpening + 1;
         const int finalTurn = firstFatigue + 2 * 7;
         var game = manager.Battle;
-        var p1 = game.Player(0);
-        var p2 = game.Player(1);
+        int firstId = game.CurrentPlayer, secondId = 1 - firstId;
+        var first = game.Player(firstId);
+        var second = game.Player(secondId);
         var frame = new WaitForEndOfFrame();
-        Require(game.HasDecks && game.TurnNumber == 1 && game.CurrentPlayer == 1 &&
+        Require(game.HasDecks && game.TurnNumber == 1 &&
+            transition.Current.setup.cards.Count(c => c.Sequence == 9 && !c.IsToken) == 18 &&
             Enumerable.Range(0, BoardState.Size).All(cell => game.Board.At(cell) == null) &&
-            game.Hero(0).IsOffBoard && game.Hero(1).IsOffBoard, "real deck match starts with just two reserve heroes");
-        Require(p1.Hand.Count == 4 && p1.DeckCount == afterOpening && p1.Hand.All(c => c.OwnerId == 0 && c.DrawnTurn == 0) &&
-            p2.Hand.Count == 5 && p2.DeckCount == afterOpening - 1 && p2.Hand.All(c => c.OwnerId == 1) &&
-            p2.Hand.Count(c => c.DrawnTurn == 0) == 4 && p2.Hand.Last().DrawnTurn == 1 &&
-            p2.Gold == 1 && p2.MaxGold == 1 && p2.Spirituality == 6 && p2.MaxSpirituality == 6 &&
+            game.Hero(secondId).IsOffBoard && game.Hero(firstId).IsOffBoard, "real deck match starts with just two reserve heroes");
+        Require(second.Hand.Count == 4 && second.DeckCount == afterOpening && second.Hand.All(c => c.OwnerId == secondId && c.DrawnTurn == 0) &&
+            first.Hand.Count == 5 && first.DeckCount == afterOpening - 1 && first.Hand.All(c => c.OwnerId == firstId) &&
+            first.Hand.Count(c => c.DrawnTurn == 0) == 4 && first.Hand.Last().DrawnTurn == 1 &&
+            first.Gold == 1 && first.MaxGold == 1 && first.Spirituality == 6 && first.MaxSpirituality == 6 &&
             HandMatches(), "both players receive four cards and the first player draws one more");
+        foreach (var step in CheckDraw(5, 4, "DrawOpening"))
+            yield return step;
         CheckFan();
-        var opening = p2.Hand.ToArray();
+        var opening = first.Hand.ToArray();
         var artwork = transition.Current.boardArtwork;
         Require(!Hud.commands.gameObject.activeInHierarchy && !Hud.targeting.gameObject.activeInHierarchy &&
             !Hud.reset.gameObject.activeInHierarchy, "automatic handover does not open an inspector or debug controls");
@@ -1012,7 +1318,8 @@ public partial class CombatPlayChecks : MonoBehaviour
             var current = transition.Current;
             Require(current.boardArtwork && (current.boardArtwork == artwork) == (pass == 1) &&
                 manager.Battle == game && game.TurnNumber == 1 && game.ExecutionId == 0 &&
-                game.Hero(0).IsOffBoard && game.Hero(1).IsOffBoard && manager.Hand.SequenceEqual(opening) &&
+                manager.View.Overlay.OwnDraws == 0 && manager.View.Overlay.OtherDraws == 0 &&
+                game.Hero(secondId).IsOffBoard && game.Hero(firstId).IsOffBoard && manager.Hand.SequenceEqual(opening) &&
                 Enumerable.Range(0, BoardState.Size).All(i => game.Board.At(i) == null),
                 "map artwork switches without drawing cards, replacing heroes or populating the empty battlefield");
             CheckScenes();
@@ -1025,7 +1332,7 @@ public partial class CombatPlayChecks : MonoBehaviour
         {
             Press(Hud.endTurn);
             yield return frame;
-            int owner = turn % 2;
+            int owner = turn % 2 == 1 ? firstId : secondId;
             int ownTurn = (turn + 1) / 2;
             var player = game.Player(owner);
             int fatigue = Math.Max(0, ownTurn - afterOpening);
@@ -1041,15 +1348,19 @@ public partial class CombatPlayChecks : MonoBehaviour
 
             if (turn == 2)
             {
-                Require(p2.Hand.SequenceEqual(opening) && p1.Hand.All(c => c.OwnerId == 0) &&
-                    p1.Hand.Last().DrawnTurn == 2 && !manager.Hand.Intersect(opening).Any(),
+                Require(first.Hand.SequenceEqual(opening) && second.Hand.All(c => c.OwnerId == secondId) &&
+                    second.Hand.Last().DrawnTurn == 2 && !manager.Hand.Intersect(opening).Any(),
                     "turn switch exposes only the new active hand without redrawing for the opponent");
+                foreach (var step in CheckDraw(1, 0, "DrawTurn"))
+                    yield return step;
                 CheckFan();
                 Screenshot("DeckTurn");
             }
             if (turn == 11)
             {
-                full = p2.Hand.ToArray();
+                full = first.Hand.ToArray();
+                foreach (var step in CheckDraw(1, 0, "DrawTenth"))
+                    yield return step;
                 CheckFan();
                 Screenshot("DeckFull");
                 foreach (var step in CheckFanMotion(4, "DeckFullExpanded"))
@@ -1059,13 +1370,38 @@ public partial class CombatPlayChecks : MonoBehaviour
             }
             if (turn == 13)
             {
-                Require(p2.Hand.SequenceEqual(full) && game.LastResult.Events.Any(f => f.Kind == BattleEventType.HandFull),
-                    "overflow discards the newly drawn card and keeps all ten held copies");
+                var overlay = manager.View.Overlay;
+                var lost = game.LastResult.Events.Single(f => f.Kind == BattleEventType.HandFull).Overflow.Single();
+                Require(overlay.OwnDraws == 0 && overlay.OtherDraws == 0 && overlay.ShowingOverflow &&
+                    first.Hand.SequenceEqual(full) && !full.Contains(lost) && lost.OwnerId == owner && lost.DrawnTurn == turn,
+                    "only the discarded copy is revealed, keeping all ten held cards");
+                double start = Time.unscaledTimeAsDouble;
+                bool revealed = false, torn = false;
+                while (overlay.ShowingOverflow)
+                {
+                    double age = Time.unscaledTimeAsDouble - start;
+                    if (age > 5)
+                        throw new TimeoutException("满手撕牌动画没有结束");
+                    if (!revealed && age >= 0.48)
+                    {
+                        Screenshot("OverflowReveal");
+                        revealed = true;
+                    }
+                    if (!torn && age >= 1.02)
+                    {
+                        Screenshot("OverflowTear");
+                        torn = true;
+                    }
+                    yield return frame;
+                }
+                Require(revealed && torn && first.Hand.SequenceEqual(full) && HandMatches(),
+                    "overflow leaves the hand and its targets intact after tearing");
                 Screenshot("DeckOverflow");
             }
             if (turn == firstFatigue)
             {
-                Require(game.Hero(0).CurrentHealth == 30 && p1.Fatigue == 0 &&
+                Require(manager.View.Overlay.OwnDraws == 0 && manager.View.Overlay.OtherDraws == 0 &&
+                    !manager.View.Overlay.ShowingOverflow && game.Hero(secondId).CurrentHealth == 30 && second.Fatigue == 0 &&
                     game.LastResult.Events.Any(f => f.Kind == BattleEventType.Fatigue),
                     "only the first empty draw damages the active reserve hero");
                 Require(Hud.detail.text.Contains(transition.UI.Text("test.nextFatigue")) && Hud.detail.text.EndsWith("2"),
@@ -1074,15 +1410,30 @@ public partial class CombatPlayChecks : MonoBehaviour
             }
         }
 
-        Require(game.IsFinished && game.WinnerId == 0 && p1.Fatigue == 7 && game.Hero(0).CurrentHealth == 2 &&
-            p2.Fatigue == 8 && game.Hero(1).IsDead && transition.UI.ShowingResult && !Hud.endTurn.button.IsInteractable() &&
+        Require(game.IsFinished && game.WinnerId == secondId && second.Fatigue == 7 && game.Hero(secondId).CurrentHealth == 2 &&
+            first.Fatigue == 8 && game.Hero(firstId).IsDead && transition.UI.ShowingResult && !Hud.endTurn.button.IsInteractable() &&
             game.LastResult.Events.Count(f => f.Kind == BattleEventType.MatchEnded) == 1,
             "the eighth failed draw ends the game once and leaves the other hero alive");
         Screenshot("DeckFatigueResult");
         var result = game.LastResult;
         manager.NextTurn();
-        Require(game.LastResult == result && game.TurnNumber == finalTurn && p2.Fatigue == 8, "no draw after fatigue defeat");
-        Press(Hud.reset);
+        Require(game.LastResult == result && game.TurnNumber == finalTurn && first.Fatigue == 8, "no draw after fatigue defeat");
+        // 第二局验证可复现的测试起手，退出重置回调即还原场景配置。
+        var setup = transition.Current.setup;
+        var previous = (setup.fixedSeed, setup.seed, setup.randomFirstPlayer, setup.firstPlayer);
+        try
+        {
+            setup.fixedSeed = true;
+            setup.seed = 14468934;
+            setup.randomFirstPlayer = false;
+            setup.firstPlayer = 1;
+            Press(Hud.reset);
+            ChooseSeers();
+        }
+        finally
+        {
+            (setup.fixedSeed, setup.seed, setup.randomFirstPlayer, setup.firstPlayer) = previous;
+        }
         yield return frame;
         var fresh = manager.Battle;
         Require(fresh != game && !fresh.IsFinished && fresh.Player(1).Hand.Count == 5 &&
@@ -1090,49 +1441,38 @@ public partial class CombatPlayChecks : MonoBehaviour
             Enumerable.Range(0, 2).All(id => fresh.Player(id).Fatigue == 0 && fresh.Player(id).DiscardCount == 0 &&
                 fresh.Hero(id).CurrentHealth == 30) && HandMatches(), "restart deals fresh hands and clears fatigue and overflow");
 
-        // 第二个己方回合已有两金镑。若六张全为魔法，必含庇护或星幕。
+        var openingIds = new[] { "scout", "mend", "veil", "insight" };
+        Require(Enumerable.Range(0, 2).All(id => openingIds.All(key =>
+                fresh.Player(id).Hand.Take(4).Any(c => c.Card.CardId == key))),
+            "seed 14468934 opens with a scout, heal, shield and draw on both sides");
+        foreach (var step in CheckDraw(5, 4))
+            yield return step;
+        Screenshot("SupportOpening");
         for (int i = 0; i < 2; i++)
         {
             Press(Hud.endTurn);
             yield return frame;
         }
-        // 最多连续抽到十一张魔法。每次先用一张再自然补抽，保留原牌序和六张手牌。
-        int spellsUsed = 0;
-        while (manager.Hand.All(c => c.Card is not UnitDefinition) && spellsUsed < 6)
-        {
-            string spell = manager.Hand
-                .First(c => c.Card.CardId == "ward" || c.Card.CardId == "aegis").Card.CardId;
-            int cell = spell == "ward" ? BoardState.Reserve(1, 3) : BoardState.Index(3, 3);
-            foreach (var step in DragHandTo(HandButton(spell), cell))
-                yield return step;
-            foreach (var step in Point(CellPoint(cell)))
-                yield return step;
-            spellsUsed++;
-            for (int i = 0; i < 2; i++)
-            {
-                Press(Hud.endTurn);
-                yield return frame;
-            }
-        }
-        int gold = 2 + spellsUsed;
+        const int gold = 2;
         int deckCount = afterOpening - gold;
         var held = manager.Hand.ToArray();
         int index = Array.FindIndex(held, card => card.Card is UnitDefinition);
-        Require(index >= 0 && held.Length == 6 && fresh.Player(1).DiscardCount == spellsUsed &&
+        Require(index >= 0 && held.Length == 6 && fresh.Player(1).DiscardCount == 0 &&
             fresh.Player(1).DeckCount == deckCount, "shuffled deck reaches a playable unit without replacing any draws");
         var copy = held[index];
         int row = BoardState.DeploymentRow(1, ((UnitDefinition)copy.Card).ActionType);
         int target = BoardState.Index(row, 2);
         foreach (var step in DragHandTo(Hud.samples[index], target))
             yield return step;
-        Require(Deploying(copy, row) && manager.Hand.SequenceEqual(held) && held.Length == 6 &&
-            fresh.Board.At(target) == null && fresh.Player(1).Gold == gold && fresh.ExecutionId == spellsUsed,
+        Require(manager.View.Overlay.OwnDraws == 0 && Deploying(copy, row) &&
+            manager.Hand.SequenceEqual(held) && held.Length == 6 &&
+            fresh.Board.At(target) == null && fresh.Player(1).Gold == gold && fresh.ExecutionId == 0,
             "dragging a shuffled unit previews only its deployment row without payment");
         foreach (var step in Point(CellPoint(target)))
             yield return step;
         RemoveMouse();
         var remaining = held.Where(card => card != copy).ToArray();
-        Require(DeploymentClosed() && fresh.Board.At(target)?.SourceHandId == copy.Id && fresh.ExecutionId == spellsUsed + 1 &&
+        Require(DeploymentClosed() && fresh.Board.At(target)?.SourceHandId == copy.Id && fresh.ExecutionId == 1 &&
             manager.Hand.SequenceEqual(remaining) && fresh.Player(1).Gold == gold - copy.Card.BaseCost.Gold &&
             fresh.Player(1).DeckCount == deckCount && HandMatches(), "real deck drop removes just that copy and pays its price");
         for (int i = 0; i < 2; i++)
@@ -1141,7 +1481,7 @@ public partial class CombatPlayChecks : MonoBehaviour
             yield return frame;
         }
         Require(manager.Hand.Count == 6 && manager.Hand.Take(5).SequenceEqual(remaining) &&
-            manager.Hand.Last().DrawnTurn == 5 + spellsUsed * 2 && fresh.Player(1).DeckCount == deckCount - 1 &&
+            manager.Hand.Last().DrawnTurn == 5 && fresh.Player(1).DeckCount == deckCount - 1 &&
             fresh.Player(1).Gold == gold + 1, "a later turn appends a fresh card after the five remaining copies and refills gold");
     }
 
@@ -1172,6 +1512,8 @@ public partial class CombatPlayChecks : MonoBehaviour
             Require(Intact() && copy.Card.BaseCost.Gold == 2 && copy.Card.BaseCost.Spirituality == 3 &&
                 original.BaseCost.Spirituality == 0 && HandButton("adept").button.IsInteractable(),
                 "only the cloned adept costs both two gold and three spirit on deployment");
+            foreach (var step in CheckDraw(6, 5))
+                yield return step;
             CheckCostBadges();
             Screenshot("DualCostHand");
             foreach (var step in DragHandTo(HandButton("adept"), cell))
@@ -1190,11 +1532,12 @@ public partial class CombatPlayChecks : MonoBehaviour
             foreach (var step in Point(CellPoint(cell)))
                 yield return step;
             var unit = transition.Current.unitRoot.GetComponentsInChildren<UnitView>().Single(u => u.Cell == cell);
-            var labels = unit.GetComponentsInChildren<UnityEngine.UI.Text>().Where(t => t.enabled).ToArray();
             Require(DeploymentClosed() && game.ExecutionId == 1 && !owner.Hand.Contains(copy) &&
                 unit.State.SourceHandId == copy.Id && owner.Gold == 0 && owner.Spirituality == 0 &&
-                labels.Length == 3 && labels.Select(t => t.name).ToHashSet().SetEquals(new[] { "Attack", "Armor", "Health" }),
-                "release pays both costs once and the deployed unit shows only attack, armor and health");
+                unit.State.CurrentArmor == 0 && StatsMatch(unit) &&
+                unit.State.Card.Abilities.Select(a => a.EntryId).OrderBy(id => id)
+                    .SequenceEqual(new[] { "cleanse", "heal", "mark" }),
+                "release pays both costs once, with three adept skills and no armor on deployment");
             Screenshot("DualCostOnBoard");
         }
         finally
@@ -1231,11 +1574,13 @@ public partial class CombatPlayChecks : MonoBehaviour
             player.Spirituality == 3 && player.Gold == 1 && player.DeckCount == 0 &&
             !HandButton("guard").button.IsInteractable() && HandButton("scout").button.IsInteractable(),
             "one gold disables the guard, while two identical scouts have different hand IDs");
-        var guardPoint = ButtonPoint(HandButton("guard"));
-        foreach (var step in Click(guardPoint))
+        foreach (var step in CheckHandTooltip(0, "HandTooltipBlocked"))
             yield return step;
-        Require(Hud.detail.text == transition.UI.Text("fail.Gold"), "hover explains the missing gold for a disabled card");
-        Require(manager.Playing == null && !Hud.confirm.gameObject.activeSelf && player.Hand.SequenceEqual(hand),
+        Require(transition.UI.TooltipHint == transition.UI.Text("fail.Gold"), "hover explains the missing gold for a disabled card");
+        foreach (var step in Click(ButtonPoint(HandButton("guard"))))
+            yield return step;
+        Require(transition.UI.TooltipHand == null && manager.Playing == null && !Hud.confirm.gameObject.activeSelf &&
+            player.Hand.SequenceEqual(hand),
             "an unaffordable hand card cannot start deployment");
         foreach (var step in DragHandTo(HandButton("guard"), Deployment))
             yield return step;
@@ -1246,11 +1591,17 @@ public partial class CombatPlayChecks : MonoBehaviour
         Require(DeploymentClosed() && game.ExecutionId == 0 && game.Board.At(Deployment) == null &&
             player.Gold == 1 && player.Hand.SequenceEqual(hand), "dropping an unaffordable card cannot spend or deploy");
         CheckFan();
+        foreach (var step in CheckHandTooltip(2))
+            yield return step;
+        foreach (var step in CheckHandTooltip(5))
+            yield return step;
         var secondScout = ButtonPoint(Hud.samples[5]);
         foreach (var step in Point(secondScout))
             yield return step;
         foreach (var step in Point(secondScout, true))
             yield return step;
+        Require(transition.UI.TooltipHand == null && !transition.UI.IsDragging,
+            "pressing the second scout closes the tooltip before the drag threshold");
         foreach (var step in Point(secondScout, true, scroll: 120))
             yield return step;
         Require(HandMatches() && Hud.samples[2].button.IsInteractable() && Hud.samples[5].button.IsInteractable(),
@@ -1319,7 +1670,8 @@ public partial class CombatPlayChecks : MonoBehaviour
         float scale = Mathf.Min(Screen.width / 1440f, Screen.height / 900f);
         foreach (var step in Point(raised + Vector2.left * (12 * scale), true))
             yield return step;
-        Require(Deploying(scout, 5) && Intact() && FanRetracted(),
+        Require(Deploying(scout, 5) && Intact() && FanRetracted() && transition.UI.TooltipHand == null &&
+            !Hud.commands.gameObject.activeInHierarchy,
             "the fully lifted fan retracts and clears hover on the first drag frame while still over the hand");
         foreach (var step in Point(CellPoint(BoardState.Index(5, 2)), true))
             yield return step;
@@ -1399,10 +1751,15 @@ public partial class CombatPlayChecks : MonoBehaviour
 
         var adept = game.Player(0).Hand.Single(c => c.Card.CardId == "adept");
         int back = BoardState.Index(0, 3);
+        foreach (var step in CheckHandTooltip(System.Array.IndexOf(Hud.samples, HandButton("adept")), "HandTooltipUnit"))
+            yield return step;
         foreach (var step in DragHandTo(HandButton("adept"), back))
             yield return step;
-        Require(Deploying(adept, 0) && game.Player(0).Gold == 2 && game.Board.At(back) == null,
-            "P1 ranged deployment highlights only its own back row, now at the bottom");
+        yield return new WaitForSecondsRealtime(CombatUI.TooltipDelay + 0.05f);
+        yield return frame;
+        Require(Deploying(adept, 0) && game.Player(0).Gold == 2 && game.Board.At(back) == null &&
+            transition.UI.TooltipHand == null && !Hud.commands.gameObject.activeInHierarchy,
+            "P1 ranged deployment highlights only its own back row and keeps the hand tooltip hidden throughout the drag");
         Screenshot("DeployRanged");
         foreach (var step in Point(CellPoint(back)))
             yield return step;
@@ -1443,6 +1800,20 @@ public partial class CombatPlayChecks : MonoBehaviour
             yield return step;
     }
 
+    private void ChooseSeers()
+    {
+        var game = manager.Battle;
+        int first = game.CurrentPlayer;
+        Require(game.OpeningPlayer == 1 - first && game.Hero(0).Card.Abilities.Count == 3 &&
+            game.Hero(1).Card.Abilities.Count == 3, "both players start with three Seer choices");
+        manager.ChooseOpening(1 - first, "readHand");
+        Require(game.OpeningPlayer == first && manager.View.Overlay.OwnDraws == 0,
+            "wait until both abilities are chosen to deal");
+        manager.ChooseOpening(first, "dream");
+        Require(game.OpeningPlayer < 0 && game.Hero(1 - first).Card.Abilities.Single().EntryId == "readHand" &&
+            game.Hero(first).Card.Abilities.Single().EntryId == "dream", "independent opening abilities");
+    }
+
     private IEnumerator Run()
     {
         foreach (var step in WaitForScenes())
@@ -1450,20 +1821,40 @@ public partial class CombatPlayChecks : MonoBehaviour
 
         transition = TransitionManager.Instance;
         manager = transition.Combat;
+        ChooseSeers();
         testMouse = InputSystem.AddDevice<Mouse>();
         InputSystem.onBeforeUpdate += QueueMouse;
         foreach (var step in Point(ScreenPoint(new Vector2(350, 450))))
             yield return step;
         CheckScenes();
+        // 只在单独启动的退出验收进程中真正点击。常规整局检查只测显示与命中。
+        if (Environment.GetCommandLineArgs().Contains("-combatCheckQuit"))
+        {
+            foreach (var step in Click(ButtonPoint(Hud.menu)))
+                yield return step;
+            CheckQuitButton();
+            Screenshot("QuitMenu");
+            void OnQuit() => Debug.Log("CombatQuitCheck PASS");
+            Application.quitting += OnQuit;
+            foreach (var step in Click(ButtonPoint(Hud.quit)))
+                yield return step;
+            yield return new WaitForSecondsRealtime(2);
+            Application.quitting -= OnQuit;
+            throw new TimeoutException("点击退出游戏后未结束 Player。");
+        }
         foreach (var step in CheckOpeningDeck())
             yield return step;
 
         // 旧战斗用例需要固定站位和手牌。只在验收进程中克隆配置，地图仍共用同一引用。
         var original = transition.Current.setup;
         var setup = Instantiate(original);
+        // 固定单项后，反复重开的战斗样例可直接操作，不依赖开局弹窗。
+        setup.p1Hero.entryIds = setup.p2Hero.entryIds = new[] { "pendulum" };
         var deck = ScriptableObject.CreateInstance<DeckData_SO>();
+        var fixtures = new List<UnitCardData_SO>();
         setup.p1Deck = setup.p2Deck = deck;
         setup.shuffle = false;
+        setup.randomFirstPlayer = false;
         setup.firstPlayer = 1;
         setup.firstPlayerDraws = false;
         setup.handLimit = 10;
@@ -1483,6 +1874,7 @@ public partial class CombatPlayChecks : MonoBehaviour
             foreach (var step in CheckSpellDrags(setup, original))
                 yield return step;
 
+            ConfigureActionFixtures(setup, fixtures);
             // 战斗布阵仍只使用原四种手牌，保留原有单卡、跨图和近战样例的固定顺序。
             var openingCards = new[] { "guard", "scout", "adept", "ward" }
                 .Select(id => setup.cards.Single(c => c.CardId == id)).ToArray();
@@ -1494,6 +1886,8 @@ public partial class CombatPlayChecks : MonoBehaviour
             setup.openingHand = 4;
             setup.drawsPerTurn = 0;
             deck.entries = openingCards.Select(card => new DeckData_SO.Entry { card = card, count = 1 }).ToArray();
+            foreach (var step in CheckReadiness())
+                yield return step;
             foreach (var step in CheckCornerCards(setup))
                 yield return step;
             manager.StartMatch(transition.Current);
@@ -1508,14 +1902,69 @@ public partial class CombatPlayChecks : MonoBehaviour
             SceneManager.sceneLoaded -= UseTestSetup;
             transition.Current.setup = original;
             manager.StartMatch(transition.Current);
+            foreach (var unit in fixtures)
+                Destroy(unit);
             Destroy(deck);
             Destroy(setup);
         }
 
         yield return new WaitForEndOfFrame();
         Require(manager.Battle.HasDecks && manager.Battle.TurnNumber == 1 && manager.Battle.ExecutionId == 0 &&
-            manager.Battle.CurrentPlayer == original.firstPlayer, "original deck setup restored after combat fixtures");
+            manager.Battle.CurrentPlayer == (original.randomFirstPlayer ? manager.Battle.DeckSeed & 1 : original.firstPlayer),
+            "original deck setup restored after combat fixtures");
         CheckScenes();
+    }
+
+    // 只借用伤害槽，排除精准击杀后的再次施放。
+    private static CardEffectEntry FixtureDamage(CombatSetup_SO setup) =>
+        setup.cards.Single(c => c.CardId == "finale").CardAbilities.SelectMany(a => a.Effects)
+            .Single(e => e.Effect.Build(e.TargetIndex).Type == EffectType.Damage);
+
+    private static CardEffectEntry SecondTarget(CardEffectEntry source)
+    {
+        var copy = JsonUtility.FromJson<CardEffectEntry>(JsonUtility.ToJson(source));
+        JsonUtility.FromJsonOverwrite("{\"targetIndex\":1}", copy);
+        return copy;
+    }
+
+    // 仅限固定布阵的交互验收。多步路线、穿过守卫保护区的普攻、五项轮盘和双目标
+    // 能力需要特制的单位副本。真实牌组的检查在这里之前运行，编辑器也直接验证实装卡表。
+    private static void ConfigureActionFixtures(CombatSetup_SO setup, List<UnitCardData_SO> fixtures)
+    {
+        for (int i = 0; i < setup.cards.Length; i++)
+        {
+            if (setup.cards[i] is not UnitCardData_SO source || source.Sequence != 9)
+                continue;
+            var unit = Instantiate(source);
+            fixtures.Add(unit);
+            JsonUtility.FromJsonOverwrite("{\"baseMovementRange\":2,\"keywords\":[]}", unit);
+            setup.cards[i] = unit;
+            for (int p = 0; p < setup.placement.Length; p++)
+                if (setup.placement[p].card == source)
+                    setup.placement[p].card = unit;
+        }
+
+        var abilities = (List<CardAbilityEntry>)setup.cards.Single(c => c.CardId == "adept").CardAbilities;
+        var damage = FixtureDamage(setup);
+        var heal = abilities.Single(a => a.EntryId == "heal").Effects.Single();
+        var mark = abilities.Single(a => a.EntryId == "mark");
+        var shot = EnemySkill("shot");
+        ((List<CardEffectEntry>)shot.Effects).Insert(0, damage);
+        var link = EnemySkill("link");
+        ((List<AbilityTargetType>)link.Targets).Add(AbilityTargetType.Ally);
+        var effects = (List<CardEffectEntry>)link.Effects;
+        effects[0] = damage;
+        effects.Add(SecondTarget(heal));
+        abilities.Insert(0, shot);
+        abilities.Add(link);
+
+        CardAbilityEntry EnemySkill(string id)
+        {
+            var skill = JsonUtility.FromJson<CardAbilityEntry>(JsonUtility.ToJson(mark));
+            JsonUtility.FromJsonOverwrite("{\"entryId\":\"" + id + "\"}", skill);
+            skill.Description.TableEntryReference = "test.adept." + id + ".desc";
+            return skill;
+        }
     }
 
     // 仅修改验收进程内克隆的布阵。第四角通过手牌实际部署，随后换边检查同一批牌。
@@ -1585,6 +2034,10 @@ public partial class CombatPlayChecks : MonoBehaviour
                     corners.SequenceEqual(cornerCells.Select(game.Board.At)),
                     $"P{side + 1} sees all four corner units without replacing them");
                 CheckScenes();
+                CheckCardFrames("same adept portraits after changing perspective");
+                var teams = map.unitRoot.GetComponentsInChildren<UnitView>().Where(u => cornerCells.Contains(u.Cell))
+                    .GroupBy(u => u.State.OwnerId).Select(group => group.Select(u => u.Surface.Frame.color).Distinct().Single());
+                Require(teams.Distinct().Count() == 2, "opposing copies of the adept use distinct team colors");
                 Screenshot(side == 1 ? "PerspectiveCardsP2" : "PerspectiveCardsP1");
             }
 
@@ -1595,6 +2048,7 @@ public partial class CombatPlayChecks : MonoBehaviour
                 yield return step;
             foreach (var step in CheckSnap(source, target, false))
                 yield return step;
+            CheckCardFrames("corner heal", target, casting: true);
             Screenshot("PerspectiveAimEdge");
             foreach (var step in Click(ButtonPoint(Hud.cancel)))
                 yield return step;
@@ -1606,6 +2060,112 @@ public partial class CombatPlayChecks : MonoBehaviour
             setup.placement = original;
             RemoveMouse();
         }
+    }
+
+    // 同一局中并排检查不同余量、部署休眠、瞄准提亮及下一回合复用。
+    private IEnumerable CheckReadiness()
+    {
+        manager.StartMatch(transition.Current);
+        yield return new WaitForEndOfFrame();
+        var game = manager.Battle;
+        UnitView View(int cell) => transition.Current.unitRoot.GetComponentsInChildren<UnitView>()
+            .Single(unit => unit.Cell == cell);
+        CardFrame Frame(int cell) => View(cell).Surface.Frame;
+        float Red(int cell) => View(cell).GetComponentsInChildren<UnityEngine.UI.RawImage>()
+            .Single(image => image.name == "Portrait").color.r;
+        void Order(int from, int to)
+        {
+            manager.SelectCell(from);
+            manager.DropOnCell(to);
+        }
+
+        var basic = UnitActions.Move | UnitActions.Melee;
+        Require(Frame(38).Remaining == basic && Frame(38).Ready == UnitActions.Move &&
+            Frame(45).Ready == (UnitActions.Move | UnitActions.Ability) &&
+            !Frame(10).Sleeping && Frame(10).Remaining == UnitActions.None,
+            "only the acting side shows actions and distant enemies leave the sword inactive");
+        AdvanceToContact();
+        int flank = BoardState.Index(5, 2), moved = BoardState.Index(4, 0);
+        var scout = game.Board.At(flank);
+        Require(Frame(flank).Ready == basic && Frame(Caster).Ready == (basic | UnitActions.Ability),
+            "an approach attack and a caster with all three options are both lit");
+        Order(flank, Foe);
+        foreach (var step in WaitForAttack())
+            yield return step;
+        int spent = game.Board.Position(scout);
+        Order(Ally, Opponent);
+        foreach (var step in WaitForAttack())
+            yield return step;
+        Order(BoardState.Index(5, 0), moved);
+        manager.View.ClearFeedback();
+        yield return new WaitForEndOfFrame();
+        Require(Frame(spent).Exhausted && Frame(spent).Remaining == UnitActions.None &&
+            Red(spent) > 0.5f && Red(spent) < 0.8f && Frame(Ally).Ready == UnitActions.Move &&
+            Frame(moved).Remaining == UnitActions.Melee && Frame(moved).Ready == UnitActions.None,
+            "before charging, spent scouts dim and the remaining normal actions are shown");
+        var guard = manager.Hand.Single(c => c.Card.CardId == "guard");
+        manager.StartAction(ActionKind.Play, card: guard);
+        manager.DropHand(guard, Deployment);
+        manager.View.ClearFeedback();
+        yield return new WaitForEndOfFrame();
+        Require(!Frame(spent).Exhausted && Frame(spent).Remaining == UnitActions.Ability &&
+            Frame(spent).Ready == UnitActions.Ability && Red(spent) == 1 &&
+            Frame(spent).ShowCharges && Frame(spent).Charges == 1 && StatsMatch(View(spent)) &&
+            Frame(moved).Remaining == (UnitActions.Melee | UnitActions.Ability) &&
+            Red(moved) == 1 && Frame(Deployment).Sleeping && !Frame(Deployment).Exhausted &&
+            Frame(Deployment).Remaining == UnitActions.None && Red(Deployment) == 1,
+            "deploying a guard refreshes the spent scout's ability only and the guard shows sleep");
+        Screenshot("Actions");
+        var ward = manager.Hand.Single(c => c.Card.CardId == "ward");
+        manager.StartAction(ActionKind.Play, card: ward);
+        yield return new WaitForEndOfFrame();
+        Require(Frame(spent).Targeting && Frame(spent).Eligible && Red(spent) == 1 &&
+            Frame(Deployment).Eligible && Frame(Foe).Dimmed,
+            "targeting highlights spent and sleeping allies while preserving enemy dimming");
+        Screenshot("ActionsAim");
+        manager.CancelSelection();
+        yield return new WaitForEndOfFrame();
+        Require(!Frame(spent).Targeting && Frame(spent).ShowCharges && Red(spent) == 1,
+            "cancel restores the charged portrait and its balance");
+        manager.NextTurn();
+        yield return new WaitForEndOfFrame();
+        Require(Frame(Foe).Ready == basic && !Frame(spent).Exhausted && !Frame(Deployment).Sleeping &&
+            Frame(moved).Remaining == UnitActions.None && Red(spent) == 1,
+            "switching perspective clears all rival action cues and refreshes the new side");
+        Screenshot("ActionsP1");
+        manager.NextTurn();
+        yield return new WaitForEndOfFrame();
+        Require(!Frame(Deployment).Sleeping && Frame(Deployment).Remaining == basic &&
+            Frame(spent).Ready == (basic | UnitActions.Ability) && Frame(spent).Charges == 1 && Red(spent) == 1,
+            "next own turn wakes the guard and refreshes the scout without clearing charges");
+        manager.SelectCell(Caster, false);
+        manager.StartAction(ActionKind.Activate, manager.Selected.Card.Abilities.Single(a => a.EntryId == "mark"));
+        manager.SelectCell(Foe);
+        manager.View.Rebind(game.Board);
+        yield return new WaitForEndOfFrame();
+        Require(Frame(Caster).Remaining == UnitActions.Move && Frame(Caster).Ready == UnitActions.Move &&
+            !Frame(Caster).Exhausted && !Frame(Caster).Targeting,
+            "casting removes the sword and star together and rebind keeps the boot");
+    }
+
+    // 碰撞时才扣血，存活的攻击者归位后才能接受下一条指令。
+    private IEnumerable WaitForAttack()
+    {
+        double deadline = Time.realtimeSinceStartupAsDouble + 5;
+        while (manager.AnimatingAttack)
+        {
+            if (Time.realtimeSinceStartupAsDouble >= deadline)
+                throw new TimeoutException("等待普攻动画结束超时。");
+            yield return null;
+        }
+        yield return new WaitForEndOfFrame();
+    }
+
+    // 共用普攻次数的行动等待下个己方回合。
+    private void NextOwnTurn()
+    {
+        manager.NextTurn();
+        manager.NextTurn();
     }
 
     private IEnumerable CheckCombat()
@@ -1624,14 +2184,17 @@ public partial class CombatPlayChecks : MonoBehaviour
             adept.CurrentArmor == 0 && board.BoundAt(45) == adept, "C-33 initial bind");
         Require(Enumerable.Range(0, BoardState.Size).All(i => board.HitTest(board.Center(i)) == i) &&
             board.HitTest(new Vector2(1300, 610)) == -1, "C-41 all cell centers and UI boundary");
+        // 重置局后先让手牌归位，再按静止牌位读取立绘像素。
+        board.ClearFeedback();
+        yield return frame;
         Screenshot("CombatTest");
         foreach (var step in CheckArtwork())
             yield return step;
 
         Require(Enumerable.Range(14, 21).All(cell => game.Board.At(cell) == null) &&
             Enumerable.Range(0, BoardState.Size).Select(game.Board.At).Where(unit => unit != null)
-                .All(unit => unit.MaxMovesPerTurn == 1 && unit.MovementRange == 2),
-            "three clear middle rows, one move of two squares per unit");
+                .All(unit => unit.MaxMovesPerTurn == 1 && unit.MovementRange == 2 && unit.MaxAttacksPerTurn == 1),
+            "three clear middle rows, one move of two squares and one attack per unit");
         Require(game.Preview(BattleAction.Activate(1, adept.Id, "shot", foe.Id)).Reason == FailureReason.OutOfRange,
             "opening caster cannot hit opposing front row");
         Pick(38);
@@ -1653,13 +2216,14 @@ public partial class CombatPlayChecks : MonoBehaviour
         int diagonalAlly = BoardState.Index(5, 2);
         foreach (var step in ClickSkill(Caster, "link"))
             yield return step;
-        foreach (var step in Click(CellPoint(Opponent)))
+        foreach (var step in Click(CellPoint(Opponent), "TargetEnemy"))
             yield return step;
         foreach (var step in Point(CellPoint(diagonalAlly)))
             yield return step;
         CheckArrow(Caster, diagonalAlly);
         Require(!transition.English && manager.TargetCells.SequenceEqual(new[] { Opponent }) &&
             game.ExecutionId == OpeningMoves, "diagonal second target previews from the caster and preserves the first target");
+        CheckCardFrames("drain switches from enemy to ally without dimming the chosen enemy", diagonalAlly, casting: true);
         Screenshot("CombatTargetsZh");
         // 菜单打开时即使点击合法的第二目标也不应提交指令。
         foreach (var step in Click(ButtonPoint(Hud.menu)))
@@ -1692,10 +2256,12 @@ public partial class CombatPlayChecks : MonoBehaviour
             game.ExecutionId == OpeningMoves, "blocked skill preview cannot spend or confirm");
         foreach (var step in Click(CellPoint(EnemyCaster)))
             yield return step;
-        Require(game.ExecutionId == OpeningMoves && adept.AttacksLeft == 2 &&
+        Require(game.ExecutionId == OpeningMoves && adept.AttacksLeft == 1 &&
             manager.History.Last().error == FailureReason.Blocked, "C-23 blocked ray cannot commit");
-        Press(Hud.cancel);
-        yield return frame;
+        Require(SelectionCleared(), "a rejected cast releases the caster without a cancel click");
+        Require(!board.Overlay.HasCue(CombatCue.Cast, adept.Id) &&
+            !board.Overlay.HasCue(CombatCue.Damage, game.Board.At(EnemyCaster).Id),
+            "a blocked cast cannot signal a successful hit");
         foreach (var step in ClickSkill(Caster, "link"))
             yield return step;
         foreach (var step in Click(CellPoint(Foe)))
@@ -1704,6 +2270,8 @@ public partial class CombatPlayChecks : MonoBehaviour
             manager.TargetCells.SequenceEqual(new[] { Foe }) &&
             game.ExecutionId == OpeningMoves && foe.CurrentHealth == 6 && game.Player(1).Spirituality == 6,
             "C-28 incomplete targets");
+        Require(!board.Overlay.HasCue(CombatCue.Cast, adept.Id) && !board.Overlay.HasCue(CombatCue.Damage, foe.Id),
+            "the first drain choice cannot show a cast or damage before the second choice");
         foreach (var step in Point(CellPoint(Ally)))
             yield return step;
         Require(board.AimVisible && board.AimValid && !Hud.confirm.gameObject.activeSelf &&
@@ -1735,6 +2303,7 @@ public partial class CombatPlayChecks : MonoBehaviour
                 game.ExecutionId == OpeningMoves && game.Player(1).Spirituality == 6,
                 "map change retains first target, rebuilds the arrow, and spends nothing");
             CheckArrow(Caster, Ally);
+            CheckCardFrames("pending drain after map switch", Ally, casting: true);
             if (i == 0)
                 Screenshot("CombatTargetsMap");
         }
@@ -1742,8 +2311,19 @@ public partial class CombatPlayChecks : MonoBehaviour
             yield return step;
         Require(!board.AimVisible && manager.ChoiceCount == 0 && manager.Chosen.Count == 0 && manager.TargetCells.Count == 0 &&
             !manager.InspectingUnit && transition.UI.Carousel == null && manager.Mode == null &&
-            game.ExecutionId == OpeningMoves && adept.AttacksLeft == 2 && game.Player(1).Spirituality == 6,
+            game.ExecutionId == OpeningMoves && adept.AttacksLeft == 1 && game.Player(1).Spirituality == 6,
             "C-40 right click cancels after the first target without reopening skills");
+        Require(SelectionCleared(), "cancelling a partial ability releases the actor");
+        CheckCardFrames("cancelled drain");
+        foreach (var step in ClickSkill(Caster, "link"))
+            yield return step;
+        foreach (var step in Click(CellPoint(Foe)))
+            yield return step;
+        foreach (var step in Click(CellPoint(Foe)))
+            yield return step;
+        Require(SelectionCleared() && game.ExecutionId == OpeningMoves && adept.AttacksLeft == 1 &&
+            game.Player(1).Spirituality == 6 && foe.CurrentHealth == 6,
+            "an invalid second skill target releases the actor without partial effects");
         foreach (var step in ClickSkill(Caster, "link"))
             yield return step;
         foreach (var step in Click(CellPoint(Foe)))
@@ -1754,19 +2334,25 @@ public partial class CombatPlayChecks : MonoBehaviour
             "second target submits immediately without confirmation");
         yield return frame;
         Require(!board.AimVisible && !Hud.confirm.gameObject.activeSelf && manager.TargetCells.Count == 0 &&
-            game.ExecutionId == OpeningMoves + 1 && foe.CurrentHealth == 3 && adept.AttacksLeft == 1 &&
+            game.ExecutionId == OpeningMoves + 1 && foe.CurrentHealth == 3 && adept.AttacksLeft == 0 &&
             adept.MovesLeft == 1 && game.Player(1).Spirituality == 5,
             "C-43 final target commits once and consumes both slots");
+        Require(board.Overlay.HasCue(CombatCue.Damage, foe.Id) && board.Overlay.HasCue(CombatCue.Heal, game.Board.At(Ally).Id),
+            "the final drain choice signals both damage and the zero heal on a full-health ally");
         int retreat = BoardState.Index(4, 2);
         Require(manager.Journal.Count == 1 && manager.Journal[0].Fact.Kind == BattleEventType.Activated &&
             manager.Journal[0].Fact.EntryId == "link" && manager.Journal[0].Source == adept &&
             manager.Journal[0].Targets.SequenceEqual(new[] { foe, game.Board.At(Ally) }),
             "five moves, preview, rejection and cancellation are absent, both targets use one activation record");
-        Require(manager.Mode == ActionKind.Move && manager.Legal.Contains(retreat) &&
-            manager.Preview(retreat, out var path, out _) == FailureReason.None &&
-            path.SequenceEqual(new[] { retreat }) && game.ExecutionId == OpeningMoves + 1,
-            "C-16 a two-target cast returns directly to movement preview");
-        Press(Hud.skip);
+        Require(SelectionCleared() && game.Preview(BattleAction.Move(1, adept.Id, retreat)).Success &&
+            game.ExecutionId == OpeningMoves + 1, "C-16 the second target releases the caster with movement still available");
+        Screenshot("AfterAbility");
+        Require(game.Preview(BattleAction.Activate(1, adept.Id, "mark", foe.Id)).Reason == FailureReason.NoAttacks,
+            "drain spends the only attack even though it selected two targets");
+        NextOwnTurn();
+        yield return frame;
+        Require(adept.AttacksLeft == 1 && adept.MovesLeft == 1 && game.Player(1).Spirituality == 6,
+            "the next turn restores the adept's actions and spirit before marking");
         foreach (var step in ClickSkill(Caster, "mark"))
             yield return step;
         foreach (var step in Point(CellPoint(Foe)))
@@ -1775,11 +2361,12 @@ public partial class CombatPlayChecks : MonoBehaviour
             foe.Statuses.Count == 0 && game.ExecutionId == OpeningMoves + 1, "single-target ability previews without spending");
         foreach (var step in CheckSnap(Caster, Foe, false))
             yield return step;
+        CheckCardFrames("enemy mark", Foe, casting: true);
         Screenshot("SkillAim");
         foreach (var step in Click(CellPoint(Foe)))
             yield return step;
         Require(!board.AimVisible && !Hud.confirm.gameObject.activeSelf && foe.Statuses.Count == 1 && foe.Attack == 2 &&
-            game.ExecutionId == OpeningMoves + 2 && game.Player(1).Spirituality == 4 && adept.AttacksLeft == 0,
+            game.ExecutionId == OpeningMoves + 2 && game.Player(1).Spirituality == 5 && adept.AttacksLeft == 0,
             "single-target skill applies immediately and pays once");
         Press(Hud.language);
         yield return frame;
@@ -1797,8 +2384,8 @@ public partial class CombatPlayChecks : MonoBehaviour
             board.BoundAt(Foe) == foe && foe.Statuses.Count == 1 && foe.CurrentHealth == 3 && foe.CurrentArmor == 0,
             "C-33/35/39 disable, rebind, language and skip");
         Require(!Hud.commands.gameObject.activeInHierarchy && adept.MovesLeft == 1 &&
-            manager.PreviewAbility(adept.Card.Abilities.Single(a => a.EntryId == "shot")) == FailureReason.NoAttacks,
-            "no repeated details or further casts after spending both attacks");
+            SelectionCleared() && game.Preview(BattleAction.Activate(1, adept.Id, "shot", foe.Id)).Reason == FailureReason.NoAttacks,
+            "no repeated details or further casts after spending the shared attack");
         foreach (var step in Point(CellPoint(retreat)))
             yield return step;
         foreach (var step in CheckTooltip(Foe, "TooltipStatus"))
@@ -1819,7 +2406,7 @@ public partial class CombatPlayChecks : MonoBehaviour
         foreach (var step in Point(CellPoint(retreat)))
             yield return step;
         Require(game.ExecutionId == OpeningMoves + 4 && board.BoundAt(retreat) == adept &&
-            adept.AttacksLeft == 0 && adept.MovesLeft == 0 && game.Player(1).Spirituality == 4,
+            adept.AttacksLeft == 0 && adept.MovesLeft == 0 && game.Player(1).Spirituality == 5,
             "post-reload drag spends only the remaining movement");
         Press(Hud.endTurn);
         yield return frame;
@@ -1829,11 +2416,16 @@ public partial class CombatPlayChecks : MonoBehaviour
             yield return step;
         RemoveMouse();
         Require(!Hud.confirm.gameObject.activeSelf && foe.Statuses.Count == 0 && foe.Attack == 3 &&
-            game.Board.At(EnemyCaster).AttacksLeft == 1, "cleanse and turn");
+            game.Board.At(EnemyCaster).AttacksLeft == 0, "cleanse and turn");
+        Require(board.Overlay.FeedbackNumbers(foe.Id).SequenceEqual(new[] { "1" }),
+            "cleanse floats only the removed count");
+        foreach (var step in CaptureFeedback("FXCleanse", (CombatCue.Cast, game.Board.At(EnemyCaster)), (CombatCue.Cleanse, foe)))
+            yield return step;
 
         Press(Hud.reset);
         yield return frame;
         game = manager.Battle;
+        Require(!board.Overlay.HasCue(CombatCue.Cleanse, foe.Id), "reset clears the old effect even when unit IDs repeat");
         Require(board.BoundAt(10) != foe && board.BoundAt(10).CurrentHealth == 6 &&
             board.BoundAt(Foe) == null, "new match bindings");
         AdvanceToContact();
@@ -1847,10 +2439,11 @@ public partial class CombatPlayChecks : MonoBehaviour
         foreach (var step in CheckSnap(Ally, Opponent, true))
             yield return step;
         Require(!board.Aim.Compact, "adjacent portrait cards leave room for a full arrow");
+        CheckCardFrames("melee drag without dimming other cards", Opponent);
         Screenshot("AdjacentAttack");
         foreach (var step in Point(CellPoint(Ally)))
             yield return step;
-        Require(!board.AimVisible && game.ExecutionId == OpeningMoves && game.Board.At(Ally).AttacksLeft == 2,
+        Require(!board.AimVisible && game.ExecutionId == OpeningMoves && game.Board.At(Ally).AttacksLeft == 1,
             "return to source cancels adjacent attack without spending");
         foreach (var step in DragTo(Ally, Corner))
             yield return step;
@@ -1867,19 +2460,30 @@ public partial class CombatPlayChecks : MonoBehaviour
         yield return frame;
         int oldView = board.ViewIdAt(Opponent);
         var previous = board.BoundAt(Opponent);
-        Pick(Ally);
-        yield return frame;
+        var striker = board.BoundAt(Ally);
         for (int i = 0; i < 2; i++)
         {
+            if (i == 1)
+            {
+                Require(game.Preview(BattleAction.Melee(1, striker.Id, previous.Id)).Reason == FailureReason.NoAttacks &&
+                    striker.MovesLeft == 1, "adjacent melee leaves movement but cannot repeat in the same turn");
+                NextOwnTurn();
+            }
+            Pick(Ally);
             manager.DropOnCell(Opponent);
-            yield return frame;
+            foreach (var step in WaitForAttack())
+                yield return step;
             Require(!Hud.confirm.gameObject.activeSelf && !Hud.melee.gameObject.activeSelf && game.ExecutionId == OpeningMoves + i + 1,
                 "adjacent basic attack resolved directly, passive traits do not open a menu");
         }
 
-        Screenshot("CombatEchoes");
+        Require(board.Overlay.HasCue(CombatCue.Death, previous.Id) && board.Overlay.HasCue(CombatCue.Death, striker.Id) &&
+            !board.Overlay.HasCue(CombatCue.Armor, game.Board.At(Caster).Id) &&
+            !board.Overlay.HasCue(CombatCue.Armor, game.Board.At(EnemyCaster).Id),
+            "both scouts fall without granting armor");
+        Screenshot("CombatScoutDeaths");
         Require(game.Board.At(Opponent) == null && game.Board.At(Ally) == null &&
-            game.Board.At(Caster).CurrentArmor == 2 && game.Board.At(EnemyCaster).CurrentArmor == 2, "C-12/32 two deaths and echoes");
+            game.Board.At(Caster).CurrentArmor == 0 && game.Board.At(EnemyCaster).CurrentArmor == 0, "scouts have no echoes");
         CheckScenes();
         var beforeGuard = manager.Hand.ToArray();
         var guardCopy = manager.Hand.Single(c => c.Card.CardId == "guard");
@@ -1916,12 +2520,12 @@ public partial class CombatPlayChecks : MonoBehaviour
             "holding a hand card over a valid spell recipient suppresses its tooltip throughout the drag");
         Require(AimingWard(wardCopy) && FanRetracted() && manager.Hand.SequenceEqual(afterGuard) &&
             game.ExecutionId == OpeningMoves + 3 && game.Player(1).Gold == 6 &&
-            manager.Legal.Contains(Caster) && firstAlly.CurrentArmor == 2,
+            manager.Legal.Contains(Caster) && firstAlly.CurrentArmor == 0,
             "the next drag uses the reflowed ward slot, previewing every ally without committing it");
         foreach (var step in Point(CellPoint(Deployment), true))
             yield return step;
         Require(AimingWard(wardCopy) && manager.Legal.Contains(Deployment) && guard.CurrentArmor == 5 &&
-            firstAlly.CurrentArmor == 2 && game.Player(1).Gold == 6 && game.ExecutionId == OpeningMoves + 3,
+            firstAlly.CurrentArmor == 0 && game.Player(1).Gold == 6 && game.ExecutionId == OpeningMoves + 3,
             "moving the ward over the newly deployed guard does not shield either unit before release");
         Screenshot("DeployEvent");
         foreach (var step in Point(CellPoint(Deployment)))
@@ -1929,7 +2533,7 @@ public partial class CombatPlayChecks : MonoBehaviour
         RemoveMouse();
         Require(DeploymentClosed() && FanRetracted() && HandMatches() &&
             manager.Hand.SequenceEqual(afterGuard.Where(copy => copy != wardCopy)) &&
-            firstAlly.CurrentArmor == 2 && guard.CurrentArmor == 8 &&
+            firstAlly.CurrentArmor == 0 && guard.CurrentArmor == 8 &&
             game.Hero(1).CurrentArmor == 0 && !manager.Hand.Contains(wardCopy) && WardAppliedOnce(game, wardCopy, guard) &&
             game.Player(1).Gold == 5 && game.ExecutionId == OpeningMoves + 4,
             "C-30 ward shields only the chosen sleeping guard, leaving the first ally and hero untouched");
@@ -1997,6 +2601,8 @@ public partial class CombatPlayChecks : MonoBehaviour
         bool cropped = CenterBand(FacePoint(0.15f, 0.32f)) && CenterBand(FacePoint(0.85f, 0.32f)) &&
             CenterBand(slot.TransformPoint(new Vector2(slot.rect.center.x - 5, slot.rect.yMax - 13)));
         bool clearTop = CenterBand(FacePoint(0.5f, 0.13f));
+        // 两枚行动图标都在时，底板右侧和下方让出的区域应能看到立绘。
+        bool compactActions = CenterBand(FacePoint(0.43f, 0.09f)) && CenterBand(FacePoint(0.20f, 0.18f));
 
         view.SetArtwork(id, original);
         Destroy(image);
@@ -2004,6 +2610,7 @@ public partial class CombatPlayChecks : MonoBehaviour
         Destroy(texture);
         Require(cropped && manager.Battle.ExecutionId == 0, "portrait and hand share a centered sprite crop without stretching");
         Require(clearTop, "top center of the portrait remains clear of stat labels and opaque bars");
+        Require(compactActions, "portrait is visible beside and below the compact movement and attack icons");
         yield return new WaitForEndOfFrame();
     }
 
@@ -2223,6 +2830,7 @@ public partial class CombatPlayChecks : MonoBehaviour
         foreach (var step in ClickSkill(BoardState.Index(6, 3), "shot", true))
             yield return step;
         // 绕过界面的禁用项，仍从原指令入口验证无目标时的射线和拒绝反馈。
+        manager.SelectCell(BoardState.Index(6, 3), false);
         manager.StartAction(ActionKind.Activate, manager.Selected.Card.Abilities.Single(a => a.EntryId == "shot"));
         foreach (var step in Point(CellPoint(BoardState.Index(1, 3))))
             yield return step;
@@ -2265,11 +2873,22 @@ public partial class CombatPlayChecks : MonoBehaviour
             yield return step;
         Require(manager.Selected == scout && manager.Mode == ActionKind.Move && transition.UI.Carousel == null &&
             game.ExecutionId == 0, "left click selects a passive unit without moving");
+        foreach (var step in Click(CellPoint(from)))
+            yield return step;
+        Require(SelectionCleared() && game.ExecutionId == 0, "clicking the same actor again deselects without moving");
+        foreach (var step in Click(CellPoint(from)))
+            yield return step;
+        foreach (var step in Click(CellPoint(BoardState.Index(2, 3))))
+            yield return step;
+        Require(SelectionCleared() && game.ExecutionId == 0, "an unreachable destination ends click selection for free");
+        foreach (var step in Click(CellPoint(from)))
+            yield return step;
         int clicked = BoardState.Index(3, 2);
         foreach (var step in Click(CellPoint(clicked), "ClickMove"))
             yield return step;
         Require(game.ExecutionId == 1 && game.Board.At(clicked) == scout && scout.MovesLeft == 0 &&
-            manager.Journal.Count == 0, "second left click moves to the previewed empty tile once");
+            manager.Journal.Count == 0 && SelectionCleared(), "second left click moves once and clears the selection");
+        Screenshot("AfterClickMove");
         manager.ResetTest();
         yield return new WaitForEndOfFrame();
         game = manager.Battle;
@@ -2285,6 +2904,7 @@ public partial class CombatPlayChecks : MonoBehaviour
             Screenshot(column == 2 ? "MirrorLeft" : "MirrorRight");
             foreach (var step in Point(CellPoint(from)))
                 yield return step;
+            Require(SelectionCleared() && game.ExecutionId == 0, "dragging back to the source releases the selection");
         }
 
         int distant = BoardState.Index(1, 3);
@@ -2302,8 +2922,8 @@ public partial class CombatPlayChecks : MonoBehaviour
         foreach (var step in Point(CellPoint(distant)))
             yield return step;
         Require(!transition.UI.IsDragging && !manager.View.AimVisible && game.ExecutionId == 0 &&
-            game.Board.At(from) == scout && scout.MovesLeft == 1 && scout.AttacksLeft == 2,
-            "invalid drop causes no partial move");
+            game.Board.At(from) == scout && scout.MovesLeft == 1 && scout.AttacksLeft == 1 && SelectionCleared(),
+            "invalid drop clears selection without a partial move");
 
         int empty = BoardState.Index(3, 4);
         foreach (var step in DragTo(from, empty))
@@ -2313,7 +2933,7 @@ public partial class CombatPlayChecks : MonoBehaviour
         foreach (var step in Point(CellPoint(empty)))
             yield return step;
         Require(!transition.UI.IsDragging && !manager.View.AimVisible && game.ExecutionId == 1 &&
-            game.Board.At(empty) == scout && scout.MovesLeft == 0 && scout.AttacksLeft == 2,
+            game.Board.At(empty) == scout && scout.MovesLeft == 0 && scout.AttacksLeft == 1,
             "release over a reachable empty cell moves once without attacking");
         manager.ResetTest();
         yield return new WaitForEndOfFrame();
@@ -2360,30 +2980,26 @@ public partial class CombatPlayChecks : MonoBehaviour
     private IEnumerable CheckCardZoom()
     {
         var keyboard = InputSystem.AddDevice<Keyboard>();
-        var selected = manager.Selected;
-        int revision = manager.Revision;
-        var position = CellPoint(BoardState.Index(6, 3));
         try
         {
-            foreach (var step in CheckTooltip(BoardState.Index(6, 3)))
+            foreach (var step in CardInspectionChecks.Run(manager, keyboard, state => testState = state, Require, Screenshot))
                 yield return step;
-            InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.LeftShift));
-            foreach (var step in Point(position))
-                yield return step;
-            Require(transition.UI.IsInspecting && transition.UI.TooltipUnit == null &&
-                manager.Selected == selected && manager.Revision == revision,
-                "Shift replaces the tooltip with an enlarged board portrait without changing the selection");
-            Screenshot("CardZoom");
-            InputSystem.QueueStateEvent(keyboard, new KeyboardState());
-            foreach (var step in Point(position))
-                yield return step;
-            Require(!transition.UI.IsInspecting && manager.Revision == revision && manager.Battle.ExecutionId == 0,
-                "releasing Shift restores the board and leaves combat unchanged");
         }
         finally
         {
             InputSystem.RemoveDevice(keyboard);
         }
+    }
+
+    // 先核对事件归属，再让特效自然展开一小段时间截图，避开按键首帧和悬停详情。
+    private IEnumerable CaptureFeedback(string image, params (CombatCue kind, UnitState unit)[] cues)
+    {
+        var overlay = manager.View.Overlay;
+        foreach (var cue in cues)
+            Require(overlay.HasCue(cue.kind, cue.unit.Id), $"{image} shows {cue.kind} on #{cue.unit.Id}");
+        yield return new WaitForSecondsRealtime(0.25f);
+        yield return new WaitForEndOfFrame();
+        Screenshot(image);
     }
 
     // 不改样卡。开局两位秘术师分别向中路推进，验证移动与攻击可在同回合穿插。
@@ -2396,6 +3012,19 @@ public partial class CombatPlayChecks : MonoBehaviour
         var caster = game.Board.At(start);
         var enemy = game.Board.At(enemyStart);
         var scout = game.Board.At(flank);
+
+        // 当前样卡没有正向攻击增益。用仅供显示的事件覆盖增益和零伤害，避免改动测试牌组。
+        var sample = new ActionResult(FailureReason.None, events: new[]
+        {
+            new BattleEvent { Kind = BattleEventType.Modified, TargetId = caster.Id, Modifiers = new UnitStatModifiers { Attack = 2 } },
+            new BattleEvent { Kind = BattleEventType.Damage, TargetId = scout.Id }
+        });
+        manager.View.ShowResult(sample);
+        Require(manager.View.Overlay.HasCue(CombatCue.Buff, caster.Id) &&
+            manager.View.Overlay.HasCue(CombatCue.NoDamage, scout.Id) &&
+            !manager.View.Overlay.HasCue(CombatCue.Block, scout.Id) &&
+            !manager.View.Overlay.HasCue(CombatCue.Damage, scout.Id), "positive modifiers and zero damage have distinct feedback");
+        manager.View.ClearFeedback();
         foreach (var step in Click(CellPoint(start)))
             yield return step;
         Require(manager.Selected == caster && manager.Mode == ActionKind.Move && transition.UI.Carousel == null &&
@@ -2409,10 +3038,10 @@ public partial class CombatPlayChecks : MonoBehaviour
         foreach (var step in Point(CellPoint(Caster)))
             yield return step;
         Require(game.ExecutionId == 1 && game.Board.At(Caster) == caster && caster.MovesLeft == 0 &&
-            caster.AttacksLeft == 2 && manager.PreviewAbility(caster.Card.Abilities.Single(a => a.EntryId == "shot")) == FailureReason.None,
+            caster.AttacksLeft == 1 && game.Preview(BattleAction.Activate(1, caster.Id, "shot", scout.Id)).Success,
             "an adept can spend its movement and still aim a skill");
-        Require(Hud.instruction.text == transition.UI.Text("test.rightSkill") &&
-            !Hud.commands.gameObject.activeInHierarchy, "the hint points to skills when no basic attack is in reach");
+        Require(SelectionCleared() && !Hud.targeting.gameObject.activeInHierarchy,
+            "drag movement releases the caster before the next right click");
         foreach (var step in ClickSkill(Caster, "shot"))
             yield return step;
         foreach (var step in Point(CellPoint(flank)))
@@ -2420,12 +3049,27 @@ public partial class CombatPlayChecks : MonoBehaviour
         CheckArrow(Caster, flank);
         Require(!transition.English && game.ExecutionId == 1 && game.Player(1).Spirituality == 6 &&
             scout.CurrentHealth == 6 && !Hud.confirm.gameObject.activeSelf, "skill preview after advancing uses the new position for free");
+        var overlay = manager.View.Overlay;
+        Require(!overlay.HasCue(CombatCue.Cast, caster.Id) && !overlay.HasCue(CombatCue.Damage, scout.Id) &&
+            !overlay.HasCue(CombatCue.Debuff, scout.Id), "aiming alone never starts the cast, injury or curse");
         Screenshot("RangedAdvance");
         foreach (var step in Click(CellPoint(flank)))
             yield return step;
-        Require(!manager.View.AimVisible && game.ExecutionId == 2 && caster.MovesLeft == 0 && caster.AttacksLeft == 1 &&
+        Require(!manager.View.AimVisible && game.ExecutionId == 2 && caster.MovesLeft == 0 && caster.AttacksLeft == 0 &&
             scout.CurrentHealth == 3 && scout.Attack == 2 && game.Player(1).Spirituality == 5,
             "one target click after moving applies damage and a status exactly once");
+        Require(!overlay.FeedbackNumbers(caster.Id).Any() &&
+            overlay.FeedbackNumbers(scout.Id).SequenceEqual(new[] { "-3", "-1" }),
+            "the caster has no label and the target shows only damage and debuff numbers");
+        foreach (var step in CaptureFeedback("FXShot", (CombatCue.Cast, caster), (CombatCue.Damage, scout), (CombatCue.Debuff, scout)))
+            yield return step;
+        double timeout = Time.unscaledTimeAsDouble + 4;
+        bool Visible() => overlay.HasCue(CombatCue.Cast, caster.Id) || overlay.HasCue(CombatCue.Damage, scout.Id) ||
+            overlay.HasCue(CombatCue.Debuff, scout.Id);
+        while (Visible() && Time.unscaledTimeAsDouble < timeout)
+            yield return null;
+        Require(!Visible() && scout.CurrentHealth == 3 && scout.Attack == 2 && game.ExecutionId == 2,
+            "transient effects expire without another command or a second application");
 
         foreach (var step in Click(ButtonPoint(Hud.endTurn)))
             yield return step;
@@ -2436,17 +3080,33 @@ public partial class CombatPlayChecks : MonoBehaviour
         foreach (var step in Click(ButtonPoint(Hud.endTurn)))
             yield return step;
         Require(game.TurnNumber == 3 && game.ExecutionId == 3 && game.Board.At(Foe) == enemy &&
-            caster.MovesLeft == 1 && caster.AttacksLeft == 2 && game.Player(1).Spirituality == 6,
+            caster.MovesLeft == 1 && caster.AttacksLeft == 1 && game.Player(1).Spirituality == 6,
             "movement and attacks refresh independently on the next turn");
 
         foreach (var step in ClickSkill(Caster, "mark"))
             yield return step;
         foreach (var step in Click(CellPoint(Foe)))
             yield return step;
-        Require(manager.Mode == ActionKind.Move && game.ExecutionId == 4 && game.Board.At(Caster) == caster &&
-            enemy.Attack == 1 && caster.AttacksLeft == 1 && caster.MovesLeft == 1 && game.Player(1).Spirituality == 5,
+        Require(SelectionCleared() && game.ExecutionId == 4 && game.Board.At(Caster) == caster &&
+            enemy.Attack == 1 && caster.AttacksLeft == 0 && caster.MovesLeft == 1 && game.Player(1).Spirituality == 5,
             "an adept can cast from the ability chooser and keep its movement");
+        Require(!overlay.HasCue(CombatCue.Damage, enemy.Id), "a pure mark never looks like lost health");
+        foreach (var step in CaptureFeedback("FXMark", (CombatCue.Cast, caster), (CombatCue.Debuff, enemy)))
+            yield return step;
         Press(Hud.skip);
+        Require(!overlay.HasCue(CombatCue.Cast, caster.Id) && !overlay.HasCue(CombatCue.Debuff, enemy.Id) &&
+            enemy.Attack == 1 && game.ExecutionId == 4, "skipping feedback removes the effects but retains the curse");
+        foreach (var step in DragTo(Caster, Foe))
+            yield return step;
+        Require(!manager.Legal.Contains(Foe) && manager.Legal.Contains(Ally) &&
+            manager.Preview(Foe, out _, out _) == FailureReason.NoAttacks,
+            "casting prevents an approach attack but keeps its empty landing square available");
+        foreach (var step in Point(CellPoint(Foe)))
+            yield return step;
+        Require(game.ExecutionId == 4 && caster.MovesLeft == 1 && game.Board.At(Caster) == caster && SelectionCleared(),
+            "releasing a spent attack never moves the caster");
+        NextOwnTurn();
+        yield return new WaitForEndOfFrame();
         foreach (var step in DragTo(Caster, Foe))
             yield return step;
         Require(manager.View.AimValid && manager.Preview(Foe, out var path, out _) == FailureReason.None &&
@@ -2456,11 +3116,13 @@ public partial class CombatPlayChecks : MonoBehaviour
         Screenshot("RangedApproach");
         foreach (var step in Point(CellPoint(Foe)))
             yield return step;
+        foreach (var step in WaitForAttack())
+            yield return step;
         Require(game.ExecutionId == 5 && !Hud.confirm.gameObject.activeSelf && !Hud.melee.gameObject.activeSelf &&
             game.Board.At(Ally) == caster && caster.MovesLeft == 0 && caster.AttacksLeft == 0 &&
-            caster.CurrentHealth == 9 && enemy.CurrentHealth == 8 && game.Player(1).Spirituality == 5 &&
+            caster.CurrentHealth == 9 && enemy.CurrentHealth == 8 && game.Player(1).Spirituality == 6 &&
             caster.Uses("mark") == 1 && caster.Uses("shot") == 1,
-            "skill then drag immediately resolves basic melee using one movement and two attacks");
+            "next-turn approach spends the move and attack, preserving spirit and prior skill uses");
         manager.ResetTest();
         yield return new WaitForEndOfFrame();
     }
@@ -2478,9 +3140,7 @@ public partial class CombatPlayChecks : MonoBehaviour
             yield return step;
         Require(scout != null && game.Board.At(flank) == scout && game.ExecutionId == 1,
             "P2 moves a single scout off the symmetric formation before changing seats");
-        for (int i = 0; i < 2 && Hud.cancel.button.isActiveAndEnabled; i++)
-            foreach (var step in Click(ButtonPoint(Hud.cancel)))
-                yield return step;
+        Require(SelectionCleared(), "movement needs no extra click before changing seats");
 
         var positions = Enumerable.Range(0, BoardState.TargetCount).Select(view.Center).ToArray();
         var units = Enumerable.Range(0, BoardState.Size).Select(game.Board.At).ToArray();
@@ -2578,7 +3238,7 @@ public partial class CombatPlayChecks : MonoBehaviour
         foreach (var step in Point(CellPoint(to)))
             yield return step;
         Require(game.ExecutionId == 3 && game.Board.At(to) == scout && scout.MovesLeft == 0 &&
-            scout.AttacksLeft == 2 && !Hud.confirm.gameObject.activeSelf && manager.Journal.Count == 0, "drag moves on release without journal entries");
+            scout.AttacksLeft == 1 && !Hud.confirm.gameObject.activeSelf && manager.Journal.Count == 0, "drag moves on release without journal entries");
 
         manager.NextTurn();
         yield return frame;
@@ -2587,7 +3247,7 @@ public partial class CombatPlayChecks : MonoBehaviour
         foreach (var step in Click(CellPoint(Ally)))
             yield return step;
         Require(manager.Selected == defender && game.ExecutionId == 3 && game.Board.At(enemy) == attacker &&
-            attacker.MovesLeft == 1 && attacker.AttacksLeft == 2 && defender.CurrentHealth == 6,
+            attacker.MovesLeft == 1 && attacker.AttacksLeft == 1 && defender.CurrentHealth == 6,
             "clicking an enemy with no actor selected is read-only");
         foreach (var step in Click(CellPoint(enemy)))
             yield return step;
@@ -2612,7 +3272,7 @@ public partial class CombatPlayChecks : MonoBehaviour
         foreach (var step in Point(CellPoint(Ally)))
             yield return step;
         Require(!transition.UI.IsDragging && !manager.View.AimVisible && game.ExecutionId == 3 &&
-            game.Board.At(flank).MovesLeft == 1 && game.Board.At(flank).AttacksLeft == 2,
+            game.Board.At(flank).MovesLeft == 1 && game.Board.At(flank).AttacksLeft == 1,
             "right-click cancels before release");
 
         foreach (var step in DragTo(enemy, Ally))
@@ -2622,7 +3282,7 @@ public partial class CombatPlayChecks : MonoBehaviour
         foreach (var step in Point(ButtonPoint(Hud.endTurn)))
             yield return step;
         Require(!transition.UI.IsDragging && !manager.View.AimVisible && game.ExecutionId == 3 &&
-            game.TurnNumber == 2 && game.Board.At(enemy) == attacker && attacker.MovesLeft == 1 && attacker.AttacksLeft == 2,
+            SelectionCleared() && game.TurnNumber == 2 && game.Board.At(enemy) == attacker && attacker.MovesLeft == 1 && attacker.AttacksLeft == 1,
             "release over HUD neither attacks nor presses end turn");
 
         foreach (var step in DragTo(enemy, Ally))
@@ -2634,7 +3294,7 @@ public partial class CombatPlayChecks : MonoBehaviour
         foreach (var step in Point(CellPoint(Ally)))
             yield return step;
         Require(!oldUI && !transition.UI.IsDragging && !manager.View.AimVisible && game.ExecutionId == 3 &&
-            game.Board.At(enemy) == attacker && attacker.MovesLeft == 1 && attacker.AttacksLeft == 2,
+            game.Board.At(enemy) == attacker && attacker.MovesLeft == 1 && attacker.AttacksLeft == 1,
             "release after UI reload cannot submit the old drag");
 
         foreach (var step in DragTo(enemy, Ally))
@@ -2642,18 +3302,56 @@ public partial class CombatPlayChecks : MonoBehaviour
         reason = manager.Preview(Ally, out path, out _);
         Require(transition.UI.IsDragging && manager.View.AimVisible && manager.View.AimValid &&
             reason == FailureReason.None && path.SequenceEqual(new[] { Foe }) && manager.Legal.Contains(Ally) &&
-            attacker.MovesLeft == 1 && attacker.AttacksLeft == 2 && defender.CurrentHealth == 6,
+            attacker.MovesLeft == 1 && attacker.AttacksLeft == 1 && defender.CurrentHealth == 6,
             "drag shows a valid arrow and adjacent landing with no premature cost");
         foreach (var step in CheckSnap(enemy, Ally, true))
             yield return step;
         Screenshot("DragAttack");
         foreach (var step in Point(CellPoint(Ally)))
             yield return step;
+        Require(manager.AnimatingAttack && game.ExecutionId == 3 && manager.Journal.Count == 0 &&
+            attacker.CurrentHealth == 6 && defender.CurrentHealth == 6 &&
+            !manager.View.Overlay.HasCue(CombatCue.Damage, attacker.Id) &&
+            !manager.View.Overlay.HasCue(CombatCue.Damage, defender.Id),
+            "release starts the approach without premature damage, retaliation or journal entry");
+        var striker = transition.Current.unitRoot.GetComponentsInChildren<UnitView>().Single(v => v.State == attacker);
+        var originY = striker.transform.position.y;
+        double deadline = Time.realtimeSinceStartupAsDouble + 3;
+        while (striker.transform.position.y < originY + 0.16f && Time.realtimeSinceStartupAsDouble < deadline)
+            yield return null;
+        Require(manager.AnimatingAttack && game.ExecutionId == 3 && striker.transform.position.y > originY + 0.15f,
+            "the attacker lifts off the board before contact");
+        manager.View.SetPresentationPaused(true);
+        try
+        {
+            yield return new WaitForEndOfFrame();
+            Vector3 held = striker.transform.position;
+            yield return new WaitForSecondsRealtime(0.38f);
+            Require(striker.transform.position == held && game.ExecutionId == 3 && manager.AnimatingAttack,
+                "pausing the presentation holds the lifted card and delays the exchange");
+        }
+        finally
+        {
+            manager.View.SetPresentationPaused(false);
+        }
+        foreach (var step in WaitForAttack())
+            yield return step;
         Require(!transition.UI.IsDragging && !manager.View.AimVisible && game.Board.At(Foe) == attacker && game.Board.At(Ally) == defender &&
-            attacker.MovesLeft == 0 && attacker.AttacksLeft == 1 && attacker.CurrentHealth == 3 &&
-            defender.CurrentHealth == 3 && game.ExecutionId == 4 && !Hud.melee.gameObject.activeSelf && !Hud.confirm.gameObject.activeSelf,
+            attacker.MovesLeft == 0 && attacker.AttacksLeft == 0 && attacker.CurrentHealth == 3 &&
+            defender.CurrentHealth == 3 && game.ExecutionId == 4 && manager.Journal.Count == 1 &&
+            !Hud.melee.gameObject.activeSelf && !Hud.confirm.gameObject.activeSelf,
             "one release commits approach and exchange exactly once");
+        Require(manager.View.Overlay.FeedbackNumbers(attacker.Id).SequenceEqual(new[] { "-3" }) &&
+            manager.View.Overlay.FeedbackNumbers(defender.Id).SequenceEqual(new[] { "-3" }),
+            "melee shows only the two health losses without an attack label");
+        foreach (var step in CaptureFeedback("FXMelee", (CombatCue.Strike, attacker),
+            (CombatCue.Damage, attacker), (CombatCue.Damage, defender)))
+            yield return step;
         manager.View.ClearFeedback();
+        Require(!attacker.HasActionsLeft && game.Preview(BattleAction.Melee(0, attacker.Id, scout.Id)).Reason == FailureReason.NoAttacks,
+            "the approach leaves no attack for the adjacent diagonal enemy");
+        NextOwnTurn();
+        yield return frame;
         foreach (var step in DragTo(Foe, to))
             yield return step;
         foreach (var step in CheckSnap(Foe, to, true))
@@ -2665,7 +3363,7 @@ public partial class CombatPlayChecks : MonoBehaviour
         foreach (var step in Point(CellPoint(Foe)))
             yield return step;
         Require(!manager.View.AimVisible && attacker.AttacksLeft == 1 && game.ExecutionId == 4,
-            "adjacent diagonal preview after approach spends no additional attack");
+            "next-turn diagonal preview spends no attack");
         manager.ResetTest();
         manager.SelectCell(BoardState.Index(5, 3));
         manager.DropOnCell(Ally);
@@ -2678,8 +3376,10 @@ public partial class CombatPlayChecks : MonoBehaviour
             yield return step;
         foreach (var step in Click(CellPoint(Ally)))
             yield return step;
+        foreach (var step in WaitForAttack())
+            yield return step;
         Require(game.ExecutionId == 2 && game.Board.At(Foe) == attacker && attacker.MovesLeft == 0 &&
-            attacker.AttacksLeft == 1 && defender.CurrentHealth == 3 && manager.Journal.Count == 1,
+            attacker.AttacksLeft == 0 && defender.CurrentHealth == 3 && manager.Journal.Count == 1 && SelectionCleared(),
             "clicking an enemy after selecting the actor commits one approach and basic attack");
         RemoveMouse();
         manager.ResetTest();
@@ -2698,12 +3398,15 @@ public partial class CombatPlayChecks : MonoBehaviour
         int index = Array.FindIndex(setup.cards, card => card.CardId == "adept");
         var melee = Instantiate((UnitCardData_SO)setup.cards[index]);
         JsonUtility.FromJsonOverwrite("{\"actionType\":0}", melee);
+        var passive = setup.cards.Single(c => c.CardId == "guard").CardAbilities.Single(a => a.EntryId == "unseal");
+        ((List<CardAbilityEntry>)melee.CardAbilities).Add(passive);
         for (int i = 0; i < setup.placement.Length; i++)
             if (setup.placement[i].card == setup.cards[index])
                 setup.placement[i].card = melee;
         setup.cards[index] = melee;
         var deck = ScriptableObject.CreateInstance<DeckData_SO>();
-        deck.entries = setup.cards.Select(card => new DeckData_SO.Entry { card = card, count = 1 }).ToArray();
+        deck.entries = setup.cards.Where(c => c.Sequence == 9 && !c.IsToken)
+            .Select(card => new DeckData_SO.Entry { card = card, count = 1 }).ToArray();
         setup.p1Deck = setup.p2Deck = deck;
         scene.setup = setup;
         manager.StartMatch(scene);
@@ -2716,11 +3419,16 @@ public partial class CombatPlayChecks : MonoBehaviour
         Require(game.Preview(BattleAction.Activate(1, unit.Id, "shot", target.Id)).Success,
             "temporary melee unit has a legal active skill against its drag target");
         manager.DropOnCell(Foe);
-        yield return frame;
+        foreach (var step in WaitForAttack())
+            yield return step;
         Require(!Hud.confirm.gameObject.activeSelf && !Hud.melee.gameObject.activeSelf && unit.MovesLeft == 0 &&
-            unit.AttacksLeft == 1 && target.CurrentHealth == 4 && unit.CurrentHealth == 7 &&
+            unit.AttacksLeft == 0 && target.CurrentHealth == 4 && unit.CurrentHealth == 7 &&
             game.Player(1).Spirituality == 6 && game.ExecutionId == OpeningMoves + 1,
             "dragging a melee unit with active skills always performs basic melee directly");
+        Require(game.Preview(BattleAction.Activate(1, unit.Id, "shot", target.Id)).Reason == FailureReason.NoAttacks,
+            "a basic attack consumes the same action as a skill even for a melee caster");
+        NextOwnTurn();
+        yield return frame;
         foreach (var step in ClickSkill(game.Board.Position(unit), "link"))
             yield return step;
         yield return frame;
@@ -2732,8 +3440,8 @@ public partial class CombatPlayChecks : MonoBehaviour
         manager.SelectCell(Ally);
         yield return frame;
         Require(game.ExecutionId == OpeningMoves + 2 && target.CurrentHealth == 1 && unit.AttacksLeft == 0 &&
-            unit.MovesLeft == 0 && game.Player(1).Spirituality == 5 && unit.Uses("link") == 1,
-            "melee approach then two-target skill share the same two attacks");
+            unit.MovesLeft == 1 && game.Player(1).Spirituality == 5 && unit.Uses("link") == 1,
+            "next-turn two-target skill spends one attack and keeps movement");
 
         // 临时施法者距己方场外行四格，双目标技能不能选齐，不消耗费用或行动。
         setup.placement = new[]
@@ -2745,12 +3453,13 @@ public partial class CombatPlayChecks : MonoBehaviour
         yield return frame;
         foreach (var step in ClickSkill(Ally, "link", true))
             yield return step;
+        manager.SelectCell(Ally, false);
         manager.StartAction(ActionKind.Activate, manager.Selected.Card.Abilities.Single(a => a.EntryId == "link"));
         yield return frame;
         manager.SelectCell(Foe);
         yield return frame;
         Require(manager.Legal.Count == 0 && !Hud.confirm.gameObject.activeSelf && manager.Battle.ExecutionId == 0 &&
-            manager.Battle.Board.At(Ally).AttacksLeft == 2 && manager.Battle.Player(1).Spirituality == 6,
+            manager.Battle.Board.At(Ally).AttacksLeft == 1 && manager.Battle.Player(1).Spirituality == 6,
             "no ally on a valid ray to complete the skill leaves resources and actions untouched");
         Press(Hud.cancel);
 
@@ -2759,11 +3468,15 @@ public partial class CombatPlayChecks : MonoBehaviour
         manager.StartMatch(scene);
         manager.SelectCell(Caster);
         manager.DropOnCell(Foe);
-        yield return frame;
+        foreach (var step in WaitForAttack())
+            yield return step;
         Require(!Hud.melee.gameObject.activeSelf && !Hud.confirm.gameObject.activeSelf && manager.Battle.ExecutionId == 1 &&
             manager.Battle.Board.At(Ally)?.MovesLeft == 0 && manager.Battle.Board.At(Foe).CurrentHealth == 4,
             "dragging with zero spirit still resolves basic melee");
 
+        // 让攻击次数恢复，只保留费用不足的禁用原因。
+        NextOwnTurn();
+        yield return frame;
         foreach (var step in CheckPicker(melee, scene))
             yield return step;
         // 只改临时卡牌的目标槽，检查没有手选目标的主动能力。
@@ -2776,7 +3489,7 @@ public partial class CombatPlayChecks : MonoBehaviour
             yield return step;
         yield return frame;
         Require(manager.Battle.ExecutionId == 1 && manager.Battle.Player(1).Spirituality == 0 &&
-            manager.Battle.Board.At(Caster).AttacksLeft == 1 && !Hud.confirm.gameObject.activeSelf && !manager.View.AimVisible,
+            manager.Battle.Board.At(Caster).AttacksLeft == 0 && !Hud.confirm.gameObject.activeSelf && !manager.View.AimVisible,
             "self-only skill casts once on ability choice without an arrow or confirmation");
 
         var entries = (List<CardAbilityEntry>)melee.CardAbilities;
@@ -2786,14 +3499,22 @@ public partial class CombatPlayChecks : MonoBehaviour
         foreach (var step in OpenSkills(CellPoint(Caster)))
             yield return step;
         Require(transition.UI.Carousel == null && manager.Battle.ExecutionId == 1 &&
-            manager.Battle.Player(1).Spirituality == 0 && manager.Journal.Count == 1 &&
+            manager.Battle.Player(1).Spirituality == 0 && manager.Journal.Count == 1 && SelectionCleared() &&
             manager.Journal[0].Fact.Kind == BattleEventType.Activated && manager.Journal[0].Fact.EntryId == "heal",
             "one automatic active ability plus passive triggers casts once with no chooser");
         foreach (var step in OpenSkills(CellPoint(Caster)))
             yield return step;
         Require(manager.Battle.ExecutionId == 1 && manager.Journal.Count == 1 &&
-            Hud.instruction.text == transition.UI.Text("fail.Spirituality"),
-            "a second click on a single unaffordable ability reports its cost and adds nothing");
+            SelectionCleared() && Hud.instruction.text == transition.UI.Text("fail.NoAttacks"),
+            "a second single-ability click reports the spent attack and adds nothing");
+        setup.spirituality = setup.spiritCap = 0;
+        manager.StartMatch(scene);
+        yield return frame;
+        foreach (var step in OpenSkills(CellPoint(Caster)))
+            yield return step;
+        Require(manager.Battle.ExecutionId == 0 && manager.Journal.Count == 0 &&
+            SelectionCleared() && Hud.instruction.text == transition.UI.Text("fail.Spirituality"),
+            "an unaffordable single ability with an unused attack still reports its cost");
         RemoveMouse();
         scene.setup = original;
         manager.StartMatch(scene);
@@ -2842,7 +3563,7 @@ public partial class CombatPlayChecks : MonoBehaviour
             yield return step;
         foreach (var step in Point(source))
             yield return step;
-        Require(transition.UI.Carousel == null && manager.Battle.ExecutionId == 1, "right click exits without committing");
+        Require(SelectionCleared() && manager.Battle.ExecutionId == 1, "right click exits and deselects without committing");
 
         scene.setup.spiritCap = scene.setup.spirituality = 1;
         source = CellPoint(Caster);
@@ -3044,7 +3765,7 @@ public partial class CombatPlayChecks : MonoBehaviour
             yield return step;
         foreach (var step in Point(CellPoint(advance)))
             yield return step;
-        Require(game.Board.At(advance) == p2 && p2.MovesLeft == 0 && p2.AttacksLeft == 2,
+        Require(game.Board.At(advance) == p2 && p2.MovesLeft == 0 && p2.AttacksLeft == 1,
             "dragging the hero to a free square uses only its movement");
         manager.SelectCell(BoardState.Index(6, 3));
         manager.DropOnCell(Caster);
@@ -3072,8 +3793,10 @@ public partial class CombatPlayChecks : MonoBehaviour
         Screenshot("HeroAim");
         foreach (var step in Point(CellPoint(Foe)))
             yield return step;
+        foreach (var step in WaitForAttack())
+            yield return step;
         int beside = game.Board.Position(p2);
-        Require(BoardState.Distance(beside, Foe) == 1 && p2.MovesLeft == 0 && p2.AttacksLeft == 1 &&
+        Require(BoardState.Distance(beside, Foe) == 1 && p2.MovesLeft == 0 && p2.AttacksLeft == 0 &&
             p1.CurrentHealth == 28 && p2.CurrentHealth == 28 && HealthMatches(0, 28) && HealthMatches(1, 28),
             "hero approach and retaliation update both units and panels exactly once");
 
@@ -3083,29 +3806,33 @@ public partial class CombatPlayChecks : MonoBehaviour
             yield return step;
         Require(p2.CurrentHealth == 30 && HealthMatches(1, 30) && game.Player(1).Spirituality == 5,
             "an allied hero can be healed up to its maximum health");
+        foreach (var step in CaptureFeedback("FXHeal", (CombatCue.Cast, game.Board.At(Caster)), (CombatCue.Heal, p2)))
+            yield return step;
 
-        // 首轮已用一次普攻和一次治疗，补齐剩余攻击后共造成 7 点伤害。随后两轮各 10 点。
+        // 本轮英雄和秘术师都已用完攻击。之后五个己方回合各普攻和施法一次，每轮 5 点。
         var adept = game.Board.At(Caster);
         var shot = adept.Card.Abilities.Single(a => a.EntryId == "shot");
-        for (int round = 0; round < 3; round++)
+        Require(game.Preview(BattleAction.Melee(1, p2.Id, p1.Id)).Reason == FailureReason.NoAttacks &&
+            game.Preview(BattleAction.Activate(1, adept.Id, shot.EntryId, p1.Id)).Reason == FailureReason.NoAttacks,
+            "the hero's attack and the adept's heal each spend the unit's only attack");
+        for (int round = 1; round <= 5; round++)
         {
-            int count = round == 0 ? 1 : 2;
+            NextOwnTurn();
             manager.SelectCell(beside);
-            for (int attack = 0; attack < count; attack++)
-                manager.DropOnCell(Foe);
-            manager.SelectCell(Caster);
-            for (int cast = 0; cast < count; cast++)
-            {
-                manager.StartAction(ActionKind.Activate, shot);
-                manager.SelectCell(Foe);
-            }
-            manager.NextTurn();
-            manager.NextTurn();
+            manager.DropOnCell(Foe);
+            foreach (var step in WaitForAttack())
+                yield return step;
+            manager.SelectCell(Caster, false);
+            manager.StartAction(ActionKind.Activate, shot);
+            manager.SelectCell(Foe);
+            Require(p1.CurrentHealth == 28 - 5 * round && p2.AttacksLeft == 0 && adept.AttacksLeft == 0 &&
+                p2.MovesLeft == 1 && adept.MovesLeft == 1, $"adjacent attack and cast preserve movement in round {round}");
         }
+        NextOwnTurn();
         manager.View.ClearFeedback();
         yield return frame;
-        Require(!game.IsFinished && p1.CurrentHealth == 3 && HealthMatches(0, 3) && manager.Selected == adept,
-            "a living hero at three health is still in play after three rounds of combat");
+        Require(!game.IsFinished && p1.CurrentHealth == 3 && HealthMatches(0, 3) && SelectionCleared(),
+            "a living hero at three health is still in play after six rounds of combat");
         var journal = manager.Journal;
         Require(journal.MaxOffset > 0 && journal.Count == 12 && transition.UI.JournalOffset == 0,
             "both heroes' movements and entries leave only the twelve attacks and casts");
@@ -3113,7 +3840,7 @@ public partial class CombatPlayChecks : MonoBehaviour
         var journalRevision = manager.Revision;
         foreach (var step in Point(logPoint))
             yield return step;
-        Require(transition.UI.JournalHover == 0 && manager.Revision == journalRevision && manager.Selected == adept,
+        Require(transition.UI.JournalHover == 0 && manager.Revision == journalRevision && SelectionCleared(),
             "hovering the newest ability icon leaves the current selection intact");
         Screenshot("JournalAbility");
         foreach (var step in Point(logPoint, scroll: -120))
@@ -3122,9 +3849,9 @@ public partial class CombatPlayChecks : MonoBehaviour
         foreach (var step in Point(logPoint, scroll: 120))
             yield return step;
         Require(transition.UI.JournalOffset == 0, "reverse scroll returns to the latest actions");
-        foreach (var step in Point(JournalPoint(2)))
+        foreach (var step in Point(JournalPoint(1)))
             yield return step;
-        Require(transition.UI.JournalHover == 2 && journal[journal.Count - 3].Fact.Kind == BattleEventType.Melee &&
+        Require(transition.UI.JournalHover == 1 && journal[journal.Count - 2].Fact.Kind == BattleEventType.Melee &&
             manager.Revision == journalRevision, "a melee icon can be inspected without changing the order");
         Screenshot("JournalAttack");
         foreach (var step in Point(ScreenPoint(new Vector2(350, 450))))
@@ -3161,7 +3888,7 @@ public partial class CombatPlayChecks : MonoBehaviour
         var p2 = game.Hero(1);
         var adept = game.Board.At(Caster);
         bool Disabled(HudButton button) => !button.button.isActiveAndEnabled || !button.button.IsInteractable();
-        Require(transition.UI.ShowingResult && Hud.instruction.text.Contains("P2") && Disabled(Hud.endTurn) &&
+        Require(transition.UI.ShowingResult && Hud.instruction.text == "己方获胜" && Disabled(Hud.endTurn) &&
             Disabled(Hud.cancel) && Disabled(Hud.confirm) && Hud.samples.All(Disabled) && Hud.entries.All(Disabled) &&
             !Hud.confirm.gameObject.activeSelf && manager.Legal.Count == 0 && !Disabled(Hud.reset) && !Disabled(Hud.review),
             "victory disables combat controls and offers review and restart");
@@ -3194,7 +3921,7 @@ public partial class CombatPlayChecks : MonoBehaviour
             yield return step;
         foreach (var step in ClickMenuItem(Hud.language))
             yield return step;
-        Require(transition.English && transition.UI.ShowingResult && Hud.instruction.text.Contains("P2"),
+        Require(transition.English && transition.UI.ShowingResult && Hud.instruction.text == "Your side wins",
             "review toggles back and the result follows the language");
         Screenshot("HeroResultEn");
         Require(transition.SwitchMap(), "switch map with a final result");
@@ -3205,7 +3932,7 @@ public partial class CombatPlayChecks : MonoBehaviour
             yield return step;
         Require(manager.Battle == game && game.Hero(0) == p1 && game.Hero(1) == p2 && game.WinnerId == 1 &&
             game.IsFinished && game.LastResult == result && transition.UI.ShowingResult && HealthMatches(0, 0) &&
-            Hud.instruction.text.Contains("P2") && Disabled(Hud.endTurn) && manager.View.BoundAt(beside) == p2,
+            Hud.instruction.text == "Your side wins" && Disabled(Hud.endTurn) && manager.View.BoundAt(beside) == p2,
             "map and UI reload preserve the winner, health and original hero instances");
         Require(transition.English, "the new UI retains the result language");
         // 刚替换了 EventSystem，模拟从棋盘移动到新画布的语言按钮。
@@ -3257,6 +3984,8 @@ public partial class CombatPlayChecks : MonoBehaviour
             yield return step;
         foreach (var step in Point(CellPoint(Foe)))
             yield return step;
+        foreach (var step in WaitForAttack())
+            yield return step;
         var draw = manager.Battle;
         Require(draw.IsFinished && draw.WinnerId == -1 && draw.Hero(0).IsDead && draw.Hero(1).IsDead &&
             draw.Board.At(Foe) == null && draw.Board.At(Ally) == null && transition.UI.ShowingResult &&
@@ -3301,13 +4030,14 @@ public partial class CombatPlayChecks : MonoBehaviour
             "a moved hero has no legal reserve drop this turn");
         foreach (var step in Point(CellPoint(target)))
             yield return step;
-        Require(game.Board.At(home) == hero && hero.AttacksLeft == 2 && !hero.IsOffBoard && game.ExecutionId == before,
+        Require(game.Board.At(home) == hero && hero.AttacksLeft == 1 && !hero.IsOffBoard && game.ExecutionId == before,
             "even a lateral move along the back rank prevents withdrawal this turn");
         manager.NextTurn();
         manager.SelectCell(middle);
         manager.DropOnCell(front);
         manager.SelectCell(approach);
         manager.DropOnCell(source);
+        manager.SelectCell(source, false);
         manager.StartAction(ActionKind.Activate, caster.Card.Abilities.Single(a => a.EntryId == "shot"));
         manager.SelectCell(home);
         manager.NextTurn();
@@ -3331,6 +4061,11 @@ public partial class CombatPlayChecks : MonoBehaviour
         yield return new WaitForEndOfFrame();
         foreach (var step in CheckReserveLink(source, target, home))
             yield return step;
+        manager.NextTurn();
+        manager.NextTurn();
+        yield return new WaitForEndOfFrame();
+        Require(hero.IsOffBoard && hero.Statuses.Count == 0 && caster.AttacksLeft == 1,
+            "the original mark expires in reserve before the adept's next attack");
         foreach (var step in ClickSkill(source, "shot"))
             yield return step;
         foreach (var step in Click(CellPoint(target)))
@@ -3369,6 +4104,7 @@ public partial class CombatPlayChecks : MonoBehaviour
         manager.DropOnCell(start);
         manager.SelectCell(source);
         manager.DropOnCell(BoardState.Index(3, 4));
+        manager.SelectCell(BoardState.Index(3, 4), false);
         manager.StartAction(ActionKind.Activate, caster.Card.Abilities.Single(a => a.EntryId == "shot"));
         Require(manager.Preview(target, out _, out _) == FailureReason.OutOfRange && !manager.Legal.Contains(target),
             "the retreating adept is too far to hit the same reserve column");
@@ -3409,13 +4145,20 @@ public partial class CombatPlayChecks : MonoBehaviour
         int ally = BoardState.Index(1, 4);
         foreach (var step in ClickSkill(source, "link"))
             yield return step;
-        foreach (var step in Click(CellPoint(blocked), "HeroReserveBlocked"))
+        foreach (var step in Point(CellPoint(blocked)))
             yield return step;
+        Screenshot("HeroReserveBlocked");
         Require(manager.Preview(blocked, out _, out int blocker) == FailureReason.Blocked &&
-            blocker == BoardState.Index(5, 3) && manager.History.Last().error == FailureReason.Blocked &&
+            blocker == BoardState.Index(5, 3) &&
             manager.Preview(BoardState.Reserve(1, 5), out _, out _) == FailureReason.NotAligned &&
             manager.ChoiceCount == 0 && game.ExecutionId == before && manager.Legal.Contains(target),
             "the blocked diagonal and misaligned entry cannot fall back to the clear column");
+        foreach (var step in Click(CellPoint(blocked)))
+            yield return step;
+        Require(SelectionCleared() && manager.History.Last().error == FailureReason.Blocked && game.ExecutionId == before,
+            "a blocked reserve cast does not keep the previous source selected");
+        foreach (var step in ClickSkill(source, "link"))
+            yield return step;
         var slot = manager.View.CardBounds(target);
         var edge = slot.center + Vector2.left * (slot.width * 0.4f);
         foreach (var step in Point(ScreenPoint(edge)))
@@ -3450,7 +4193,7 @@ public partial class CombatPlayChecks : MonoBehaviour
         foreach (var step in Click(CellPoint(ally)))
             yield return step;
         Require(game.ExecutionId == before + 1 && game.Player(0).Spirituality == 5 &&
-            game.Board.At(source).AttacksLeft == 1 && hero.CurrentHealth == 24 && HealthMatches(1, 24),
+            game.Board.At(source).AttacksLeft == 0 && hero.CurrentHealth == 24 && HealthMatches(1, 24),
             "the second slot commits one drain and damages the reserve hero once");
     }
 
@@ -3460,6 +4203,7 @@ public partial class CombatPlayChecks : MonoBehaviour
         var scene = transition.Current;
         var original = scene.setup;
         var setup = Instantiate(original);
+        setup.randomFirstPlayer = false;
         setup.firstPlayer = 0;
         setup.p1Hero.maxHealth = 6;
         int scoutIndex = Array.FindIndex(setup.placement, p => p.ownerId == 1 && p.card.CardId == "scout");
@@ -3495,17 +4239,32 @@ public partial class CombatPlayChecks : MonoBehaviour
         Screenshot("HeroReserveMelee");
         foreach (var step in Point(CellPoint(target)))
             yield return step;
+        foreach (var step in WaitForAttack())
+            yield return step;
         Require(game.Board.At(corner) == scout && scout.CurrentHealth == 6 && scout.MovesLeft == 0 &&
-            scout.AttacksLeft == 1 && game.Hero(0).CurrentHealth == 3 &&
+            scout.AttacksLeft == 0 && game.Hero(0).CurrentHealth == 3 &&
             !game.LastResult.Events.Any(e => e.Kind == BattleEventType.Counter),
             "the approach spends one move and one attack without a reserve counter");
         int adjacent = BoardState.Reserve(0, 1);
+        int beforeRetry = game.ExecutionId;
         foreach (var step in DragTo(corner, adjacent))
             yield return step;
         foreach (var step in Point(CellPoint(adjacent)))
             yield return step;
+        Require(!game.IsFinished && game.Hero(0).CurrentHealth == 3 && game.ExecutionId == beforeRetry,
+            "switching reserve columns cannot grant another attack this turn");
+        manager.NextTurn();
+        manager.NextTurn();
+        yield return new WaitForEndOfFrame();
+        foreach (var step in DragTo(corner, adjacent))
+            yield return step;
+        foreach (var step in Point(CellPoint(adjacent)))
+            yield return step;
+        foreach (var step in WaitForAttack())
+            yield return step;
         Require(game.IsFinished && game.WinnerId == 1 && game.Hero(0).IsDead && transition.UI.ShowingResult &&
-            game.Board.At(corner) == scout && manager.View.BoundAt(corner) == scout &&
+            game.Board.At(corner) == scout && manager.View.BoundAt(corner) == scout && scout.MovesLeft == 1 &&
+            scout.AttacksLeft == 0 && game.ExecutionId == beforeRetry + 1 &&
             Enumerable.Range(0, BoardState.Columns).All(c => game.Board.TargetAt(BoardState.Reserve(0, c)) == null) &&
             game.LastResult.Events.Count(e => e.Kind == BattleEventType.MatchEnded) == 1,
             "lethal damage through a different column closes the whole row without removing its old square's occupant");

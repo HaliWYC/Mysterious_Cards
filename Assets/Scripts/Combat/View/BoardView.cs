@@ -16,20 +16,29 @@ namespace Mysterious_Cards.Combat
         private readonly Transform ground;
         private readonly Transform[] motes;
         private readonly List<Material> surfaces = new();
+        private static readonly int CourtClock = Shader.PropertyToID("_CourtClock");
+        private double courtOffset;
         private Rect viewport;
         private readonly Mesh tile;
         private readonly Renderer[] tiles = new Renderer[BoardState.Size];
         private readonly TileFeedback tileFeedback;
         private readonly Font numberFont;
         internal int LandingCell { get; private set; } = -1;
+        internal int FireCenter => overlay.Fire.Center;
+        internal IReadOnlyCollection<int> FirePreview => overlay.Fire.Preview;
         internal Rect HeldBounds { get; private set; }
-        private readonly Transform[] players = new Transform[2];
+        private const int NeutralGroup = 2;
+        private readonly Transform[] unitGroups = new Transform[NeutralGroup + 1];
         private readonly Transform poolRoot;
         private readonly List<Material> materials = new();
         private readonly Material[] faces;
+        private readonly Material upperSurface;
+        private readonly Material lowerSurface;
+        private readonly Material commonSurface;
         private readonly BoardOverlay overlay = new();
         internal BoardOverlay Overlay => overlay;
         private readonly TargetArrow aim;
+        private Transform attackShadow;
 
         private readonly Rect[] cells = new Rect[BoardState.Size];
         private readonly Rect[] slots = new Rect[2 * BoardState.Columns];
@@ -38,6 +47,7 @@ namespace Mysterious_Cards.Combat
         private readonly UnitView[] views = new UnitView[BoardState.Size];
         private readonly Stack<UnitView> pool = new();
         private BoardState boundBoard;
+        private BattleRules boundBattle;
         private int viewCount;
         private bool disposed;
 
@@ -61,15 +71,24 @@ namespace Mysterious_Cards.Combat
                 throw new InvalidOperationException("棋盘缺少可用的 Shader。");
 
             this.camera = camera;
+            overlay.ShieldMaterial = map && map.setup ? map.setup.shieldMaterial : null;
+            overlay.Symbols = map && map.setup ? map.setup.combatSymbols : null;
+            overlay.ResourceSymbols = map && map.setup ? map.setup.resourceSymbols : null;
+            overlay.RevelationSymbols = map && map.setup ? map.setup.revelationSymbols : null;
             geometry = new BoardGeometry(boardRoot.position, cellSize);
             try
             {
+                if (map && map.setup && map.setup.cardTearShader)
+                    overlay.TearMaterial = CreateMaterial(map.setup.cardTearShader, new Color32(234, 191, 120, 255));
+                if (map && map.setup && map.setup.cardFireShader)
+                    overlay.CardFireMaterial = CreateMaterial(map.setup.cardFireShader, Color.white);
                 root = Group("Board", boardRoot);
                 var outline = Group("Target Arrow", root);
                 aim = new TargetArrow(geometry, outline, Group("Ribbon", outline),
                     CreateMaterial(shader, new Color32(9, 15, 23, 255)), CreateMaterial(shader, Color.white));
-                players[0] = Group("P1", unitRoot);
-                players[1] = Group("P2", unitRoot);
+                unitGroups[0] = Group("P1", unitRoot);
+                unitGroups[1] = Group("P2", unitRoot);
+                unitGroups[NeutralGroup] = Group("Neutral", unitRoot);
                 poolRoot = Group("Pool", unitRoot);
                 poolRoot.gameObject.SetActive(false);
 
@@ -97,13 +116,14 @@ namespace Mysterious_Cards.Combat
                 }
 
                 tile = CourtTile.Create();
-                var upperMaterial = Surface(upper);
-                var lowerMaterial = Surface(lower);
-                var commonMaterial = Surface(common);
+                upperSurface = Surface(upper);
+                lowerSurface = Surface(lower);
+                commonSurface = Surface(common);
                 faces = new[]
                 {
-                    CreateMaterial(shader, new Color32(77, 46, 47, 255)),
-                    CreateMaterial(shader, new Color32(23, 70, 71, 255))
+                    CreateMaterial(shader, Color.white),
+                    CreateMaterial(shader, Color.white),
+                    CreateMaterial(shader, new Color32(53, 61, 70, 255))
                 };
 
                 Color table = new Color32(16, 27, 37, 255);
@@ -128,15 +148,12 @@ namespace Mysterious_Cards.Combat
                 for (int row = 0; row < BoardState.Rows; row++)
                 {
                     var rowRoot = Group($"Row {row}", root);
-                    var surface = row < BoardState.HomeRows ? upperMaterial :
-                        row >= BoardState.Rows - BoardState.HomeRows ? lowerMaterial : commonMaterial;
                     for (int column = 0; column < BoardState.Columns; column++)
                     {
                         var piece = Group($"Cell ({row}, {column})", rowRoot);
                         piece.gameObject.AddComponent<MeshFilter>().sharedMesh = tile;
                         var renderer = piece.gameObject.AddComponent<MeshRenderer>();
                         tiles[BoardState.Index(row, column)] = renderer;
-                        renderer.sharedMaterial = surface;
                         renderer.shadowCastingMode = ShadowCastingMode.Off;
                         renderer.receiveShadows = false;
                     }
@@ -156,11 +173,44 @@ namespace Mysterious_Cards.Combat
 
         internal int ViewerId => geometry.ViewerId;
 
-        // 规则编号也是数组下标。换边重新分配各排纵深，保留地砖、单位实例和对象池。
+        internal bool PresentationPaused => overlay.PresentationPaused;
+
+        internal void SetPresentationPaused(bool paused)
+        {
+            if (disposed || paused == PresentationPaused)
+                return;
+            overlay.SetPresentationPaused(paused);
+
+            // _Time.y 使用有缩放的时间。暂停时存下当前相位，恢复时换算成偏移量。
+            // 仅更新本棋盘持有的材质，避免改变其他界面或暂停联机处理。
+            courtOffset += paused ? Time.timeAsDouble : -Time.timeAsDouble;
+            var clock = new Vector4(paused ? 1 : 0, (float)courtOffset, 0, 0);
+            foreach (var surface in surfaces)
+                surface.SetVector(CourtClock, clock);
+            if (overlay.CardFireMaterial)
+                overlay.CardFireMaterial.SetVector(CourtClock, clock);
+
+            if (motes != null)
+                foreach (var group in motes)
+                {
+                    var particles = group.GetComponent<ParticleSystem>();
+                    if (paused)
+                        particles.Pause(false);
+                    else if (particles.isPaused)
+                        particles.Play(false);
+                }
+        }
+
+        // 规则编号也是数组下标。换边更新阵营底色和屏幕位置，保留地砖、单位实例和对象池。
         private void ProjectBoard()
         {
+            overlay.ViewerId = ViewerId;
             for (int i = 0; i < cells.Length; i++)
             {
+                int row = i / BoardState.Columns;
+                int screenRow = ViewerId == 1 ? row : BoardState.Rows - 1 - row;
+                tiles[i].sharedMaterial = screenRow < BoardState.HomeRows ? upperSurface :
+                    screenRow >= BoardState.Rows - BoardState.HomeRows ? lowerSurface : commonSurface;
                 cells[i] = geometry.Cell(i);
                 cards[i] = geometry.CardBounds(i);
                 var piece = tiles[i].transform;
@@ -173,6 +223,10 @@ namespace Mysterious_Cards.Combat
                 slots[i] = geometry.PlayerCell(i / BoardState.Columns, i % BoardState.Columns);
                 PlaceBlock(slotAnchors[i], slots[i], 0, 0.065f);
             }
+
+            // 原有实体可以跨回合复用，换边只改阵营底色。
+            for (int side = 0; side < NeutralGroup; side++)
+                faces[side].color = side == ViewerId ? new Color32(23, 70, 71, 255) : new Color32(77, 46, 47, 255);
 
             if (motes != null)
             {
@@ -259,6 +313,8 @@ namespace Mysterious_Cards.Combat
         internal bool AimValid => AimVisible && aim.Valid;
         internal TargetArrow Aim => aim;
         internal bool ContainsCard(int cell, Vector2 point) => geometry.ContainsCard(cell, point);
+        internal bool ContainsRoseIcon(int cell, Vector2 point) =>
+            BoardOverlay.RoseIcon(geometry, cell, cells[cell], true).Contains(point);
         internal Rect CardBounds(int cell) =>
             BoardState.IsReserve(cell) ? slots[cell - BoardState.Size] : cards[cell];
 
@@ -336,7 +392,13 @@ namespace Mysterious_Cards.Combat
 
         public void Sync(BoardState board) => Sync(board, ViewerId);
 
-        internal void Sync(BoardState board, int viewerId)
+        internal void Sync(BattleRules battle)
+        {
+            boundBattle = battle;
+            Sync(battle.Board, battle.ViewerId);
+        }
+
+        private void Sync(BoardState board, int viewerId)
         {
             if (disposed)
                 throw new ObjectDisposedException(nameof(BoardView));
@@ -354,7 +416,10 @@ namespace Mysterious_Cards.Combat
             {
                 ClearFeedback();
                 boundBoard = board;
+                if (boundBattle?.Board != board)
+                    boundBattle = null;
             }
+            overlay.Fire.Sync(boundBattle);
 
             // 重开测试时实体编号可能相同，必须按本局真实实例比较。
             for (int i = 0; i < views.Length; i++)
@@ -369,7 +434,8 @@ namespace Mysterious_Cards.Combat
                 if (!views[i])
                 {
                     var view = Acquire();
-                    view.Bind(unit, i, players[unit.OwnerId], faces[unit.OwnerId]);
+                    int group = unit.IsNeutralCreature ? NeutralGroup : unit.OwnerId;
+                    view.Bind(unit, i, unitGroups[group], faces[group]);
                     views[i] = view;
                     geometry.PlaceCard(view.transform, i);
                 }
@@ -383,7 +449,64 @@ namespace Mysterious_Cards.Combat
         {
             var view = views[cell];
             var rect = cards[cell];
-            view.Surface.Refresh(view.State, overlay.Artwork(view.State.Definition.CardId), rect.width / rect.height);
+            view.Surface.Refresh(view.State, overlay.Portrait(view.State.Definition), rect.width / rect.height,
+                view.State.OwnerId == ViewerId, boundBattle?.ActionsAt(cell) ?? default, overlay.Fire.IsBurning(cell));
+        }
+
+        // 伤害会回收阵亡者，走近和联机快照也会重新绑定牌片。每帧按实例编号确认对象。
+        internal void PoseAttack(AttackMotion motion, bool settled)
+        {
+            if (disposed)
+                return;
+            int cell = settled ? motion.Home : motion.Origin;
+            var source = BoundAt(cell)?.Id == motion.Action.SourceId ? views[cell] : null;
+            var target = BoardState.Contains(motion.Target) &&
+                BoundAt(motion.Target)?.Id == motion.Action.Targets[0] ? views[motion.Target] : null;
+            if (!attackShadow)
+            {
+                // 轻薄的投影贴在桌面上，随抬高稍微错开，与牌面一起遵循棋盘透视。
+                var plane = new GameObject("Attack Shadow", typeof(RectTransform), typeof(Canvas));
+                attackShadow = Place(plane, root);
+                var canvas = plane.GetComponent<Canvas>();
+                canvas.renderMode = RenderMode.WorldSpace;
+                canvas.worldCamera = camera;
+                attackShadow.rotation = Quaternion.Euler(90, 0, 0);
+                for (int i = 0; i < 4; i++)
+                {
+                    var layer = new GameObject("Shade", typeof(RectTransform), typeof(UnityEngine.UI.Image));
+                    var rect = (RectTransform)Place(layer, attackShadow);
+                    rect.sizeDelta = Vector2.one * (0.95f + 0.045f * i);
+                    var image = layer.GetComponent<UnityEngine.UI.Image>();
+                    image.raycastTarget = false;
+                    image.color = new Color32(7, 11, 18, 42);
+                }
+            }
+            source?.Surface.SetBurning(false);
+            motion.Pose(geometry, source ? source.transform : null, target ? target.transform : null,
+                attackShadow, settled && overlay.HasCue(CombatCue.Evade, motion.Action.Targets[0]));
+            overlay.Attack = settled ? motion : null;
+        }
+
+        internal void EndAttack(AttackMotion motion)
+        {
+            if (disposed)
+                return;
+            if (attackShadow)
+                attackShadow.gameObject.SetActive(false);
+            overlay.Attack = null;
+            Restore(motion.Origin);
+            if (motion.Home != motion.Origin)
+                Restore(motion.Home);
+            if (BoardState.Contains(motion.Target))
+                Restore(motion.Target);
+
+            void Restore(int cell)
+            {
+                if (!views[cell])
+                    return;
+                geometry.PlaceCard(views[cell].transform, cell);
+                views[cell].Surface.SetBurning(overlay.Fire.IsBurning(cell));
+            }
         }
 
         public static Color HealthColor(UnitState unit)
@@ -410,18 +533,47 @@ namespace Mysterious_Cards.Combat
         {
             LandingCell = -1;
             HeldBounds = default;
+            overlay.Fire.Aim(-1);
         }
 
         // 只有鼠标所在的合法空格显示落点。按住时不创建场上单位，浮牌不参与命中。
         internal void Prepare(int currentPlayer, int selected, int hover, ISet<int> legal, ISet<int> chosen,
-            int blocker, UnitState selectedUnit, HandCard held, bool enteringHero = false)
+            int blocker, UnitState selectedUnit, HandCard held, bool enteringHero = false,
+            bool targeting = false, bool selectingCaster = false, int watchHover = -1)
         {
             if (disposed)
                 return;
 
             LandingCell = (enteringHero || held?.Card is UnitDefinition) && BoardState.Contains(hover) &&
                 !views[hover] && legal?.Contains(hover) == true ? hover : -1;
-            tileFeedback.Refresh(currentPlayer, views, selected, hover, legal, chosen, blocker, selectedUnit, LandingCell);
+            var fire = held?.Card.FireEffect;
+            int center = fire != null && BoardState.Contains(hover) && legal?.Contains(hover) == true ? hover : -1;
+            overlay.Fire.Aim(center, fire?.Radius ?? 0);
+            // 指定的是地格。面积内的角色不显示单体目标标志，隐匿也不改变范围。
+            if (fire != null)
+            {
+                legal = null;
+                hover = center;
+                targeting = false;
+            }
+            overlay.UpdateFeedback(views);
+            overlay.Targeting = targeting;
+            overlay.WatchHover = watchHover;
+            overlay.SelectingCaster = selectingCaster;
+            for (int i = 0; i < views.Length; i++)
+            {
+                var view = views[i];
+                if (!view)
+                    continue;
+
+                // 同一名敌人能挡住后方单位，也能成为合法目标。已选槽还可能再次选中同一人。
+                bool eligible = legal?.Contains(i) == true;
+                bool dimmed = targeting && !eligible && i != selected && chosen?.Contains(i) != true;
+                view.Surface.Preview(eligible, eligible && i == hover, dimmed, targeting, overlay.WatchLinked(boundBoard, i));
+            }
+            // 不让不可选的牌或空格因普通悬停而得到白色地砖描边。
+            int focus = targeting && legal?.Contains(hover) != true ? -1 : hover;
+            tileFeedback.Refresh(currentPlayer, views, selected, focus, legal, chosen, blocker, selectedUnit, LandingCell, overlay.Fire);
         }
 
         // 调试菜单收起整个单位组，保留对象池和局内绑定。
@@ -432,7 +584,7 @@ namespace Mysterious_Cards.Combat
 
             if (!visible)
                 Prepare(-1, -1, -1, null, null, -1, null, null);
-            foreach (var group in players)
+            foreach (var group in unitGroups)
                 if (group)
                     group.gameObject.SetActive(visible);
         }
@@ -453,10 +605,9 @@ namespace Mysterious_Cards.Combat
             if (card.IsAutomaticEvent)
                 overlay.DrawEventArea(geometry, legal);
 
-            Rect? slot = !card.IsAutomaticEvent && BoardState.IsReserve(hover) ? CardBounds(hover) : null;
             HeldBounds = legal && card is not UnitDefinition && !card.IsAutomaticEvent ? default :
-                FloatingCard(point, BoundAt(hover) != null ? CardBounds(hover) : null);
-            overlay.DrawDeployment(HeldBounds, card, slot, legal);
+                FloatingCard(point, BoundAt(hover) != null ? CardBounds(hover) : null, CardManager.UsesFoolFrame(card));
+            overlay.DrawDeployment(HeldBounds, card, legal);
         }
 
         internal void DrawHeroEntry(UnitState hero, Vector2 point, int hover)
@@ -467,9 +618,10 @@ namespace Mysterious_Cards.Combat
             overlay.DrawHeldHero(HeldBounds, hero, LandingCell >= 0);
         }
 
-        private Rect FloatingCard(Vector2 point, Rect? occupied)
+        private Rect FloatingCard(Vector2 point, Rect? occupied, bool pathway = false)
         {
-            var size = cards[BoardState.Size / 2].size;
+            var basic = cards[BoardState.Size / 2];
+            var size = pathway ? CardManager.PathwayAround(basic).size : basic.size;
             float x = point.x + 16;
             // 给指针与被指向的单位让出空间。贴近窗口右侧时改在指针左侧显示。
             if (occupied.HasValue)
@@ -480,14 +632,19 @@ namespace Mysterious_Cards.Combat
                 Mathf.Clamp(point.y - size.y * 0.5f, viewport.yMin + 8, viewport.yMax - size.y - 8), size.x, size.y);
         }
 
-        internal void DrawInspection(Rect rect, UnitState unit, Func<string, string> text)
+        internal void DrawInspection(Rect rect, UnitState unit, CombatText terms)
         {
             if (!disposed && unit != null)
-                overlay.DrawInspection(rect, unit, text);
+                overlay.DrawInspection(rect, unit, terms);
         }
 
-        public void ShowResult(ActionResult result) => overlay.ShowResult(result);
-        public void ClearFeedback() => overlay.ShowResult(null);
+        public void ShowResult(ActionResult result, BattleAction action = null) =>
+            overlay.ShowResult(result, boundBoard, action, views);
+        public void ClearFeedback()
+        {
+            overlay.ClearFeedback(views);
+            overlay.FinishDraw();
+        }
 
         internal void DrawOutcome(int winnerId, string title, string reason, string turn)
         {
@@ -496,14 +653,14 @@ namespace Mysterious_Cards.Combat
         }
 
         public void Draw(Font font, Func<string, string> text, int currentPlayer, int selectedCell, int hoverCell,
-            ISet<int> legal, IList<int> path, ISet<int> chosen, int blockerCell, IReadOnlyList<int> targetCells = null,
+            ISet<int> legal, IList<int> path, ISet<int> chosen, IReadOnlyList<int> targetCells = null,
             UnitState selectedUnit = null)
         {
             if (disposed || Event.current.type != EventType.Repaint)
                 return;
 
             overlay.Draw(font, text, currentPlayer, geometry, cells, slots, cards, views,
-                selectedCell, hoverCell, legal, path, chosen, blockerCell, targetCells, aim, boundBoard, selectedUnit);
+                selectedCell, hoverCell, legal, path, chosen, targetCells, aim, boundBoard, selectedUnit, boundBattle);
         }
 
         private static void DestroyGroup(Transform group)
@@ -524,6 +681,7 @@ namespace Mysterious_Cards.Combat
             ClearFeedback();
             overlay.Dispose();
             boundBoard = null;
+            boundBattle = null;
             foreach (var view in views)
                 if (view)
                     view.ClearState();
@@ -535,8 +693,8 @@ namespace Mysterious_Cards.Combat
             DestroyGroup(root);
             if (tile)
                 Object.Destroy(tile);
-            foreach (var player in players)
-                DestroyGroup(player);
+            foreach (var group in unitGroups)
+                DestroyGroup(group);
             DestroyGroup(poolRoot);
 
             foreach (var material in materials)

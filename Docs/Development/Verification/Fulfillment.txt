@@ -1,0 +1,23 @@
+诡秘卡牌 · 应验好友试玩版
+2026 年 12 月 15 日 · Unity 6000.6.0f1
+
+发布配置
+测试牌组每方 44 张，16 种卡牌。双方各有两张命运的解读者、占卜俱乐部接待员和神秘学爱好者。
+按发布时保存的 TestHeal3.asset，月露与秘术师治疗均恢复 3 点生命。中英文说明和房间服务配置均已同步。
+两个压缩包都附带游戏内建房功能、独立房间服务、Cloudflare 连接程序与操作说明。
+
+验证记录
+./Tests/run.sh 通过 239/239，./Server/test.sh 通过 13 组。
+CombatSceneChecks 检查 5 个场景、2 位英雄、2 副牌和 6 张语言表。CombatSessionChecks.Begin 通过 12 次会话。
+Windows x64 构建 0 错误 0 警告。核对了 x64 程序、原生插件、Mono 和 331 个服务端运行依赖。未在 Windows 真机启动。
+macOS 通用版构建 0 错误 3 警告，涉及 iOS 本地化元数据、Intel 架构未来弃用及 Unity Cloud 调试符号未上传。
+解压后经 macOS 原生工具深度签名验证通过，使用临时签名，未公证。在 Apple 芯片 Mac 上检查窗口启动、保持运行及退出。
+启动日志保留与上版相同的 URP 后处理着色器裁剪及退出时线程清理提示。
+原生 ARM64 和经 Rosetta 的 x64 服务端分别检查 328 个运行依赖、连接工具版本、模拟隧道下的启动及退出。未在 Intel 真机或跨地区网络上联测。
+两份 ZIP 已检查所有文件 CRC、目录结构、双语资源、应验立绘、场景次序、随包 .NET、连接工具摘要与许可证。
+随包服务端的三份卡表和本次 Unity 导出文件逐字节一致。
+
+SHA-256
+a43ec104b156bcae1f76a0f577eab10f6ce52f310ad666f77c6f27cee61bc351  Builds/MysteriousCards-Win64-Fulfillment.zip
+5fb624bebc6cde3fee1f66531d511213463c3d9c492983e39f27617991fee97f  Builds/MysteriousCards-macOS-Fulfillment.zip
+be6134260c8d6385d6d298a75ff55fad3b8ff14fcb52f89c5e99b5d82e83729b  Server/game.json

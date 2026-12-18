@@ -30,6 +30,106 @@ MonoBehaviour:
     m_Localized: Activate
     m_Metadata:
       m_Items: []
+  - m_Id: 1800000000700
+    m_Localized: "Triggers when you play this card."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000701
+    m_Localized: "Triggers when this unit dies."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000702
+    m_Localized: "An ability you can use on your turn. With nothing selected, right-click the character to activate."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000703
+    m_Localized: "Gain 2 armor."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000704
+    m_Localized: "The first living ally gains 2 armor."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000705
+    m_Localized: "The first living ally gains 2 armor."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000706
+    m_Localized: "Gain 1 armor."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000707
+    m_Localized: "Hit a foe for 3. -1 ATK for 2 turns."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000708
+    m_Localized: "Restore 3 HP to an ally."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000709
+    m_Localized: "Remove all cleansable effects from an ally."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000710
+    m_Localized: "Reduce an enemy\u2019s ATK by 1 for 1 turn."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000711
+    m_Localized: "Deal 3 damage to a foe. Heal an ally for 5."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000712
+    m_Localized: "Advance"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000713
+    m_Localized: "Triggers once when your hero learns this ability through advancement."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000950
+    m_Localized: "Passive"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000951
+    m_Localized: "Checked automatically when its conditions are met."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001104
+    m_Localized: "Deal 1 damage to an enemy.\nAfter deployment, gain 1 Resonance whenever you play a card."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001214
+    m_Localized: "Gain Stealth for 2 turns."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001411
+    m_Localized: "Fulfillment"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001412
+    m_Localized: "Triggers whenever one of your divinations succeeds."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001413
+    m_Localized: "Draw {0} card."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001414
+    m_Localized: "Gain {0} temporary gold."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001415
+    m_Localized: "This unit gains {0} armor."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002101
+    m_Localized: "Triggers when your hero completely blocks enemy damage."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002103
+    m_Localized: "Triggers when moving voluntarily."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

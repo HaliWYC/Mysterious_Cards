@@ -1,0 +1,103 @@
+2026-12-14  诡秘卡牌 Rooms 联机验证
+macOS arm64 · Unity 6000.6.0f1 · cloudflared 2026.12.0
+同一台 Mac、两个独立的 Unity 测试进程。P1 走本机回环，P2 仅从邀请取地址，走临时公网 WSS。
+测试通过私有临时文件传递复制按钮生成的内容，调用粘贴按钮使用的解析函数。未使用外部聊天软件和系统剪贴板。
+未在 Windows 实机或朋友所在地网络测试。
+
+./Tests/run.sh                           193/193
+./Server/test.sh                         5 组通过，包括关闭默认路径、拒绝非法密钥及浏览器来源
+./Tests/LocalRooms.command --check        本机六位房间码通过
+./Server/Cloudflare.command --check-local 本机带密钥的完整邀请通过
+./Server/Cloudflare.command --check       公网路径检查、双端运行通过，测试后隧道关闭
+较早的申请曾遇到 429 和临时域名解析失败。最终版本让房主直连本机，并在公网自检中预留了域名生效时间。
+
+Rooms 试玩包已检查 5 个场景、双语表、核心程序集及无测试入口。
+Mac 通用应用为本地临时签名，已验证解压后签名，打开窗口并正常退出。未公证。
+Windows x64 已检查 PE 头、压缩包完整性及解压后 195 份文件。
+448869d81d1c638d00452610e314dfedf41f5338aab917d8726c023be9a2d2f6  Builds/MysteriousCards-Win64-Rooms.zip
+e94ccb1dc6b97a3c2225cd37426483698e7eaeca530dd63adba4a37eb50c2fef  Builds/MysteriousCards-macOS-Rooms.zip
+
+P1
+RoomPlayChecks PASS multiplayer menu input
+RoomPlayChecks PASS tunnel invitation round trip
+RoomPlayChecks PASS private URL display
+RoomPlayChecks PASS only host connects locally
+[Room] P1 round=0 v=1 create lobby
+RoomPlayChecks PASS connected as P1
+RoomPlayChecks PASS invite contains only URL and code
+[Room] P1 round=0 v=2 join lobby
+[Room] P1 round=0 v=3 ready lobby
+[Room] P1 round=1 v=4 start game
+RoomPlayChecks PASS own hand and camera turn 1
+[Room] P1 round=1 v=5 opening game
+[Room] P1 round=1 v=6 opening game
+[Room] P1 round=1 v=7 action game
+[Room] P1 round=1 v=8 end game
+RoomPlayChecks PASS own hand and camera turn 2
+RoomPlayChecks PASS hero deployed
+[Room] P1 round=1 v=9 action game
+RoomPlayChecks PASS private scry
+[Room] P1 round=1 v=10 guess game
+[Room] P1 round=1 v=11 finish game
+[Room] P1 round=1 v=12 end game
+RoomPlayChecks PASS own hand and camera turn 3
+[Room] P1 round=1 v=13 action game
+[Room] P1 round=1 v=14 disconnect game
+[Room] P1 round=1 v=15 resume game
+[Room] P1 round=1 v=16 end game
+[Room] P1 round=1 v=17 action game
+[Room] P1 round=1 v=18 end game
+RoomPlayChecks PASS own hand and camera turn 5
+RoomPlayChecks PASS shared positions
+[Room] P1 round=1 v=19 action game
+[Room] P1 round=1 v=20 concede finished
+RoomPlayChecks PASS winner after concede
+[Room] P1 round=1 v=21 ready finished
+[Room] P1 round=2 v=22 start game
+RoomPlayChecks PASS rematch
+RoomPlayChecks PASS single player menu
+RoomPlayChecks PASS tutorial
+RoomPlayChecks PASS computer turn
+RoomPlayChecks DONE
+
+P2
+RoomPlayChecks PASS multiplayer menu input
+RoomPlayChecks PASS tunnel invitation round trip
+RoomPlayChecks PASS private URL display
+RoomPlayChecks PASS only host connects locally
+RoomPlayChecks PASS invitation awaits join click
+[Room] P2 round=0 v=2 join lobby
+RoomPlayChecks PASS connected as P2
+[Room] P2 round=0 v=3 ready lobby
+[Room] P2 round=1 v=4 start game
+[Room] P2 round=1 v=5 opening game
+RoomPlayChecks PASS own hand and camera turn 1
+[Room] P2 round=1 v=6 opening game
+[Room] P2 round=1 v=7 action game
+[Room] P2 round=1 v=8 end game
+RoomPlayChecks PASS own hand and camera turn 2
+RoomPlayChecks PASS hero deployed
+[Room] P2 round=1 v=9 action game
+RoomPlayChecks PASS hidden opponent scry
+[Room] P2 round=1 v=10 guess game
+[Room] P2 round=1 v=11 finish game
+[Room] P2 round=1 v=12 end game
+RoomPlayChecks PASS own hand and camera turn 3
+[Room] P2 round=1 v=13 action game
+[Room] P2 round=1 v=15 resume game
+RoomPlayChecks PASS resumed after disconnect
+[Room] P2 round=1 v=16 end game
+[Room] P2 round=1 v=17 action game
+[Room] P2 round=1 v=18 end game
+RoomPlayChecks PASS own hand and camera turn 5
+RoomPlayChecks PASS shared positions
+[Room] P2 round=1 v=19 action game
+RoomPlayChecks PASS play hand copy
+[Room] P2 round=1 v=20 concede finished
+RoomPlayChecks PASS winner after concede
+[Room] P2 round=1 v=21 ready finished
+[Room] P2 round=2 v=22 start game
+RoomPlayChecks PASS rematch
+RoomPlayChecks PASS local menu
+RoomPlayChecks PASS pass and play
+RoomPlayChecks DONE

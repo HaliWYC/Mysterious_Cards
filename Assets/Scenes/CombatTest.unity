@@ -215,11 +215,11 @@ MonoBehaviour:
   boardRoot: {fileID: 254972974}
   unitRoot: {fileID: 254107263}
   boardShader: {fileID: 4800000, guid: 650dd9526735d5b46b79224bc6e94025, type: 3}
-  boardArtwork: {fileID: 2800000, guid: 29cfb6909eea4e638759af24d81d3e5c, type: 3}
+  boardArtwork: {fileID: 2800000, guid: b311fd9cff8a415c9cad7a4a664bc2e4, type: 3}
   courtShader: {fileID: 4800000, guid: b785c44a85fd46fdafb9233ae69e6661, type: 3}
   moteShader: {fileID: 4800000, guid: a21a7a72764f4992960a3bf10a12096a, type: 3}
   bubbles: 1
-  cellSize: {x: 1.09, y: 1.97}
+  cellSize: {x: 1.09, y: 2.01}
   upper: {r: 0.19215687, g: 0.14901961, b: 0.16862746, a: 1}
   lower: {r: 0.09803922, g: 0.2, b: 0.22352941, a: 1}
   common: {r: 0.15294118, g: 0.1764706, b: 0.20392157, a: 1}

@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c377ff7d09b471889915988cd8c5d49, type: 3}
+  m_Name: EndlessEncore
+  m_EditorClassIdentifier: Assembly-CSharp::Mysterious_Cards.Cards.EventCardData_SO
+  cardId: endlessEncore
+  cardRarity: 4
+  isDivination: 0
+  isKnife: 1
+  isToken: 0
+  evanescent: 0
+  sequence: 8
+  cardName:
+    m_TableReference:
+      m_TableCollectionName: GUID:3d10e115ca3e84d84909ed35765d637e
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: test.endlessEncore
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  artwork: {fileID: 21300000, guid: 222ca7ac1a9b45e58d03a5c37b3e566d, type: 3}
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:3d10e115ca3e84d84909ed35765d637e
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: test.endlessEncore.desc
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  baseCost:
+    gold: 0
+    spirituality: 1
+  cardAffiliation:
+    type: 2
+    pathway: 1
+  cardAbilities:
+  - entryId: unseal
+    description:
+      m_TableReference:
+        m_TableCollectionName: GUID:3d10e115ca3e84d84909ed35765d637e
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: test.endlessEncore.desc
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    template: {fileID: 11400000, guid: 7a9cf6ce30554e0cac4b7e81cb271be2, type: 2}
+    cost:
+      gold: 0
+      spirituality: 0
+    chargeCost: 0
+    revelation: 0
+    range: 0
+    targets: 02000000
+    effects:
+    - targetIndex: 0
+      effect: {fileID: 11400000, guid: 6b6b35ce698043fe9a2263f8e72a7ede, type: 2}
+    - targetIndex: 0
+      effect: {fileID: 11400000, guid: de065502d96047e4a5d42dc50653cb1c, type: 2}
+  requiresCaster: 0
+  spellRange: 0

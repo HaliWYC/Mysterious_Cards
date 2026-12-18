@@ -1,0 +1,104 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce93e7b59e6524008ae1165052cdddf5, type: 3}
+  m_Name: TestFateReader
+  m_EditorClassIdentifier: Assembly-CSharp::Mysterious_Cards.Cards.UnitCardData_SO
+  cardId: fateReader
+  cardRarity: 2
+  isDivination: 0
+  isToken: 0
+  isKnife: 0
+  evanescent: 0
+  cardName:
+    m_TableReference:
+      m_TableCollectionName: GUID:3d10e115ca3e84d84909ed35765d637e
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: test.fateReader
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  artwork: {fileID: 21300000, guid: c59add69f180460ea1a40617958000cd, type: 3}
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:3d10e115ca3e84d84909ed35765d637e
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: test.fateReader.desc
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  baseCost:
+    gold: 3
+    spirituality: 0
+  cardAffiliation:
+    type: 2
+    pathway: 1
+  cardAbilities:
+  - entryId: fulfillment
+    description:
+      m_TableReference:
+        m_TableCollectionName: GUID:a5079a9b8ab91405ca0df7b0342cc402
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: test.fateReader.fulfillment.desc
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    successDescription:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    failureDescription:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    template: {fileID: 11400000, guid: f343d7c9a30346d18bef3f14f22eebcd, type: 2}
+    cost:
+      gold: 0
+      spirituality: 0
+    chargeCost: 0
+    revelation: 0
+    range: 0
+    targets: 04000000i
+    effects:
+    - targetIndex: 0
+      effect: {fileID: 11400000, guid: a5abea69cf8e424a95e1abcc7ff2fded, type: 2}
+  sequence: 9
+  archiveTags: []
+  derivatives: []
+  baseMaxHealth: 5
+  baseAttack: 2
+  baseArmor: 0
+  baseMovementRange: 1
+  baseMovesPerTurn: 1
+  baseAttacksPerTurn: 1
+  abilityRange: 3
+  actionType: 1
+  keywords: []
+  canInfiltrate: 0
+  chargeRules: []
+  chargeLimit: 0
+  creatureTypes: 01000000i
+  references:
+    version: 2
+    RefIds: []

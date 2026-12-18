@@ -20,4 +20,4 @@ MonoBehaviour:
     MovesPerTurn: 0
     AttacksPerTurn: 0
     AbilityRange: 0
-  duration: 2
+  duration: 1

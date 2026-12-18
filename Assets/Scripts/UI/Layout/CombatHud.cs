@@ -18,7 +18,27 @@ public class CombatHud : MonoBehaviour
     public PlayerHud[] players;
     public HudButton language;
     public HudButton reset;
+    public HudButton quit;
     public HudButton endTurn;
+    public Texture2D turnWatch;
+    public Texture2D turnNeedle;
+    public Shader turnDialShader;
+    private Material dial;
+    internal Material TurnDial
+    {
+        get
+        {
+            if (!dial && turnDialShader)
+                dial = new Material(turnDialShader) { hideFlags = HideFlags.HideAndDontSave };
+            return dial;
+        }
+    }
+
+    private void OnDestroy()
+    {
+        if (dial)
+            Destroy(dial);
+    }
 
     [Header("单位详情与行动")]
     public Text unitName;

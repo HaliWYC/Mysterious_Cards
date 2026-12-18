@@ -19,7 +19,7 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 82165358592
-    m_Localized: Standard
+    m_Localized: Grade 4
     m_Metadata:
       m_Items: []
   - m_Id: 354581209088
@@ -231,7 +231,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1800000000048
-    m_Localized: "Mark"
+    m_Localized: "Weaken"
     m_Metadata:
       m_Items: []
   - m_Id: 1800000000049
@@ -427,7 +427,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1800000000101
-    m_Localized: "Marked"
+    m_Localized: "Applied"
     m_Metadata:
       m_Items: []
   - m_Id: 1800000000102
@@ -455,7 +455,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1800000000108
-    m_Localized: "Remove all marks"
+    m_Localized: "Remove all cleansable effects"
     m_Metadata:
       m_Items: []
   - m_Id: 1800000000200
@@ -559,7 +559,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1800000000322
-    m_Localized: "Shift to inspect"
+    m_Localized: "Shift  Details"
     m_Metadata:
       m_Items: []
   - m_Id: 1800000000323
@@ -575,7 +575,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1800000000331
-    m_Localized: "P{0} wins"
+    m_Localized: "{0} wins"
     m_Metadata:
       m_Items: []
   - m_Id: 1800000000332
@@ -599,7 +599,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1800000000337
-    m_Localized: "P{0} hero defeated"
+    m_Localized: "{0} hero defeated"
     m_Metadata:
       m_Items: []
   - m_Id: 1800000000338
@@ -948,6 +948,1622 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1800000000451
     m_Localized: "Reverse to undo · RMB cancel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000499
+    m_Localized: "Quit Game"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000500
+    m_Localized: "Moon Dew"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000501
+    m_Localized: "Restore 3 health to an ally"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000502
+    m_Localized: "Divination"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000503
+    m_Localized: "Draw 2 cards"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000504
+    m_Localized: "Mist Veil"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000505
+    m_Localized: "Give an ally a barrier."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000506
+    m_Localized: "Owner"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000507
+    m_Localized: "Barrier active"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000508
+    m_Localized: "Barrier"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000509
+    m_Localized: "Barrier blocked"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000513
+    m_Localized: "Seer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000514
+    m_Localized: "Fool Pathway"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000515
+    m_Localized: "Pendulum"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000516
+    m_Localized: "Which card was on top before these three were shuffled?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000517
+    m_Localized: "Only one of these cards is in your opponent\u2019s hand. Which one?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000518
+    m_Localized: "Choose all three in draw order, starting with the new top card."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000519
+    m_Localized: "Right-click to divine"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000520
+    m_Localized: "Already scried this turn"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000521
+    m_Localized: "Need 3 cards in deck"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000522
+    m_Localized: "Seal this copy"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000523
+    m_Localized: "Seal this card for your opponent\u2019s next turn? Other copies remain playable."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000524
+    m_Localized: "Leave unsealed"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000525
+    m_Localized: "Use on or off board, never on an entry or exit turn"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000526
+    m_Localized: "Your entire remaining deck has been reshuffled."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000540
+    m_Localized: "Card Divination"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000541
+    m_Localized: "Correct"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000542
+    m_Localized: "Incorrect"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000543
+    m_Localized: "Digestion"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000544
+    m_Localized: "No card was sealed."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000545
+    m_Localized: "Cooldown  {0} own turns     \u00b7     Digestion  {1}     {2}/{3}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000546
+    m_Localized: "Undo last"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000547
+    m_Localized: "Confirm order"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000548
+    m_Localized: "Back to battle"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000549
+    m_Localized: "Click a card to make your one guess"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000550
+    m_Localized: "Identical cards are separate copies. Only one is correct."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000551
+    m_Localized: "Cooldown  {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000552
+    m_Localized: "Cooldown   Hit {0}  /  Miss {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000553
+    m_Localized: "Find the card in their hand"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000554
+    m_Localized: "Used"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000555
+    m_Localized: "On cooldown"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000556
+    m_Localized: "Not enough choices"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000557
+    m_Localized: "This copy is sealed for this turn"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000558
+    m_Localized: "Draw {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000559
+    m_Localized: "Top of deck"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000560
+    m_Localized: "Gain 1 every {0} of your turns."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000561
+    m_Localized: "Miss streak  {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000562
+    m_Localized: "One reading per turn. You must guess once revealed."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000563
+    m_Localized: "unchanged"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000564
+    m_Localized: "Find the top of your deck"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000580
+    m_Localized: "Find the card in their hand.\nRevelation \u00b7 Retry once on a miss."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000581
+    m_Localized: "You may seal this copy for one turn."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000582
+    m_Localized: "No card is sealed."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000583
+    m_Localized: "Guess which card was on top.\nRevelation \u00b7 No shuffle on a miss."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000584
+    m_Localized: "Reorder these three cards freely."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000585
+    m_Localized: "Shuffle all three back into your deck."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000586
+    m_Localized: "Seal"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000587
+    m_Localized: "This copy cannot be played."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000588
+    m_Localized: "Barrier"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000589
+    m_Localized: "Blocks one hit. Does not stack or stop debuffs."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000590
+    m_Localized: "Cooldown"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000591
+    m_Localized: "All cooldowns drop by 1 at the start of your turn. Ready at 0."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000592
+    m_Localized: "Correct"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000593
+    m_Localized: "Miss"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000594
+    m_Localized: "Repeat miss"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000595
+    m_Localized: "{0} turns"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000596
+    m_Localized: "Digestion"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000597
+    m_Localized: "Success +1. The first miss has no effect. Each further miss in a row costs 1."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000598
+    m_Localized: "Cooldown    Hit {0} turns    Miss {1} turns"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000600
+    m_Localized: "Clown"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000601
+    m_Localized: "Nimble Footwork"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000602
+    m_Localized: "Stride +1. Split your movement between two moves per turn."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000603
+    m_Localized: "Card Throw"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000604
+    m_Localized: "Create a light and a heavy blade dealing 1 and 2 damage."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000605
+    m_Localized: "Advance"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000606
+    m_Localized: "Sequence Advancement"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000607
+    m_Localized: "Choose one new ability and keep your previous abilities."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000608
+    m_Localized: "Digestion complete. Progress is locked."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000609
+    m_Localized: "Click the potion to advance"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000610
+    m_Localized: "Advance   \u00b7   {0} gold"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000611
+    m_Localized: "Not enough gold   {0}/{1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000612
+    m_Localized: "Spirit cap  {0} \u2192 {1}   \u00b7   No refill   \u00b7   New digestion  0/{2}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000613
+    m_Localized: "On advancement"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000614
+    m_Localized: "On board \u00b7 {0} \u00b7 Once per turn"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000615
+    m_Localized: "Readings do not affect digestion."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000616
+    m_Localized: "Once per turn while on board. Does not use an attack. With one hand slot, only the light blade fits."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000617
+    m_Localized: "Finish digesting this sequence first"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000618
+    m_Localized: "Advanced"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000619
+    m_Localized: "Learned"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000700
+    m_Localized: "Adult Hornacis Gray Goat"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000701
+    m_Localized: "Intact Human-Faced Rose"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000702
+    m_Localized: "Adult Hornacis Gray Goat Horn Crystal"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000703
+    m_Localized: "Relocates in {0} owner turns"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000704
+    m_Localized: "Advancing \u00b7 {0} turns left"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000705
+    m_Localized: "Hero asleep. Other units and cards remain available."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000706
+    m_Localized: "Gather \u00b7 {0} gold"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000707
+    m_Localized: "Materials  {0}/2"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000708
+    m_Localized: "{0} Potion"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000709
+    m_Localized: "Collected"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000710
+    m_Localized: "1 crystal"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000711
+    m_Localized: "Seek materials \u00b7 {0} gold"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000712
+    m_Localized: "Return"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000713
+    m_Localized: "Keep your abilities and learn one more. Your hero sleeps for {0} of your turns. Other units and cards stay available."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000714
+    m_Localized: "Begin advancement \u00b7 Free"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000715
+    m_Localized: "Missing potion ingredients"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000716
+    m_Localized: "Already gathering ingredients"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000717
+    m_Localized: "Need two empty central tiles"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000718
+    m_Localized: "Hero is advancing and cannot act"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000719
+    m_Localized: "Sought Clown ingredients"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000720
+    m_Localized: "Collected horn crystal"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000721
+    m_Localized: "Collected Human-Faced Rose"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000722
+    m_Localized: "Goat respawned"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000723
+    m_Localized: "Rose relocated"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000724
+    m_Localized: "Started advancement"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000725
+    m_Localized: "1 flower"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000900
+    m_Localized: "Dream Divination"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000901
+    m_Localized: "Sleep before acting. Predict the next enemy card type. Wake next turn."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000902
+    m_Localized: "Counter that card."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000903
+    m_Localized: "Counter your next card of the predicted type."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000904
+    m_Localized: "Danger Sense"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000905
+    m_Localized: "{0}% chance to evade damage or a debuff before Shield. One roll covers both."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000906
+    m_Localized: "Counter"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000907
+    m_Localized: "Pay the cost and remove the card without resolving it."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000908
+    m_Localized: "{0}  \u00b7  Divination"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000909
+    m_Localized: "Seer    \u00b7    Choose one ability to keep through advancement"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000910
+    m_Localized: "Confirm"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000911
+    m_Localized: "Choose an ability"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000912
+    m_Localized: "Selected  \u00b7  {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000913
+    m_Localized: "Predict their next card"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000914
+    m_Localized: "Dream Divination   \u00b7   {0}   \u00b7   Choose to fall asleep"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000915
+    m_Localized: "Unit"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000916
+    m_Localized: "Spell"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000917
+    m_Localized: "Cooldown starts on waking  \u00b7  {0} turns"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000918
+    m_Localized: "Asleep until your next turn"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000919
+    m_Localized: "Success +{0}. Misses never reduce progress."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000920
+    m_Localized: "Prediction  \u00b7  {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000921
+    m_Localized: "Awaiting the next card"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000922
+    m_Localized: "Counter  \u00b7  {0} \u00d7{1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000923
+    m_Localized: "Use before acting, on or off the board"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000924
+    m_Localized: "Passive  \u00b7  {0}-turn cooldown on evasion"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000925
+    m_Localized: "Passive  \u00b7  Ready"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000926
+    m_Localized: "Prediction correct  \u00b7  {0} countered"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000927
+    m_Localized: "Miss  \u00b7  Next {0} will be countered"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000928
+    m_Localized: "Waiting for the opponent\u2019s next card"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000929
+    m_Localized: "Fell asleep"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000930
+    m_Localized: "Prediction correct"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000931
+    m_Localized: "Prediction missed"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000932
+    m_Localized: "Countered and removed"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000933
+    m_Localized: "Danger Sense \u00b7 Evaded"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000934
+    m_Localized: "Next card of this type will be countered"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001000
+    m_Localized: "Vigil"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001001
+    m_Localized: "Blocks basic attacks on allies in the two cells beside it and the three behind it. Vigil units cannot protect each other."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001002
+    m_Localized: "Vigil blocks this basic attack"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001003
+    m_Localized: "Vigil from {0} #{1} blocks basic attacks"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001004
+    m_Localized: "Vigil protects {0}/{1} entrances"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001100
+    m_Localized: "Resonance"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001101
+    m_Localized: "Resonance accumulates. Each activation spends the indicated number of points."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001102
+    m_Localized: "Resonance"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001103
+    m_Localized: "Not enough Resonance"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001200
+    m_Localized: "Mistwalker"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001201
+    m_Localized: "Melee \u00b7 Either front row"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001202
+    m_Localized: "Veil of Secrecy"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001203
+    m_Localized: "Give an ally Stealth for 1 turn."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001204
+    m_Localized: "Infiltrate"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001205
+    m_Localized: "Deploy on either side and retain control. Melee uses the front row, ranged the back."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001206
+    m_Localized: "Stealth"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001207
+    m_Localized: "Enemies cannot target this unit. Area effects apply. Attacking, casting or using an ability ends Stealth."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001208
+    m_Localized: "Cannot target an enemy in Stealth"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001209
+    m_Localized: "Stealth \u00b7 Turns left  {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001210
+    m_Localized: "Stealth \u00b7 Permanent"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001211
+    m_Localized: "Gained Stealth"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001212
+    m_Localized: "Revealed"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001213
+    m_Localized: "All enemies"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001216
+    m_Localized: "Vigil is inactive during Stealth."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001300
+    m_Localized: "Fireball"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001301
+    m_Localized: "Ignite a tile and its eight neighbors. At the start of each player\u2019s next 2 turns, their units in the fire take 2 damage. Fires expire separately. Only the highest damage applies where they overlap."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001302
+    m_Localized: "Ignited"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001303
+    m_Localized: "Board tile"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001304
+    m_Localized: "Drop on any battlefield tile."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001305
+    m_Localized: "Release to ignite the highlighted area."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001306
+    m_Localized: "{0} tiles \u00b7 {1} damage \u00d7 {2} for each side"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001307
+    m_Localized: "{0} \u00b7 {1} damage at turn start \u00b7 {2} left"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001400
+    m_Localized: "Fate Reader"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001401
+    m_Localized: "Fool Pathway \u00b7 Seer\nRanged \u00b7 Back row"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001402
+    m_Localized: "Club Receptionist"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001403
+    m_Localized: "Fool Pathway \u00b7 Seer\nRanged \u00b7 Back row"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001404
+    m_Localized: "Occult Enthusiast"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001405
+    m_Localized: "Fool Pathway \u00b7 Seer\nRanged \u00b7 Back row"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001406
+    m_Localized: "Temporary gold"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001407
+    m_Localized: "Can exceed the cap. Spent first. Expires at the end of your turn. Gold earned on the opponent\u2019s turn is granted on your next turn."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001408
+    m_Localized: "Temporary gold next turn"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001409
+    m_Localized: "Includes temporary gold"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001410
+    m_Localized: "Gained temporary gold"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001411
+    m_Localized: "Opponent cast Dream Divination"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001412
+    m_Localized: "Your next card may be countered"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001500
+    m_Localized: "Dowsing"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001501
+    m_Localized: "Discover a card from your deck and put it on top.\nRevelation \u00b7 Draw it."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001502
+    m_Localized: "Dream Interpreter"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001503
+    m_Localized: "Fool Pathway \u00b7 Seer\nRanged \u00b7 Back row"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001504
+    m_Localized: "Interpret Dreams"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001505
+    m_Localized: "While in play, prevent penalties for failed allied divinations and reset the miss streak. Costs and cooldowns still apply."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001506
+    m_Localized: "Pound Divination"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001507
+    m_Localized: "Guess if enemy gold will be odd or even at the end of their next turn. Zero is even. Resolve at your next turn start.\nHit \u00b7 Deal your hero\u2019s Attack to an enemy of your choice. Your hero gains that much Armor and 1 Digestion.\nMiss \u00b7 Lose 1 gold.\nRevelation \u00b7 Draw 1 on a hit or avoid the penalty on a miss."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001508
+    m_Localized: "Citrine Pendant"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001509
+    m_Localized: "Gain 1 Revelation point."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001510
+    m_Localized: "Revelation"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001511
+    m_Localized: "Spend 1 Revelation point before use for an extra effect. Hold up to 3 points."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001512
+    m_Localized: "Discover"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001513
+    m_Localized: "Choose one of the cards shown at random. If fewer remain, see all remaining cards."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001514
+    m_Localized: "Not enough Revelation points"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001515
+    m_Localized: "Gained Revelation"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001516
+    m_Localized: "Gold prediction correct"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001517
+    m_Localized: "Gold prediction missed"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001518
+    m_Localized: "Divination penalty prevented"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001550
+    m_Localized: "Revelation"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001551
+    m_Localized: "Spend 1 Revelation point?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001552
+    m_Localized: "Predict the gold left at the end of your opponent\u2019s next turn. Temporary gold counts. Zero is even."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001553
+    m_Localized: "Odd"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001554
+    m_Localized: "Even"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001555
+    m_Localized: "No Revelation available. The normal effect will apply."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001556
+    m_Localized: "Cast normally"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001557
+    m_Localized: "Use Revelation   \u22121"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001558
+    m_Localized: "If your first guess is wrong, choose again from the other two cards."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001559
+    m_Localized: "Keep the order of your deck even if you guess wrong."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001560
+    m_Localized: "Immediately draw the card you put on top."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001561
+    m_Localized: "Draw 1 extra card if correct. Lose no gold if wrong."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001562
+    m_Localized: "Choose an enemy to take {0} damage."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001563
+    m_Localized: "Timeout favors the enemy hero"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001564
+    m_Localized: "Lost 1 gold"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001565
+    m_Localized: "No gold lost"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001566
+    m_Localized: "Choose a card to put on top of your deck."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001567
+    m_Localized: "Revelation active \u00b7 Choose a card to put on top and draw immediately."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001568
+    m_Localized: "All other cards keep their order"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001569
+    m_Localized: "Your first guess missed. Revelation gives you another chance."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001570
+    m_Localized: "Choose one of the two remaining cards"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001571
+    m_Localized: "Dream Interpreter prevented the penalty and cleared the losing streak."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001572
+    m_Localized: "Revelation preserved your deck order."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001573
+    m_Localized: "Gold Divination   Hits {0} \u00b7 Misses {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001574
+    m_Localized: "Cast"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001575
+    m_Localized: "Correct"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001576
+    m_Localized: "Missed"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001577
+    m_Localized: "Cast Gold Divination"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001578
+    m_Localized: "Revelation used"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001579
+    m_Localized: "No Revelation"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001580
+    m_Localized: "Divination cast"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001581
+    m_Localized: "Correct"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001582
+    m_Localized: "Missed"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001583
+    m_Localized: "Enemy cast {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001584
+    m_Localized: "Awaiting enemy choice"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001585
+    m_Localized: "Gold parity at turn end"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001586
+    m_Localized: "{1}/{0} enhanced"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001587
+    m_Localized: "Protected by Dream Interpreter"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001588
+    m_Localized: "Countered {1}\u2019s {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001589
+    m_Localized: "{1}\u2019s next {0} will be countered"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001590
+    m_Localized: "Armor +{0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001591
+    m_Localized: "Draw 1"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001592
+    m_Localized: "Deck order preserved"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001593
+    m_Localized: "Deck shuffled"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001594
+    m_Localized: "No card sealed"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001595
+    m_Localized: "Digestion unchanged"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001596
+    m_Localized: "Your side"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001597
+    m_Localized: "Enemy"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001598
+    m_Localized: "You"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001599
+    m_Localized: "Foe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001600
+    m_Localized: "Your turn"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001601
+    m_Localized: "Enemy turn"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001602
+    m_Localized: "You go first"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001603
+    m_Localized: "Enemy goes first"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001604
+    m_Localized: "First player"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001605
+    m_Localized: "Second player"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001606
+    m_Localized: "Second player picks first"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001607
+    m_Localized: "{0} conceded or left the match"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001608
+    m_Localized: "Granted {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001609
+    m_Localized: "Removed {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001610
+    m_Localized: "Waiting for your opponent\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001700
+    m_Localized: "Danger Divination"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001701
+    m_Localized: "Predict which ally will take damage first on the enemy turn.\nHit \u00b7 Prevent that damage. The ally gains 4 Armor. Gain 1 Digestion.\nMiss \u00b7 The attacker gains 1 temporary Movement. If none, the enemy hero gains it instead. If no ally takes damage, the enemy hero gains it on their next turn.\nRevelation \u00b7 Pick another ally. Either counts as a hit."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001650
+    m_Localized: "Choose another ally. Either ally counts as a hit.\nYou still spend 1 point if no other ally is available."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001651
+    m_Localized: "Revealed \u00b7 Choose another ally"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001652
+    m_Localized: "Cast Danger Divination"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001653
+    m_Localized: "Danger prediction correct"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001654
+    m_Localized: "Danger prediction missed"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001655
+    m_Localized: "First hit may be blocked"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001656
+    m_Localized: "{0} prevented damage \u00b7 Armor +{1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001657
+    m_Localized: "{0} gains +{1} temporary Movement this turn"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001658
+    m_Localized: "No damage \u00b7 {0} gains +{1} temporary Movement next turn"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001659
+    m_Localized: "Temporary Movement"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001660
+    m_Localized: "Move extra spaces this turn. If you already moved, move once more using only temporary Movement. Expires at turn end."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001661
+    m_Localized: "Temporary movement +{0} this turn"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002000
+    m_Localized: "Dress Rehearsal"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002001
+    m_Localized: "Give your hero 2 armor. Reduce the remaining cooldown of Danger Sense by 1 turn."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002002
+    m_Localized: "Stunt Double"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002003
+    m_Localized: "When your hero completely blocks or evades enemy damage, this unit gains +1/+1."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002004
+    m_Localized: "On a Knife Edge"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002005
+    m_Localized: "Your next Danger Sense check before your next turn is guaranteed to succeed. Requires Danger Sense to be ready."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002006
+    m_Localized: "Honed Card"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002007
+    m_Localized: "Deal 1 damage to an enemy. If you score a Precise Kill, draw a card."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002008
+    m_Localized: "Blade Assistant"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002009
+    m_Localized: "Deal 2 damage to an enemy character."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002010
+    m_Localized: "Grand Finale"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002011
+    m_Localized: "Deal 3 damage to an enemy. If you score a Precise Kill, you may repeat on a new target, up to twice more."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002012
+    m_Localized: "Tumble"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002013
+    m_Localized: "Give an ally 2 temporary movement."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002014
+    m_Localized: "Tightrope Dancer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002015
+    m_Localized: "Gain 1 attack this turn per step moved voluntarily, up to 3."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002016
+    m_Localized: "Behind the Curtain"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002017
+    m_Localized: "Give an ally that moved after attacking this turn Stealth for 1 turn. Draw a card."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002018
+    m_Localized: "Endless Encore"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002019
+    m_Localized: "Deal damage to an enemy, starting at 1. If you score a Precise Kill, return this card to hand and permanently add 1 damage to all your copies of Endless Encore this match."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002020
+    m_Localized: "Card Blade \u00b7 Light"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002021
+    m_Localized: "Fleeting. Deal 1 damage from your hero along a clear line within 4 spaces."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002022
+    m_Localized: "Card Blade \u00b7 Heavy"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002023
+    m_Localized: "Fleeting. Deal 2 damage from your hero along a clear line within 4 spaces."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002028
+    m_Localized: "Activate"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002029
+    m_Localized: "Passive"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002030
+    m_Localized: "Danger Sense \u00b7 Next check guaranteed"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002031
+    m_Localized: "Current damage {0}  \u00b7  Bonus +{1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002032
+    m_Localized: "Choose an enemy to deal {0} damage."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002033
+    m_Localized: "Right-click or Esc to stop"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002034
+    m_Localized: "Your hand is full"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002035
+    m_Localized: "Requires ready, unprimed Danger Sense"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002036
+    m_Localized: "Act completed"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002037
+    m_Localized: "Vanished"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002038
+    m_Localized: "Blades created"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002039
+    m_Localized: "Returned and strengthened"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002040
+    m_Localized: "Narrow Escape"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002041
+    m_Localized: "Right on Target"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002042
+    m_Localized: "Blade Dance"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002043
+    m_Localized: "Each act once per turn"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002044
+    m_Localized: "Acting rules"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002045
+    m_Localized: "Narrow Escape +1 \u00b7 Lose no health to an enemy attack or counter.\nRight on Target +1 \u00b7 Score a Precise Kill.\nBlade Dance +2 \u00b7 Move from safety next to at least two enemies, attack, then move clear of all enemies with the same character."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002046
+    m_Localized: "Precise Kill"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002047
+    m_Localized: "Deal exactly enough damage to defeat an enemy, including armor. Ingredients do not count."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002048
+    m_Localized: "Fleeting"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002049
+    m_Localized: "At the end of your turn, remove this card from the match if it is still in hand."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002050
+    m_Localized: "Card Blade"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002051
+    m_Localized: "This card benefits from Card Blade effects."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002052
+    m_Localized: "Token"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002053
+    m_Localized: "Created during play. Cannot be put in a deck."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003000
+    m_Localized: "Temporary Attack"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003001
+    m_Localized: "Increases attack until the end of this turn."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003002
+    m_Localized: "Spend Revelation to enhance eligible cards or abilities."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003003
+    m_Localized: "Fire damages each side's units at the start of their owner's turn. Overlapping fires count down independently. Only the highest damage applies."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003004
+    m_Localized: "Triggers at the start of your turn."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003010
+    m_Localized: "CARD ARCHIVE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003011
+    m_Localized: "Right-click or click outside to return"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003012
+    m_Localized: "KEYWORDS"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003013
+    m_Localized: "No additional keywords"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003014
+    m_Localized: "Unit"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003015
+    m_Localized: "Spell"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003016
+    m_Localized: "Ingredient"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003017
+    m_Localized: "Divination"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003018
+    m_Localized: "Burning ground"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003019
+    m_Localized: "Burns a {0} \u00d7 {0} area for {1} turns per side. Each burn deals {2} damage."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003020
+    m_Localized: "Cast by your hero on the board. Range {0}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003021
+    m_Localized: "Choose a caster. Range {0}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003022
+    m_Localized: "Fire"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003023
+    m_Localized: "Human"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003024
+    m_Localized: "Beast"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003025
+    m_Localized: "Plant"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003026
+    m_Localized: "Undead"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003027
+    m_Localized: "Spirit"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003028
+    m_Localized: "Wraith"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003029
+    m_Localized: "Construct"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003030
+    m_Localized: "Melee \u00b7 Front row"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003031
+    m_Localized: "Ranged \u00b7 Back row"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003032
+    m_Localized: "Ready"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003033
+    m_Localized: "{0}-turn cooldown on evasion"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003034
+    m_Localized: "Gain {0} Resonance."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003035
+    m_Localized: "If your side scores a Precise Kill, this unit gains {0} Resonance."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003036
+    m_Localized: "Enemy character"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003037
+    m_Localized: "Choose an enemy character"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003038
+    m_Localized: "{0} ({2} {1})"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003102
+    m_Localized: "Error Pathway"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003103
+    m_Localized: "Door Pathway"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003104
+    m_Localized: "Visionary Pathway"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003105
+    m_Localized: "Sun Pathway"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003106
+    m_Localized: "Tyrant Pathway"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003107
+    m_Localized: "White Tower Pathway"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003108
+    m_Localized: "Hanged Man Pathway"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003109
+    m_Localized: "Darkness Pathway"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003110
+    m_Localized: "Death Pathway"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003111
+    m_Localized: "Twilight Giant Pathway"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003112
+    m_Localized: "Red Priest Pathway"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003113
+    m_Localized: "Demoness Pathway"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003114
+    m_Localized: "Mother Pathway"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003115
+    m_Localized: "Moon Pathway"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003116
+    m_Localized: "Hermit Pathway"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003117
+    m_Localized: "Paragon Pathway"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003118
+    m_Localized: "Wheel of Fortune Pathway"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003119
+    m_Localized: "Black Emperor Pathway"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003120
+    m_Localized: "Justiciar Pathway"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003121
+    m_Localized: "Abyss Pathway"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003122
+    m_Localized: "Chained Pathway"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003123
+    m_Localized: "Generated card keywords"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003131
+    m_Localized: "Lord of Mysteries"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003132
+    m_Localized: "God Almighty"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003133
+    m_Localized: "Eternal Darkness"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003134
+    m_Localized: "Calamity of Destruction"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003135
+    m_Localized: "Goddess of Origin"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003136
+    m_Localized: "Demon of Knowledge"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003137
+    m_Localized: "Key of Light"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003138
+    m_Localized: "The Anarchy"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003139
+    m_Localized: "Father of Devils"
     m_Metadata:
       m_Items: []
   references:

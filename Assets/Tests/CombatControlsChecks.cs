@@ -54,6 +54,12 @@ public partial class CombatPlayChecks
                 foreach (var step in Tap(Key.S, Key.A))
                     yield return step;
                 Require(PathIs() && game.ExecutionId == before, $"{side} opposite diagonal undoes the first step");
+                foreach (var step in Tap(Key.Space))
+                    yield return step;
+                Require(SelectionCleared() && game.ExecutionId == before && scout.MovesLeft == 1,
+                    $"{side} confirming an empty path deselects without moving");
+                foreach (var step in Click(CellPoint(source)))
+                    yield return step;
                 foreach (var step in Tap(Key.W))
                     yield return step;
                 Require(PathIs(forward), $"{side} W points up from the current camera");
@@ -87,12 +93,12 @@ public partial class CombatPlayChecks
                 yield return null;
                 yield return frame;
                 Require(PathIs(forward, diagonal) && game.ExecutionId == before && game.Board.At(source) == scout &&
-                    scout.MovesLeft == 1 && scout.AttacksLeft == 2, $"{side} keyboard preview stays free under a stationary pointer");
+                    scout.MovesLeft == 1 && scout.AttacksLeft == 1, $"{side} keyboard preview stays free under a stationary pointer");
                 Screenshot(id == 1 ? "KeyboardPath" : "KeyboardPathP1");
                 foreach (var step in Tap(Key.Space))
                     yield return step;
                 Require(game.ExecutionId == before + 1 && game.Board.At(diagonal) == scout && game.Board.At(source) == null &&
-                    scout.MovesLeft == 0 && scout.AttacksLeft == 2 && PathIs() && manager.Journal.Count == 0,
+                    scout.MovesLeft == 0 && scout.AttacksLeft == 1 && PathIs() && SelectionCleared() && manager.Journal.Count == 0,
                     $"{side} Space commits the keyboard path as one movement without a journal entry");
                 foreach (var step in Tap(Key.Space))
                     yield return step;

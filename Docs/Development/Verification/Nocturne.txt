@@ -1,0 +1,33 @@
+2026-12-14 · Unity 6000.6.0f1 · Nocturne
+通过 117/117，失败 0
+CombatSceneChecks PASS · 5 个场景 · 2 位英雄，2 副牌，7 种卡，6 张语言表。
+CombatSessionChecks PASS 6 starts x 2 sessions; 12 map switches, 12 UI reloads, 12 edit state restores
+macOS 1440x900 · 1259 assertions (includes repeat checks) · CombatPlayChecks PASS · exit 0
+macOS 1280x720 · 1259 assertions (includes repeat checks) · CombatPlayChecks PASS · exit 0
+Ad hoc signed macOS build verified with codesign. No Windows runtime test.
+
+PASS active map owns both particle systems and supplies artwork to every tile
+PASS all 49 projected card centers and 196 corners align with the tiles, including both slanted wings
+PASS hero and hand cards resolve to the configured artwork on the current map
+PASS map artwork switches without drawing cards, replacing heroes or populating the empty battlefield
+PASS textured ground covers all four viewport corners
+PASS world-space attack and health stay visible, armor icon and number appear only above zero
+
+36ee6cdf8e8dacff95da875777a348c702d032181424c830f8fed21c165d3ddd  Docs/Development/Art/NocturneCast.png
+b040e8a3ae32a82d849d0603afe296d658b8c15ff63b7b8d882e12d8423367cd  Assets/Art/Cards/NocturneChibi.png
+31823aa86f200e49977c148b779c5253ad70eabd06ba680439be73854a1887d9  Assets/Art/Maps/NocturneCourt.png
+57102831dd4c1d76103ea1e917368b57542d2a440714f555061730998178a325  Assets/Art/Maps/TideCourt.png
+
+Win64 Playtest Succeeded StandaloneWindows64 ForceOptimizeScriptCompilation, Il2CPP, CompressTextures, StripDebugSymbols, ShaderLivelinkSupport, CompressWithLz4HC 126150448 bytes, 0 errors, 0 warnings
+Windows x64 PE verified Mysterious_Cards.exe
+Release game assembly contains the current combat controls and omits the automated player tests.
+UnityFS 6000.6.0f1 430 blocks decoded; 19 entries
+Art asset in UnityFS NocturneCourt
+Art asset in UnityFS TideCourt
+Art asset in UnityFS NocturneChibi
+Both localization bundles present.
+scene entries ['Boot', 'Persistent', 'UI', 'Combat', 'CombatTest'] [98728, 98756, 98792, 98820, 98852]
+Files 195 Uncompressed bytes 125924844
+ZIP decompressed and compared byte for byte.
+Builds/MysteriousCards-Win64-Nocturne.zip 61212941 bytes
+sha256 243a549bb3dba6bfee703fb275511e891fcb94ea27be736e87ec702062eee1d8

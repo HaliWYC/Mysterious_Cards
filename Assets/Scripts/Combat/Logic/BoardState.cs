@@ -24,6 +24,19 @@ namespace Mysterious_Cards.Combat
             return ownerId == 0 ? row : Rows - 1 - row;
         }
 
+        // 渗透仅增加对面同类型的部署排。归属、费用、容量和之后的回合都跟随出牌方。
+        public static bool IsDeploymentRow(int ownerId, UnitDefinition unit, int row) =>
+            row == DeploymentRow(ownerId, unit.ActionType) ||
+            unit.CanInfiltrate && row == DeploymentRow(1 - ownerId, unit.ActionType);
+
+        internal static IEnumerable<int> DeploymentCells(int ownerId, UnitDefinition unit)
+        {
+            for (int row = 0; row < Rows; row++)
+                if (IsDeploymentRow(ownerId, unit, row))
+                    for (int col = 0; col < Columns; col++)
+                        yield return Index(row, col);
+        }
+
         public static int Index(int row, int column)
         {
             if (row < 0 || row >= Rows || column < 0 || column >= Columns)
@@ -33,6 +46,18 @@ namespace Mysterious_Cards.Combat
         }
 
         public static bool Contains(int cell) => cell >= 0 && cell < Size;
+
+        // 方形范围按行列裁切，预览和结算都不包含场外入口。
+        public static IEnumerable<int> Area(int center, int radius)
+        {
+            if (!Contains(center) || radius < 0)
+                yield break;
+            int row = center / Columns, column = center % Columns;
+            radius = Math.Min(radius, Math.Max(Rows, Columns) - 1);
+            for (int r = Math.Max(0, row - radius); r <= Math.Min(Rows - 1, row + radius); r++)
+                for (int c = Math.Max(0, column - radius); c <= Math.Min(Columns - 1, column + radius); c++)
+                    yield return Index(r, c);
+        }
         public static bool IsTarget(int cell) => cell >= 0 && cell < TargetCount;
         public static bool IsReserve(int cell) => cell >= Size && cell < TargetCount;
         public static int ReserveOwner(int cell) => IsReserve(cell) ? (cell - Size) / Columns : -1;
@@ -46,6 +71,37 @@ namespace Mysterious_Cards.Combat
         public UnitState At(int cell) => Contains(cell) ? cells[cell] : null;
         public UnitState TargetAt(int cell) => IsReserve(cell) ? reserves[ReserveOwner(cell)] : At(cell);
         public int Position(UnitState unit) => unit == null ? -1 : Array.IndexOf(cells, unit);
+
+        // 守望只保护同排左右和身后三格。朝向由守望者的阵营决定，场外英雄逐列判定。
+        // 相邻的守望者不会互相保护。晋升材料只归采集方所有，不算友军。
+        public bool Protects(int from, int cell)
+        {
+            var guard = At(from);
+            var target = TargetAt(cell);
+            if (guard is not { TauntActive: true } || target is not { IsIngredient: false, TauntActive: false } ||
+                guard.OwnerId != target.OwnerId || Distance(from, cell) != 1)
+                return false;
+
+            int rowOffset = TargetRow(cell) - TargetRow(from);
+            return rowOffset == 0 || rowOffset == (guard.OwnerId == 0 ? -1 : 1);
+        }
+
+        public int TauntProtector(int cell)
+        {
+            var target = TargetAt(cell);
+            if (target == null || target.IsIngredient || target.TauntActive)
+                return -1;
+
+            int row = TargetRow(cell), col = cell % Columns;
+            for (int r = row - 1; r <= row + 1; r++)
+            for (int c = col - 1; c <= col + 1; c++)
+            {
+                int index = Index(r, c);
+                if (Protects(index, cell))
+                    return index;
+            }
+            return -1;
+        }
 
         internal void SetReserve(int ownerId, UnitState hero)
         {
@@ -107,7 +163,7 @@ namespace Mysterious_Cards.Combat
         {
             var actor = At(from);
             var enemy = TargetAt(target);
-            if (actor == null || enemy == null || actor.OwnerId == enemy.OwnerId || Distance(from, target) <= 1)
+            if (actor == null || enemy == null || !enemy.IsAttackTargetFor(actor.OwnerId) || Distance(from, target) <= 1)
                 return Array.Empty<int>();
 
             return Search(from, target, true, cellCost);
@@ -247,7 +303,7 @@ namespace Mysterious_Cards.Combat
             {
                 int cell = Index(from / Columns + i * Math.Sign(dr), from % Columns + i * Math.Sign(dc));
                 var unit = At(cell);
-                if (unit != null && unit.OwnerId != source.OwnerId)
+                if (unit != null && unit.BlocksRayFor(source.OwnerId))
                 {
                     blocker = cell;
                     return FailureReason.Blocked;

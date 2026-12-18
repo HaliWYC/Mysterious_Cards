@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework Condition="'$(ServerFramework)' != ''">$(ServerFramework)</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <EnableDefaultContentItems>false</EnableDefaultContentItems>
+    <DefaultItemExcludes>$(DefaultItemExcludes);Tests/**;.dotnet/**</DefaultItemExcludes>
+    <Scripts>../Assets/Scripts</Scripts>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="game.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Compile the exact same rule sources as Tests/run.sh and the Unity client. -->
+    <Compile Include="$(Scripts)/Utilities/Enums.cs;$(Scripts)/Cards/Data/CardDefinition.cs;$(Scripts)/Cards/Data/UnitDefinition.cs" />
+    <Compile Include="$(Scripts)/Cards/Logic/*.cs;$(Scripts)/Combat/Logic/*.cs" />
+    <Compile Include="$(Scripts)/Ability/AbilityDefinition.cs;$(Scripts)/Effects/EffectDefinition.cs" />
+    <Compile Include="$(Scripts)/Network/*.cs" />
+  </ItemGroup>
+</Project>

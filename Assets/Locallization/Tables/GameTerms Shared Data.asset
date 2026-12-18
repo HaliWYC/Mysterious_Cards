@@ -947,6 +947,1622 @@ MonoBehaviour:
     m_Key: test.undoPath
     m_Metadata:
       m_Items: []
+  - m_Id: 1800000000499
+    m_Key: test.quit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000500
+    m_Key: test.mend
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000501
+    m_Key: test.mend.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000502
+    m_Key: test.insight
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000503
+    m_Key: test.insight.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000504
+    m_Key: test.veil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000505
+    m_Key: test.veil.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000506
+    m_Key: test.owner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000507
+    m_Key: test.shieldStatus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000508
+    m_Key: log.Shield
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000509
+    m_Key: log.ShieldBroken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000513
+    m_Key: test.seer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000514
+    m_Key: pathway.Fool
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000515
+    m_Key: test.pendulum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000516
+    m_Key: test.scryHint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000517
+    m_Key: test.scryHandHint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000518
+    m_Key: test.scryOrder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000519
+    m_Key: test.scryOpen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000520
+    m_Key: fail.ScryUsed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000521
+    m_Key: fail.EmptyDeck
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000522
+    m_Key: test.scrySeal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000523
+    m_Key: test.scryHandHit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000524
+    m_Key: test.scrySkip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000525
+    m_Key: test.scryLock
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000526
+    m_Key: test.scryShuffled
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000540
+    m_Key: test.readHand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000541
+    m_Key: test.scryRight
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000542
+    m_Key: test.scryWrong
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000543
+    m_Key: test.digestion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000544
+    m_Key: test.scryMiss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000545
+    m_Key: test.scryResult
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000546
+    m_Key: test.scryUndo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000547
+    m_Key: test.scryConfirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000548
+    m_Key: test.scryContinue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000549
+    m_Key: test.scryPickHint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000550
+    m_Key: test.scryCopyHint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000551
+    m_Key: test.scryCooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000552
+    m_Key: test.scryRates
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000553
+    m_Key: test.scryHandGoal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000554
+    m_Key: test.scrySpent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000555
+    m_Key: fail.ScryCooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000556
+    m_Key: fail.NoHandChoices
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000557
+    m_Key: fail.Sealed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000558
+    m_Key: test.scryStep
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000559
+    m_Key: test.scryFront
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000560
+    m_Key: test.scryProgress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000561
+    m_Key: test.scryChain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000562
+    m_Key: test.scryOnce
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000563
+    m_Key: test.scryNoChange
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000564
+    m_Key: test.scryDeckGoal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000580
+    m_Key: test.readHand.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000581
+    m_Key: test.readHand.success
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000582
+    m_Key: test.readHand.failure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000583
+    m_Key: test.pendulum.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000584
+    m_Key: test.pendulum.success
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000585
+    m_Key: test.pendulum.failure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000586
+    m_Key: keyword.Seal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000587
+    m_Key: keyword.Seal.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000588
+    m_Key: keyword.Shield
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000589
+    m_Key: keyword.Shield.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000590
+    m_Key: keyword.Cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000591
+    m_Key: keyword.Cooldown.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000592
+    m_Key: test.correct
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000593
+    m_Key: test.incorrect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000594
+    m_Key: test.repeatMiss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000595
+    m_Key: test.scryTurns
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000596
+    m_Key: test.digestionProgress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000597
+    m_Key: test.scryProgressRule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000598
+    m_Key: test.cooldownPair
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000600
+    m_Key: test.clown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000601
+    m_Key: test.agile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000602
+    m_Key: test.agile.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000603
+    m_Key: test.cardThrow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000604
+    m_Key: test.cardThrow.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000605
+    m_Key: test.advance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000606
+    m_Key: test.advanceTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000607
+    m_Key: test.advanceChoose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000608
+    m_Key: test.advanceLocked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000609
+    m_Key: test.advanceReady
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000610
+    m_Key: test.advanceCost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000611
+    m_Key: test.advanceShort
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000612
+    m_Key: test.advanceInfo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000613
+    m_Key: test.advancePassive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000614
+    m_Key: test.advanceActive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000615
+    m_Key: test.scryIndependent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000616
+    m_Key: test.throwRules
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000617
+    m_Key: fail.NotDigested
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000618
+    m_Key: log.Advanced
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000619
+    m_Key: test.advanceLearned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000700
+    m_Key: test.hornacisGoat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000701
+    m_Key: test.humanFaceRose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000702
+    m_Key: test.hornCrystal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000703
+    m_Key: test.materialRefresh
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000704
+    m_Key: test.advancingTurns
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000705
+    m_Key: test.restHero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000706
+    m_Key: test.seekPrice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000707
+    m_Key: test.collectedCount
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000708
+    m_Key: test.potionFormula
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000709
+    m_Key: test.acquired
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000710
+    m_Key: test.needCrystal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000711
+    m_Key: test.seekConfirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000712
+    m_Key: test.backToBattle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000713
+    m_Key: test.promotionHint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000714
+    m_Key: test.beginPromotion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000715
+    m_Key: fail.MissingMaterials
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000716
+    m_Key: fail.MaterialsStarted
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000717
+    m_Key: fail.NoMaterialSpace
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000718
+    m_Key: fail.Advancing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000719
+    m_Key: log.MaterialsSought
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000720
+    m_Key: log.CrystalCollected
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000721
+    m_Key: log.RoseCollected
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000722
+    m_Key: log.GoatRefreshed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000723
+    m_Key: log.RoseRefreshed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000724
+    m_Key: log.AdvancementStarted
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000725
+    m_Key: test.needFlower
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000900
+    m_Key: test.dream
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000901
+    m_Key: test.dream.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000902
+    m_Key: test.dream.success
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000903
+    m_Key: test.dream.failure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000904
+    m_Key: test.crisisSense
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000905
+    m_Key: test.crisisSense.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000906
+    m_Key: keyword.Counter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000907
+    m_Key: keyword.Counter.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000908
+    m_Key: test.openSeer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000909
+    m_Key: test.openSeerHint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000910
+    m_Key: test.lockSeer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000911
+    m_Key: test.seerPick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000912
+    m_Key: test.seerChosen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000913
+    m_Key: test.predictTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000914
+    m_Key: test.predictSubtitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000915
+    m_Key: test.predictUnit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000916
+    m_Key: test.predictEvent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000917
+    m_Key: test.dreamDelay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000918
+    m_Key: test.dreamSleep
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000919
+    m_Key: test.dreamProgress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000920
+    m_Key: test.forecast
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000921
+    m_Key: test.waitForecast
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000922
+    m_Key: test.backlash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000923
+    m_Key: test.dreamActive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000924
+    m_Key: test.senseCooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000925
+    m_Key: test.senseReady
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000926
+    m_Key: test.dreamHit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000927
+    m_Key: test.dreamMiss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000928
+    m_Key: fail.PredictionPending
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000929
+    m_Key: log.DreamStarted
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000930
+    m_Key: log.DreamCorrect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000931
+    m_Key: log.DreamFailed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000932
+    m_Key: log.Countered
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000933
+    m_Key: log.Evaded
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000934
+    m_Key: test.counterRisk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001000
+    m_Key: keyword.Vigil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001001
+    m_Key: keyword.Vigil.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001002
+    m_Key: fail.Taunted
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001003
+    m_Key: test.tauntProtection
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001004
+    m_Key: test.tauntEntrances
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001100
+    m_Key: keyword.Charge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001101
+    m_Key: keyword.Charge.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001102
+    m_Key: test.resonance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001103
+    m_Key: fail.NotEnoughCharges
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001200
+    m_Key: test.mistwalker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001201
+    m_Key: test.mistwalker.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001202
+    m_Key: test.conceal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001203
+    m_Key: test.conceal.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001204
+    m_Key: keyword.Infiltrate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001205
+    m_Key: keyword.Infiltrate.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001206
+    m_Key: keyword.Stealth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001207
+    m_Key: keyword.Stealth.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001208
+    m_Key: fail.Stealthed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001209
+    m_Key: test.stealthTurns
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001210
+    m_Key: test.stealthPermanent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001211
+    m_Key: log.Stealth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001212
+    m_Key: log.Revealed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001213
+    m_Key: test.allEnemies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001216
+    m_Key: test.tauntSuppressed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001300
+    m_Key: test.fireball
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001301
+    m_Key: test.fireball.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001302
+    m_Key: log.Fire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001303
+    m_Key: test.cellTarget
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001304
+    m_Key: test.dragCell
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001305
+    m_Key: test.dropCell
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001306
+    m_Key: test.fireArea
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001307
+    m_Key: test.fireTurns
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001400
+    m_Key: test.fateReader
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001401
+    m_Key: test.fateReader.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001402
+    m_Key: test.clubReceptionist
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001403
+    m_Key: test.clubReceptionist.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001404
+    m_Key: test.mysticEnthusiast
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001405
+    m_Key: test.mysticEnthusiast.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001406
+    m_Key: keyword.TemporaryGold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001407
+    m_Key: keyword.TemporaryGold.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001408
+    m_Key: test.pendingGold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001409
+    m_Key: test.bonusGold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001410
+    m_Key: log.TemporaryGold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001411
+    m_Key: test.dreamIncoming
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001412
+    m_Key: test.dreamThreat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001500
+    m_Key: test.dowsing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001501
+    m_Key: test.dowsing.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001502
+    m_Key: test.dreamInterpreter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001503
+    m_Key: test.dreamInterpreter.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001504
+    m_Key: test.protectDivination
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001505
+    m_Key: test.dreamInterpreter.protectDivination.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001506
+    m_Key: test.goldDivination
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001507
+    m_Key: test.goldDivination.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001508
+    m_Key: test.citrinePendant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001509
+    m_Key: test.citrinePendant.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001510
+    m_Key: keyword.Revelation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001511
+    m_Key: keyword.Revelation.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001512
+    m_Key: keyword.Discover
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001513
+    m_Key: keyword.Discover.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001514
+    m_Key: fail.NotEnoughRevelation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001515
+    m_Key: log.RevelationGained
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001516
+    m_Key: log.GoldCorrect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001517
+    m_Key: log.GoldFailed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001518
+    m_Key: log.DivinationProtected
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001550
+    m_Key: test.revelation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001551
+    m_Key: test.revealPrompt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001552
+    m_Key: test.goldPrompt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001553
+    m_Key: test.goldOdd
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001554
+    m_Key: test.goldEven
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001555
+    m_Key: test.noRevelation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001556
+    m_Key: test.revealNormal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001557
+    m_Key: test.revealSpend
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001558
+    m_Key: test.revealRetry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001559
+    m_Key: test.revealPreserve
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001560
+    m_Key: test.revealDraw
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001561
+    m_Key: test.revealDivineGold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001562
+    m_Key: test.goldPick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001563
+    m_Key: test.goldPickTimeout
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001564
+    m_Key: test.goldLoss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001565
+    m_Key: test.goldKept
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001566
+    m_Key: test.discoverTop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001567
+    m_Key: test.discoverDraw
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001568
+    m_Key: test.discoverHint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001569
+    m_Key: test.retryHint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001570
+    m_Key: test.retryDetail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001571
+    m_Key: test.protectedReading
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001572
+    m_Key: test.orderKept
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001573
+    m_Key: test.goldSummary
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001574
+    m_Key: log.ScryStarted
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001575
+    m_Key: log.ScryCorrect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001576
+    m_Key: log.ScryFailed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001577
+    m_Key: log.GoldStarted
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001578
+    m_Key: test.revelationUsed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001579
+    m_Key: test.revelationUnused
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001580
+    m_Key: test.readingStarted
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001581
+    m_Key: test.readingSuccess
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001582
+    m_Key: test.readingFailure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001583
+    m_Key: test.readingIncoming
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001584
+    m_Key: test.awaitReading
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001585
+    m_Key: test.goldThreat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001586
+    m_Key: test.forecastCount
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001587
+    m_Key: test.failureProtected
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001588
+    m_Key: test.dreamCounter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001589
+    m_Key: test.dreamPenalty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001590
+    m_Key: test.goldHit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001591
+    m_Key: test.goldHitDraw
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001592
+    m_Key: test.deckUnchanged
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001593
+    m_Key: test.deckShuffled
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001594
+    m_Key: test.noSeal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001595
+    m_Key: test.digestionUnchanged
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001596
+    m_Key: test.ownSide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001597
+    m_Key: test.enemySide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001598
+    m_Key: test.ownTag
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001599
+    m_Key: test.enemyTag
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001600
+    m_Key: test.ownTurn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001601
+    m_Key: test.enemyTurn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001602
+    m_Key: test.ownFirst
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001603
+    m_Key: test.enemyFirst
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001604
+    m_Key: test.firstSeat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001605
+    m_Key: test.secondSeat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001606
+    m_Key: test.pickOrder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001607
+    m_Key: test.conceded
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001608
+    m_Key: log.KeywordGranted
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001609
+    m_Key: log.KeywordRemoved
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001610
+    m_Key: test.readingWait
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001700
+    m_Key: test.dangerOmen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001701
+    m_Key: test.dangerOmen.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001650
+    m_Key: test.revealSecondAlly
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001651
+    m_Key: test.omenPickOther
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001652
+    m_Key: log.HarmStarted
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001653
+    m_Key: log.HarmCorrect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001654
+    m_Key: log.HarmFailed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001655
+    m_Key: test.harmThreat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001656
+    m_Key: test.harmHit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001657
+    m_Key: test.harmMiss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001658
+    m_Key: test.harmExpired
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001659
+    m_Key: keyword.TemporaryMovement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001660
+    m_Key: keyword.TemporaryMovement.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001661
+    m_Key: test.temporaryMovement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002000
+    m_Key: test.dangerRehearsal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002001
+    m_Key: test.dangerRehearsal.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002002
+    m_Key: test.stuntDouble
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002003
+    m_Key: test.stuntDouble.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002004
+    m_Key: test.thinLine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002005
+    m_Key: test.thinLine.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002006
+    m_Key: test.sharpenCard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002007
+    m_Key: test.sharpenCard.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002008
+    m_Key: test.knifeAssistant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002009
+    m_Key: test.knifeAssistant.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002010
+    m_Key: test.finale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002011
+    m_Key: test.finale.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002012
+    m_Key: test.roll
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002013
+    m_Key: test.roll.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002014
+    m_Key: test.tightropeDancer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002015
+    m_Key: test.tightropeDancer.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002016
+    m_Key: test.behindCurtain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002017
+    m_Key: test.behindCurtain.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002018
+    m_Key: test.endlessEncore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002019
+    m_Key: test.endlessEncore.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002020
+    m_Key: test.lightKnife
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002021
+    m_Key: test.lightKnife.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002022
+    m_Key: test.heavyKnife
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002023
+    m_Key: test.heavyKnife.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002028
+    m_Key: test.knifeCharge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002029
+    m_Key: test.stepAttack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002030
+    m_Key: test.primed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002031
+    m_Key: test.grownDamage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002032
+    m_Key: test.replayPick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002033
+    m_Key: test.replaySkip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002034
+    m_Key: fail.FullHand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002035
+    m_Key: fail.CrisisUnavailable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002036
+    m_Key: log.ClownAct
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002037
+    m_Key: log.Vanished
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002038
+    m_Key: log.Conjured
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002039
+    m_Key: log.Recovered
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002040
+    m_Key: act.Safe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002041
+    m_Key: act.Precision
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002042
+    m_Key: act.Dance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002043
+    m_Key: test.actRule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002044
+    m_Key: test.clownAct
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002045
+    m_Key: test.clownAct.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002046
+    m_Key: keyword.Precision
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002047
+    m_Key: keyword.Precision.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002048
+    m_Key: keyword.Evanescent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002049
+    m_Key: keyword.Evanescent.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002050
+    m_Key: keyword.Knife
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002051
+    m_Key: keyword.Knife.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002052
+    m_Key: keyword.Token
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002053
+    m_Key: keyword.Token.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003000
+    m_Key: keyword.TemporaryAttack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003001
+    m_Key: keyword.TemporaryAttack.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003002
+    m_Key: test.revelation.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003003
+    m_Key: effect.Fire.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003004
+    m_Key: test.turnStart.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003010
+    m_Key: archive.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003011
+    m_Key: archive.close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003012
+    m_Key: archive.keywords
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003013
+    m_Key: archive.empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003014
+    m_Key: archive.unit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003015
+    m_Key: archive.event
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003016
+    m_Key: archive.ingredient
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003017
+    m_Key: archive.divination
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003018
+    m_Key: archive.fire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003019
+    m_Key: archive.fireRule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003020
+    m_Key: archive.heroCast
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003021
+    m_Key: archive.cast
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003022
+    m_Key: archive.fireTag
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003023
+    m_Key: archive.Human
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003024
+    m_Key: archive.Beast
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003025
+    m_Key: archive.Plant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003026
+    m_Key: archive.Undead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003027
+    m_Key: archive.Spirit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003028
+    m_Key: archive.Wraith
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003029
+    m_Key: archive.Construct
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003030
+    m_Key: archive.frontRow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003031
+    m_Key: archive.backRow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003032
+    m_Key: archive.ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003033
+    m_Key: archive.evasionCooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003034
+    m_Key: archive.deployResonance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003035
+    m_Key: archive.preciseResonance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003036
+    m_Key: test.enemyCharacterTarget
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003037
+    m_Key: test.chooseEnemyCharacter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003038
+    m_Key: archive.activationCharge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003102
+    m_Key: pathway.Error
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003103
+    m_Key: pathway.Door
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003104
+    m_Key: pathway.Visionary
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003105
+    m_Key: pathway.Sun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003106
+    m_Key: pathway.Tyrant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003107
+    m_Key: pathway.WhiteTower
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003108
+    m_Key: pathway.HangedMan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003109
+    m_Key: pathway.Darkness
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003110
+    m_Key: pathway.Death
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003111
+    m_Key: pathway.TwilightGiant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003112
+    m_Key: pathway.RedPriest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003113
+    m_Key: pathway.Demoness
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003114
+    m_Key: pathway.Mother
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003115
+    m_Key: pathway.Moon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003116
+    m_Key: pathway.Hermit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003117
+    m_Key: pathway.Paragon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003118
+    m_Key: pathway.WheelOfFortune
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003119
+    m_Key: pathway.BlackEmperor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003120
+    m_Key: pathway.Justiciar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003121
+    m_Key: pathway.Abyss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003122
+    m_Key: pathway.Chained
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003123
+    m_Key: archive.derivativeKeywords
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003131
+    m_Key: oldOne.Mysteries
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003132
+    m_Key: oldOne.Almighty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003133
+    m_Key: oldOne.Darkness
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003134
+    m_Key: oldOne.Calamity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003135
+    m_Key: oldOne.Origin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003136
+    m_Key: oldOne.Knowledge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003137
+    m_Key: oldOne.Light
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003138
+    m_Key: oldOne.Anarchy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000003139
+    m_Key: oldOne.Devils
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

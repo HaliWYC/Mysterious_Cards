@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c812da52193449b99e5b7395bf174622, type: 3}
+  m_Name: StuntGrowth
+  m_EditorClassIdentifier: Assembly-CSharp::Mysterious_Cards.Effects.ModifyEffectData_SO
+  modifiers:
+    MaxHealth: 1
+    Attack: 1
+    MovementRange: 0
+    MovesPerTurn: 0
+    AttacksPerTurn: 0
+    AbilityRange: 0

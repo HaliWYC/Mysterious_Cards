@@ -155,6 +155,8 @@ internal abstract class BattleInspector : Editor
             EditorGUILayout.LabelField($"生命 {hero.CurrentHealth}/{hero.MaxHealth}    攻 {hero.Attack}    甲 {hero.CurrentArmor}");
             if (hero.IsOffBoard)
             {
+                if (hero.IsStealthed)
+                    EditorGUILayout.LabelField("隐匿", hero.StealthTurns < 0 ? "永久" : $"剩余 {hero.StealthTurns} 回合");
                 foreach (var status in hero.Statuses)
                 {
                     string duration = status.RemainingTurns == 0 ? "持续" : $"剩余 {status.RemainingTurns} 回合";
@@ -259,12 +261,18 @@ internal class UnitViewInspector : BattleInspector
             return;
         }
 
-        EditorGUILayout.LabelField($"P{unit.OwnerId + 1}    #{unit.Id}    {unit.Card.CardId}", EditorStyles.boldLabel);
+        string owner = unit.IsNeutralCreature ? "中立生物" : $"P{unit.OwnerId + 1}";
+        EditorGUILayout.LabelField($"{owner}    #{unit.Id}    {unit.Card.CardId}", EditorStyles.boldLabel);
         if (unit.SourceHandId != 0)
             EditorGUILayout.LabelField("来源手牌", $"#{unit.SourceHandId}");
         EditorGUILayout.LabelField("格子（行，列）",
             $"{view.Cell}  ({view.Cell / BoardState.Columns}, {view.Cell % BoardState.Columns})");
         EditorGUILayout.LabelField("单位类型", unit.Definition.ActionType.ToString());
+        bool innate = unit.Definition.HasKeyword(UnitKeyword.Vigil);
+        string vigil = unit.HasKeyword(UnitKeyword.Vigil)
+            ? (innate ? "自带" : "战斗中获得") + (unit.IsStealthed ? "（隐匿中暂停）" : "")
+            : innate ? "已移除" : "无";
+        EditorGUILayout.LabelField("守望", vigil);
         if (unit.HeroSequence is SequenceRank sequence)
             EditorGUILayout.LabelField("英雄序列", ((int)sequence).ToString());
         EditorGUILayout.LabelField("状态", unit.IsDead ? "死亡" : unit.IsSleeping ? "休眠" : "在场");
@@ -273,6 +281,11 @@ internal class UnitViewInspector : BattleInspector
         EditorGUILayout.LabelField("移动 / 能力范围", $"{unit.MovementRange} / {unit.AbilityRange}");
         EditorGUILayout.LabelField("剩余移动", $"{unit.MovesLeft} / {unit.MaxMovesPerTurn}");
         EditorGUILayout.LabelField("剩余攻击", $"{unit.AttacksLeft} / {unit.MaxAttacksPerTurn}");
+        if (unit.IsStealthed)
+            EditorGUILayout.LabelField("隐匿", unit.StealthTurns < 0 ? "永久" : $"剩余 {unit.StealthTurns} 回合");
+        if (unit.Definition.ChargeRules.Count > 0 || unit.Charges > 0)
+            EditorGUILayout.LabelField("共鸣", unit.Definition.ChargeLimit > 0
+                ? $"{unit.Charges} / {unit.Definition.ChargeLimit}" : unit.Charges.ToString());
 
         EditorGUILayout.LabelField($"能力 ({unit.Card.Abilities.Count})", EditorStyles.boldLabel);
         foreach (var entry in unit.Card.Abilities)

@@ -1,0 +1,25 @@
+2026-12-14 · Unity 6000.6.0f1 · macOS Editor · CombatTest
+Game 视图，固定种子 68020，P2 部署斥候到 (5,3)，英雄进场到 (6,3)。双方布阵和换手另用临时测试配置。
+
+修复前
+FrameProbe Sleep: cell=38 name=scout graphic=CardFrame active=True color=RGBA(0.263, 0.914, 0.776, 1.000) renderers=0 mat=0 vertices=0 culled=False
+FrameProbe Sleep: cell=45 name=hero graphic=CardFrame active=True color=RGBA(0.263, 0.914, 0.776, 1.000) renderers=0 mat=0 vertices=0 culled=False
+
+修复后，记录同局两张牌以及双方秘术师换手前后的渲染状态
+FrameProbe Sleep: cell=38 name=scout graphic=CardFrame active=True color=RGBA(0.263, 0.914, 0.776, 1.000) renderers=1 mat=1 vertices=60 culled=False
+FrameProbe Sleep: cell=45 name=hero graphic=CardFrame active=True color=RGBA(0.263, 0.914, 0.776, 1.000) renderers=1 mat=1 vertices=32 culled=False
+FrameProbe Ready: cell=38 name=scout graphic=CardFrame active=True color=RGBA(0.263, 0.914, 0.776, 1.000) renderers=1 mat=1 vertices=72 culled=False
+FrameProbe Ready: cell=45 name=hero graphic=CardFrame active=True color=RGBA(0.263, 0.914, 0.776, 1.000) renderers=1 mat=1 vertices=72 culled=False
+FrameProbe Both: cell=3 name=adept graphic=CardFrame active=True color=RGBA(1.000, 0.435, 0.365, 1.000) renderers=1 mat=1 vertices=32 culled=False
+FrameProbe Both: cell=45 name=adept graphic=CardFrame active=True color=RGBA(0.263, 0.914, 0.776, 1.000) renderers=1 mat=1 vertices=85 culled=False
+FrameProbe Swap: cell=3 name=adept graphic=CardFrame active=True color=RGBA(0.263, 0.914, 0.776, 1.000) renderers=1 mat=1 vertices=85 culled=False
+FrameProbe Swap: cell=45 name=adept graphic=CardFrame active=True color=RGBA(1.000, 0.435, 0.365, 1.000) renderers=1 mat=1 vertices=32 culled=False
+
+回归对照，在隔离工程中移除 CanvasRenderer 依赖，测试如预期发现牌框缺失
+CombatSessionChecks FAIL DebugWorkspace #1 Reloading, Persistent, CombatTest, UI active=CombatTest
+System.InvalidOperationException: missing rendered card frame at cell 17
+
+恢复依赖后
+CombatSessionChecks settings enabled=True DisableDomainReload, DisableSceneReload
+CombatSessionChecks PASS 6 starts x 2 sessions; 12 map switches, 12 UI reloads, 12 frame checks for both players, 12 edit state restores
+通过 121/121，失败 0

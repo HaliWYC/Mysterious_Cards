@@ -1,0 +1,1432 @@
+{
+  "FirstPlayer": 1,
+  "Capacity": 8,
+  "Gold": 1,
+  "Spirit": 6,
+  "Recovery": 2,
+  "Opening": 4,
+  "Draw": 1,
+  "Limit": 10,
+  "Growth": 1,
+  "GoldCap": 10,
+  "SpiritCap": 6,
+  "RandomFirstPlayer": true,
+  "FirstDraw": true,
+  "Shuffle": true,
+  "Decks": [
+    [
+      "guard",
+      "guard",
+      "scout",
+      "scout",
+      "adept",
+      "adept",
+      "ward",
+      "ward",
+      "mend",
+      "mend",
+      "insight",
+      "insight",
+      "veil",
+      "veil",
+      "mistwalker",
+      "mistwalker",
+      "conceal",
+      "conceal",
+      "fireball",
+      "fireball",
+      "fateReader",
+      "fateReader",
+      "clubReceptionist",
+      "clubReceptionist",
+      "mysticEnthusiast",
+      "mysticEnthusiast",
+      "dowsing",
+      "dowsing",
+      "dreamInterpreter",
+      "dreamInterpreter",
+      "goldDivination",
+      "goldDivination",
+      "citrinePendant",
+      "citrinePendant",
+      "dangerOmen",
+      "dangerOmen"
+    ],
+    [
+      "guard",
+      "guard",
+      "scout",
+      "scout",
+      "adept",
+      "adept",
+      "ward",
+      "ward",
+      "mend",
+      "mend",
+      "insight",
+      "insight",
+      "veil",
+      "veil",
+      "mistwalker",
+      "mistwalker",
+      "conceal",
+      "conceal",
+      "fireball",
+      "fireball",
+      "fateReader",
+      "fateReader",
+      "clubReceptionist",
+      "clubReceptionist",
+      "mysticEnthusiast",
+      "mysticEnthusiast",
+      "dowsing",
+      "dowsing",
+      "dreamInterpreter",
+      "dreamInterpreter",
+      "goldDivination",
+      "goldDivination",
+      "citrinePendant",
+      "citrinePendant",
+      "dangerOmen",
+      "dangerOmen"
+    ]
+  ],
+  "ClownDeck": [
+    "dangerRehearsal",
+    "stuntDouble",
+    "thinLine",
+    "sharpenCard",
+    "knifeAssistant",
+    "finale",
+    "roll",
+    "tightropeDancer",
+    "behindCurtain",
+    "endlessEncore",
+    "knifeAssistant",
+    "roll"
+  ],
+  "Cards": [
+    {
+      "CardId": "guard",
+      "Sequence": 9,
+      "CardAffiliation": {
+        "Type": 1
+      },
+      "BaseCost": {
+        "Gold": 3
+      },
+      "Abilities": [],
+      "BaseMaxHealth": 4,
+      "BaseAttack": 3,
+      "BaseArmor": 3,
+      "BaseMovementRange": 1,
+      "BaseMovesPerTurn": 1,
+      "BaseAttacksPerTurn": 1,
+      "BaseAbilityRange": 3,
+      "DigestionLimit": 10,
+      "DigestionInterval": 2,
+      "Keywords": 1,
+      "CreatureTypes": [
+        1
+      ],
+      "ChargeRules": []
+    },
+    {
+      "CardId": "scout",
+      "Sequence": 9,
+      "CardAffiliation": {
+        "Type": 1
+      },
+      "BaseCost": {
+        "Gold": 1
+      },
+      "Abilities": [
+        {
+          "EntryId": "resonance",
+          "AbilityId": 3,
+          "ChargeCost": 1,
+          "Trigger": 2,
+          "Targets": [
+            2
+          ],
+          "Effects": [
+            {
+              "Amount": 1
+            }
+          ]
+        }
+      ],
+      "BaseMaxHealth": 3,
+      "BaseAttack": 1,
+      "BaseMovementRange": 1,
+      "BaseMovesPerTurn": 1,
+      "BaseAttacksPerTurn": 1,
+      "BaseAbilityRange": 3,
+      "DigestionLimit": 10,
+      "DigestionInterval": 2,
+      "CreatureTypes": [
+        1
+      ],
+      "ChargeRules": [
+        {
+          "Amount": 1,
+          "Every": 1
+        }
+      ]
+    },
+    {
+      "CardId": "adept",
+      "Sequence": 9,
+      "CardAffiliation": {
+        "Type": 1
+      },
+      "BaseCost": {
+        "Gold": 2
+      },
+      "Abilities": [
+        {
+          "EntryId": "heal",
+          "AbilityId": 3,
+          "Trigger": 2,
+          "Targets": [
+            1
+          ],
+          "Effects": [
+            {
+              "Type": 1,
+              "Amount": 3
+            }
+          ],
+          "Cost": {
+            "Spirituality": 1
+          }
+        },
+        {
+          "EntryId": "mark",
+          "AbilityId": 3,
+          "Trigger": 2,
+          "Targets": [
+            2
+          ],
+          "Effects": [
+            {
+              "Type": 4,
+              "Duration": 1,
+              "Modifiers": {
+                "Attack": -1
+              },
+              "StatusId": "mark"
+            }
+          ],
+          "Cost": {
+            "Spirituality": 1
+          }
+        }
+      ],
+      "BaseMaxHealth": 4,
+      "BaseAttack": 1,
+      "BaseMovementRange": 1,
+      "BaseMovesPerTurn": 1,
+      "BaseAttacksPerTurn": 1,
+      "BaseAbilityRange": 3,
+      "DigestionLimit": 10,
+      "DigestionInterval": 2,
+      "ActionType": 1,
+      "CreatureTypes": [
+        1
+      ],
+      "ChargeRules": []
+    },
+    {
+      "CardId": "ward",
+      "Sequence": 9,
+      "CardType": 3,
+      "CardAffiliation": {
+        "Type": 1
+      },
+      "BaseCost": {
+        "Gold": 1
+      },
+      "Abilities": [
+        {
+          "EntryId": "unseal",
+          "AbilityId": 1,
+          "Targets": [
+            1
+          ],
+          "Effects": [
+            {
+              "Type": 2,
+              "Amount": 3
+            }
+          ]
+        }
+      ],
+      "SpellRange": 3
+    },
+    {
+      "CardId": "mend",
+      "Sequence": 9,
+      "CardType": 3,
+      "CardAffiliation": {
+        "Type": 1
+      },
+      "BaseCost": {
+        "Gold": 1
+      },
+      "Abilities": [
+        {
+          "EntryId": "unseal",
+          "AbilityId": 1,
+          "Targets": [
+            1
+          ],
+          "Effects": [
+            {
+              "Type": 1,
+              "Amount": 3
+            }
+          ]
+        }
+      ],
+      "SpellRange": 3
+    },
+    {
+      "CardId": "insight",
+      "Sequence": 9,
+      "CardType": 3,
+      "CardRarity": 1,
+      "CardAffiliation": {
+        "Type": 1
+      },
+      "BaseCost": {
+        "Gold": 3
+      },
+      "Abilities": [
+        {
+          "EntryId": "unseal",
+          "AbilityId": 1,
+          "Targets": [
+            4
+          ],
+          "Effects": [
+            {
+              "Type": 7,
+              "Amount": 2
+            }
+          ]
+        }
+      ],
+      "IsDivination": true,
+      "SpellRange": 3
+    },
+    {
+      "CardId": "veil",
+      "Sequence": 9,
+      "CardType": 3,
+      "CardAffiliation": {
+        "Type": 1
+      },
+      "BaseCost": {
+        "Gold": 1
+      },
+      "Abilities": [
+        {
+          "EntryId": "unseal",
+          "AbilityId": 1,
+          "Targets": [
+            1
+          ],
+          "Effects": [
+            {
+              "Type": 8,
+              "Amount": 1
+            }
+          ]
+        }
+      ],
+      "SpellRange": 3
+    },
+    {
+      "CardId": "mistwalker",
+      "Sequence": 9,
+      "CardAffiliation": {
+        "Type": 1
+      },
+      "BaseCost": {
+        "Gold": 2
+      },
+      "Abilities": [
+        {
+          "EntryId": "unseal",
+          "AbilityId": 1,
+          "Targets": [
+            0
+          ],
+          "Effects": [
+            {
+              "Type": 13,
+              "Duration": 2
+            }
+          ]
+        }
+      ],
+      "BaseMaxHealth": 2,
+      "BaseAttack": 5,
+      "BaseMovementRange": 1,
+      "BaseMovesPerTurn": 1,
+      "BaseAttacksPerTurn": 1,
+      "BaseAbilityRange": 3,
+      "DigestionLimit": 10,
+      "DigestionInterval": 2,
+      "CanInfiltrate": true,
+      "CreatureTypes": [
+        1
+      ],
+      "ChargeRules": []
+    },
+    {
+      "CardId": "conceal",
+      "Sequence": 9,
+      "CardType": 3,
+      "CardAffiliation": {
+        "Type": 1
+      },
+      "BaseCost": {
+        "Gold": 2
+      },
+      "Abilities": [
+        {
+          "EntryId": "unseal",
+          "AbilityId": 1,
+          "Targets": [
+            1
+          ],
+          "Effects": [
+            {
+              "Type": 13,
+              "Duration": 1
+            }
+          ]
+        }
+      ],
+      "SpellRange": 3
+    },
+    {
+      "CardId": "fireball",
+      "Sequence": 9,
+      "CardType": 3,
+      "CardRarity": 2,
+      "CardAffiliation": {
+        "Type": 1
+      },
+      "BaseCost": {
+        "Gold": 3
+      },
+      "Abilities": [
+        {
+          "EntryId": "unseal",
+          "AbilityId": 1,
+          "Targets": [
+            6
+          ],
+          "Effects": [
+            {
+              "Type": 14,
+              "Amount": 2,
+              "Duration": 2,
+              "Radius": 1
+            }
+          ]
+        }
+      ],
+      "SpellRange": 3
+    },
+    {
+      "CardId": "fateReader",
+      "Sequence": 9,
+      "CardRarity": 2,
+      "CardAffiliation": {
+        "Type": 2,
+        "Pathway": 1
+      },
+      "BaseCost": {
+        "Gold": 3
+      },
+      "Abilities": [
+        {
+          "EntryId": "fulfillment",
+          "AbilityId": 6,
+          "Trigger": 6,
+          "Targets": [
+            4
+          ],
+          "Effects": [
+            {
+              "Type": 7,
+              "Amount": 1
+            }
+          ]
+        }
+      ],
+      "BaseMaxHealth": 5,
+      "BaseAttack": 2,
+      "BaseMovementRange": 1,
+      "BaseMovesPerTurn": 1,
+      "BaseAttacksPerTurn": 1,
+      "BaseAbilityRange": 3,
+      "DigestionLimit": 10,
+      "DigestionInterval": 2,
+      "ActionType": 1,
+      "CreatureTypes": [
+        1
+      ],
+      "ChargeRules": []
+    },
+    {
+      "CardId": "clubReceptionist",
+      "Sequence": 9,
+      "CardAffiliation": {
+        "Type": 2,
+        "Pathway": 1
+      },
+      "BaseCost": {
+        "Gold": 2
+      },
+      "Abilities": [
+        {
+          "EntryId": "fulfillment",
+          "AbilityId": 6,
+          "Trigger": 6,
+          "Targets": [
+            4
+          ],
+          "Effects": [
+            {
+              "Type": 15,
+              "Amount": 1
+            }
+          ]
+        }
+      ],
+      "IsDivination": true,
+      "BaseMaxHealth": 4,
+      "BaseAttack": 1,
+      "BaseMovementRange": 1,
+      "BaseMovesPerTurn": 1,
+      "BaseAttacksPerTurn": 1,
+      "BaseAbilityRange": 3,
+      "DigestionLimit": 10,
+      "DigestionInterval": 2,
+      "ActionType": 1,
+      "CreatureTypes": [
+        1
+      ],
+      "ChargeRules": []
+    },
+    {
+      "CardId": "mysticEnthusiast",
+      "Sequence": 9,
+      "CardAffiliation": {
+        "Type": 2,
+        "Pathway": 1
+      },
+      "BaseCost": {
+        "Gold": 1
+      },
+      "Abilities": [
+        {
+          "EntryId": "fulfillment",
+          "AbilityId": 6,
+          "Trigger": 6,
+          "Targets": [
+            0
+          ],
+          "Effects": [
+            {
+              "Type": 2,
+              "Amount": 2
+            }
+          ]
+        }
+      ],
+      "BaseMaxHealth": 4,
+      "BaseAttack": 1,
+      "BaseMovementRange": 1,
+      "BaseMovesPerTurn": 1,
+      "BaseAttacksPerTurn": 1,
+      "BaseAbilityRange": 3,
+      "DigestionLimit": 10,
+      "DigestionInterval": 2,
+      "ActionType": 1,
+      "CreatureTypes": [
+        1
+      ],
+      "ChargeRules": []
+    },
+    {
+      "CardId": "dowsing",
+      "Sequence": 9,
+      "CardType": 3,
+      "CardRarity": 1,
+      "CardAffiliation": {
+        "Type": 2,
+        "Pathway": 1
+      },
+      "BaseCost": {
+        "Gold": 1,
+        "Spirituality": 1
+      },
+      "Abilities": [
+        {
+          "EntryId": "unseal",
+          "AbilityId": 1,
+          "Revelation": 3,
+          "Targets": [
+            4
+          ],
+          "Effects": [
+            {
+              "Type": 16,
+              "Amount": 3
+            }
+          ]
+        }
+      ],
+      "SpellRange": 3
+    },
+    {
+      "CardId": "dreamInterpreter",
+      "Sequence": 9,
+      "CardRarity": 3,
+      "CardAffiliation": {
+        "Type": 2,
+        "Pathway": 1
+      },
+      "BaseCost": {
+        "Gold": 4
+      },
+      "Abilities": [
+        {
+          "EntryId": "protectDivination",
+          "AbilityId": 5,
+          "Trigger": 5,
+          "Targets": [
+            0
+          ],
+          "Effects": [
+            {
+              "Type": 17
+            }
+          ]
+        }
+      ],
+      "BaseMaxHealth": 6,
+      "BaseAttack": 2,
+      "BaseMovementRange": 1,
+      "BaseMovesPerTurn": 1,
+      "BaseAttacksPerTurn": 1,
+      "BaseAbilityRange": 3,
+      "DigestionLimit": 10,
+      "DigestionInterval": 2,
+      "ActionType": 1,
+      "CreatureTypes": [
+        1
+      ],
+      "ChargeRules": []
+    },
+    {
+      "CardId": "goldDivination",
+      "Sequence": 9,
+      "CardType": 3,
+      "CardRarity": 1,
+      "CardAffiliation": {
+        "Type": 2,
+        "Pathway": 1
+      },
+      "BaseCost": {
+        "Spirituality": 1
+      },
+      "Abilities": [
+        {
+          "EntryId": "unseal",
+          "AbilityId": 1,
+          "Revelation": 4,
+          "Targets": [
+            4
+          ],
+          "Effects": [
+            {
+              "Type": 18,
+              "Amount": 1
+            }
+          ]
+        }
+      ],
+      "IsDivination": true,
+      "SpellRange": 3
+    },
+    {
+      "CardId": "citrinePendant",
+      "Sequence": 9,
+      "CardType": 3,
+      "CardAffiliation": {
+        "Type": 2,
+        "Pathway": 1
+      },
+      "BaseCost": {
+        "Gold": 2
+      },
+      "Abilities": [
+        {
+          "EntryId": "unseal",
+          "AbilityId": 1,
+          "Targets": [
+            4
+          ],
+          "Effects": [
+            {
+              "Type": 19,
+              "Amount": 1
+            }
+          ]
+        }
+      ],
+      "SpellRange": 3
+    },
+    {
+      "CardId": "dangerOmen",
+      "Sequence": 9,
+      "CardType": 3,
+      "CardRarity": 2,
+      "CardAffiliation": {
+        "Type": 2,
+        "Pathway": 1
+      },
+      "BaseCost": {
+        "Gold": 2
+      },
+      "Abilities": [
+        {
+          "EntryId": "unseal",
+          "AbilityId": 1,
+          "Revelation": 5,
+          "Targets": [
+            1
+          ],
+          "Effects": [
+            {
+              "Type": 22,
+              "Amount": 4
+            }
+          ]
+        }
+      ],
+      "IsDivination": true,
+      "SpellRange": 3
+    },
+    {
+      "CardId": "dangerRehearsal",
+      "Sequence": 8,
+      "CardType": 3,
+      "CardAffiliation": {
+        "Type": 2,
+        "Pathway": 1
+      },
+      "BaseCost": {
+        "Gold": 1
+      },
+      "Abilities": [
+        {
+          "EntryId": "unseal",
+          "AbilityId": 1,
+          "Targets": [
+            7
+          ],
+          "Effects": [
+            {
+              "Type": 2,
+              "Amount": 2
+            },
+            {
+              "Type": 23,
+              "Amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "CardId": "stuntDouble",
+      "Sequence": 8,
+      "CardRarity": 1,
+      "CardAffiliation": {
+        "Type": 2,
+        "Pathway": 1
+      },
+      "BaseCost": {
+        "Gold": 3
+      },
+      "Abilities": [
+        {
+          "EntryId": "stuntGrowth",
+          "AbilityId": 7,
+          "Trigger": 7,
+          "Targets": [
+            0
+          ],
+          "Effects": [
+            {
+              "Type": 6,
+              "Modifiers": {
+                "MaxHealth": 1,
+                "Attack": 1
+              }
+            },
+            {
+              "Type": 1,
+              "Amount": 1
+            }
+          ]
+        }
+      ],
+      "BaseMaxHealth": 4,
+      "BaseAttack": 2,
+      "BaseMovementRange": 1,
+      "BaseMovesPerTurn": 1,
+      "BaseAttacksPerTurn": 1,
+      "BaseAbilityRange": 1,
+      "DigestionLimit": 10,
+      "DigestionInterval": 2,
+      "CreatureTypes": [
+        1
+      ],
+      "ChargeRules": []
+    },
+    {
+      "CardId": "thinLine",
+      "Sequence": 8,
+      "CardType": 3,
+      "CardRarity": 2,
+      "CardAffiliation": {
+        "Type": 2,
+        "Pathway": 1
+      },
+      "BaseCost": {
+        "Gold": 2,
+        "Spirituality": 1
+      },
+      "Abilities": [
+        {
+          "EntryId": "unseal",
+          "AbilityId": 1,
+          "Targets": [
+            7
+          ],
+          "Effects": [
+            {
+              "Type": 24,
+              "Amount": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "CardId": "sharpenCard",
+      "Sequence": 8,
+      "CardType": 3,
+      "CardAffiliation": {
+        "Type": 2,
+        "Pathway": 1
+      },
+      "BaseCost": {
+        "Gold": 1
+      },
+      "Abilities": [
+        {
+          "EntryId": "unseal",
+          "AbilityId": 1,
+          "Targets": [
+            2
+          ],
+          "Effects": [
+            {
+              "Amount": 1
+            },
+            {
+              "Type": 30,
+              "Amount": 1
+            }
+          ]
+        }
+      ],
+      "IsKnife": true
+    },
+    {
+      "CardId": "knifeAssistant",
+      "Sequence": 8,
+      "CardRarity": 1,
+      "CardAffiliation": {
+        "Type": 2,
+        "Pathway": 1
+      },
+      "BaseCost": {
+        "Gold": 3
+      },
+      "Abilities": [
+        {
+          "EntryId": "knifeCharge",
+          "AbilityId": 3,
+          "ChargeCost": 1,
+          "Trigger": 2,
+          "Targets": [
+            8
+          ],
+          "Effects": [
+            {
+              "Amount": 2
+            }
+          ]
+        }
+      ],
+      "BaseMaxHealth": 4,
+      "BaseAttack": 2,
+      "BaseMovementRange": 1,
+      "BaseMovesPerTurn": 1,
+      "BaseAttacksPerTurn": 1,
+      "BaseAbilityRange": 3,
+      "DigestionLimit": 10,
+      "DigestionInterval": 2,
+      "ActionType": 1,
+      "CreatureTypes": [
+        1
+      ],
+      "ChargeRules": [
+        {
+          "Trigger": 3,
+          "Amount": 1,
+          "Every": 1
+        },
+        {
+          "Trigger": 4,
+          "Amount": 1,
+          "Every": 1
+        }
+      ]
+    },
+    {
+      "CardId": "finale",
+      "Sequence": 8,
+      "CardType": 3,
+      "CardAffiliation": {
+        "Type": 2,
+        "Pathway": 1
+      },
+      "BaseCost": {
+        "Gold": 3,
+        "Spirituality": 1
+      },
+      "Abilities": [
+        {
+          "EntryId": "unseal",
+          "AbilityId": 1,
+          "Targets": [
+            2
+          ],
+          "Effects": [
+            {
+              "Amount": 3
+            },
+            {
+              "Type": 28,
+              "Amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "CardId": "roll",
+      "Sequence": 8,
+      "CardType": 3,
+      "CardAffiliation": {
+        "Type": 2,
+        "Pathway": 1
+      },
+      "BaseCost": {
+        "Gold": 1
+      },
+      "Abilities": [
+        {
+          "EntryId": "unseal",
+          "AbilityId": 1,
+          "Targets": [
+            1
+          ],
+          "Effects": [
+            {
+              "Type": 25,
+              "Amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "CardId": "tightropeDancer",
+      "Sequence": 8,
+      "CardRarity": 2,
+      "CardAffiliation": {
+        "Type": 2,
+        "Pathway": 1
+      },
+      "BaseCost": {
+        "Gold": 3
+      },
+      "Abilities": [
+        {
+          "EntryId": "stepAttack",
+          "AbilityId": 8,
+          "Trigger": 8,
+          "Targets": [
+            0
+          ],
+          "Effects": [
+            {
+              "Type": 26,
+              "Amount": 1,
+              "Duration": 3
+            }
+          ]
+        }
+      ],
+      "BaseMaxHealth": 3,
+      "BaseAttack": 3,
+      "BaseMovementRange": 1,
+      "BaseMovesPerTurn": 1,
+      "BaseAttacksPerTurn": 1,
+      "BaseAbilityRange": 1,
+      "DigestionLimit": 10,
+      "DigestionInterval": 2,
+      "CreatureTypes": [
+        1
+      ],
+      "ChargeRules": []
+    },
+    {
+      "CardId": "behindCurtain",
+      "Sequence": 8,
+      "CardType": 3,
+      "CardAffiliation": {
+        "Type": 2,
+        "Pathway": 1
+      },
+      "BaseCost": {
+        "Gold": 2
+      },
+      "Abilities": [
+        {
+          "EntryId": "unseal",
+          "AbilityId": 1,
+          "Targets": [
+            1,
+            4
+          ],
+          "Effects": [
+            {
+              "Type": 27,
+              "Duration": 1
+            },
+            {
+              "Type": 7,
+              "Amount": 1,
+              "TargetIndex": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "CardId": "endlessEncore",
+      "Sequence": 8,
+      "CardType": 3,
+      "CardRarity": 4,
+      "CardAffiliation": {
+        "Type": 2,
+        "Pathway": 1
+      },
+      "BaseCost": {
+        "Spirituality": 1
+      },
+      "Abilities": [
+        {
+          "EntryId": "unseal",
+          "AbilityId": 1,
+          "Targets": [
+            2
+          ],
+          "Effects": [
+            {
+              "Amount": 1
+            },
+            {
+              "Type": 31,
+              "Amount": 1
+            }
+          ]
+        }
+      ],
+      "IsKnife": true
+    },
+    {
+      "CardId": "lightKnife",
+      "Sequence": 8,
+      "CardType": 3,
+      "CardAffiliation": {
+        "Type": 2,
+        "Pathway": 1
+      },
+      "Abilities": [
+        {
+          "EntryId": "unseal",
+          "AbilityId": 1,
+          "Targets": [
+            2
+          ],
+          "Effects": [
+            {
+              "Amount": 1
+            }
+          ]
+        }
+      ],
+      "RequiresCaster": true,
+      "IsToken": true,
+      "IsKnife": true,
+      "Evanescent": true,
+      "SpellRange": 4
+    },
+    {
+      "CardId": "heavyKnife",
+      "Sequence": 8,
+      "CardType": 3,
+      "CardAffiliation": {
+        "Type": 2,
+        "Pathway": 1
+      },
+      "Abilities": [
+        {
+          "EntryId": "unseal",
+          "AbilityId": 1,
+          "Targets": [
+            2
+          ],
+          "Effects": [
+            {
+              "Amount": 2
+            }
+          ]
+        }
+      ],
+      "RequiresCaster": true,
+      "IsToken": true,
+      "IsKnife": true,
+      "Evanescent": true,
+      "SpellRange": 4
+    }
+  ],
+  "Heroes": [
+    {
+      "CardId": "hero",
+      "Sequence": 9,
+      "CardAffiliation": {
+        "Type": 2,
+        "Pathway": 1
+      },
+      "Abilities": [
+        {
+          "EntryId": "readHand",
+          "AbilityId": 3,
+          "Revelation": 1,
+          "Trigger": 2,
+          "Targets": [
+            4
+          ],
+          "Effects": [
+            {
+              "Type": 10,
+              "Amount": 3,
+              "SuccessCooldown": 2,
+              "FailureCooldown": 3
+            }
+          ],
+          "Cost": {
+            "Spirituality": 1
+          }
+        },
+        {
+          "EntryId": "pendulum",
+          "AbilityId": 3,
+          "Revelation": 2,
+          "Trigger": 2,
+          "Targets": [
+            4
+          ],
+          "Effects": [
+            {
+              "Type": 9,
+              "Amount": 3,
+              "SuccessCooldown": 3,
+              "FailureCooldown": 2
+            }
+          ],
+          "Cost": {
+            "Spirituality": 1
+          }
+        },
+        {
+          "EntryId": "dream",
+          "AbilityId": 3,
+          "Trigger": 2,
+          "Targets": [
+            4
+          ],
+          "Effects": [
+            {
+              "Type": 11,
+              "Amount": 2,
+              "SuccessCooldown": 2,
+              "FailureCooldown": 2
+            }
+          ],
+          "Cost": {
+            "Spirituality": 1
+          }
+        }
+      ],
+      "BaseMaxHealth": 30,
+      "BaseAttack": 2,
+      "BaseMovementRange": 2,
+      "BaseMovesPerTurn": 1,
+      "BaseAttacksPerTurn": 1,
+      "DigestionLimit": 10,
+      "DigestionInterval": 2,
+      "CreatureTypes": [],
+      "ChargeRules": [],
+      "Advancement": {
+        "Pathway": 1,
+        "Rank": 8,
+        "Candidates": [
+          {
+            "EntryId": "agile",
+            "AbilityId": 4,
+            "Trigger": 4,
+            "Targets": [
+              0
+            ],
+            "Effects": [
+              {
+                "Type": 6,
+                "Modifiers": {
+                  "MovementRange": 1,
+                  "MovesPerTurn": 1,
+                  "SharedMovement": true
+                }
+              }
+            ]
+          },
+          {
+            "EntryId": "cardThrow",
+            "AbilityId": 3,
+            "Range": 4,
+            "Trigger": 2,
+            "Targets": [
+              0
+            ],
+            "Effects": [
+              {
+                "Type": 29
+              }
+            ],
+            "Cost": {
+              "Spirituality": 1
+            }
+          },
+          {
+            "EntryId": "crisisSense",
+            "AbilityId": 5,
+            "Trigger": 5,
+            "Targets": [
+              0
+            ],
+            "Effects": [
+              {
+                "Type": 12,
+                "Amount": 25,
+                "SuccessCooldown": 2
+              }
+            ]
+          }
+        ],
+        "SpiritBonus": 2,
+        "DigestionLimit": 12,
+        "DigestionInterval": 2,
+        "Cost": {
+          "Gold": 3
+        },
+        "Recipe": {
+          "GoatHealth": 5,
+          "RefreshTurns": 5,
+          "Duration": 2
+        }
+      }
+    },
+    {
+      "CardId": "hero",
+      "Sequence": 9,
+      "CardAffiliation": {
+        "Type": 2,
+        "Pathway": 1
+      },
+      "Abilities": [
+        {
+          "EntryId": "readHand",
+          "AbilityId": 3,
+          "Revelation": 1,
+          "Trigger": 2,
+          "Targets": [
+            4
+          ],
+          "Effects": [
+            {
+              "Type": 10,
+              "Amount": 3,
+              "SuccessCooldown": 2,
+              "FailureCooldown": 3
+            }
+          ],
+          "Cost": {
+            "Spirituality": 1
+          }
+        },
+        {
+          "EntryId": "pendulum",
+          "AbilityId": 3,
+          "Revelation": 2,
+          "Trigger": 2,
+          "Targets": [
+            4
+          ],
+          "Effects": [
+            {
+              "Type": 9,
+              "Amount": 3,
+              "SuccessCooldown": 3,
+              "FailureCooldown": 2
+            }
+          ],
+          "Cost": {
+            "Spirituality": 1
+          }
+        },
+        {
+          "EntryId": "dream",
+          "AbilityId": 3,
+          "Trigger": 2,
+          "Targets": [
+            4
+          ],
+          "Effects": [
+            {
+              "Type": 11,
+              "Amount": 2,
+              "SuccessCooldown": 2,
+              "FailureCooldown": 2
+            }
+          ],
+          "Cost": {
+            "Spirituality": 1
+          }
+        }
+      ],
+      "BaseMaxHealth": 30,
+      "BaseAttack": 2,
+      "BaseMovementRange": 2,
+      "BaseMovesPerTurn": 1,
+      "BaseAttacksPerTurn": 1,
+      "DigestionLimit": 10,
+      "DigestionInterval": 2,
+      "CreatureTypes": [],
+      "ChargeRules": [],
+      "Advancement": {
+        "Pathway": 1,
+        "Rank": 8,
+        "Candidates": [
+          {
+            "EntryId": "agile",
+            "AbilityId": 4,
+            "Trigger": 4,
+            "Targets": [
+              0
+            ],
+            "Effects": [
+              {
+                "Type": 6,
+                "Modifiers": {
+                  "MovementRange": 1,
+                  "MovesPerTurn": 1,
+                  "SharedMovement": true
+                }
+              }
+            ]
+          },
+          {
+            "EntryId": "cardThrow",
+            "AbilityId": 3,
+            "Range": 4,
+            "Trigger": 2,
+            "Targets": [
+              0
+            ],
+            "Effects": [
+              {
+                "Type": 29
+              }
+            ],
+            "Cost": {
+              "Spirituality": 1
+            }
+          },
+          {
+            "EntryId": "crisisSense",
+            "AbilityId": 5,
+            "Trigger": 5,
+            "Targets": [
+              0
+            ],
+            "Effects": [
+              {
+                "Type": 12,
+                "Amount": 25,
+                "SuccessCooldown": 2
+              }
+            ]
+          }
+        ],
+        "SpiritBonus": 2,
+        "DigestionLimit": 12,
+        "DigestionInterval": 2,
+        "Cost": {
+          "Gold": 3
+        },
+        "Recipe": {
+          "GoatHealth": 5,
+          "RefreshTurns": 5,
+          "Duration": 2
+        }
+      }
+    }
+  ],
+  "Units": []
+}

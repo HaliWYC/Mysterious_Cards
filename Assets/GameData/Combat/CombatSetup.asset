@@ -17,15 +17,51 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e29523638415423f82c055e3ff67ac28, type: 2}
   - {fileID: 11400000, guid: a7ad838ca2104110816cdd22b5bbd06d, type: 2}
   - {fileID: 11400000, guid: ded176958a0a49f092d78f1b6073c29d, type: 2}
-  - {fileID: 11400000, guid: 4596b5c14ce340219c2384c72806e471, type: 2}
-  - {fileID: 11400000, guid: 76b0c53f9a424debadd90d5d926475df, type: 2}
-  - {fileID: 11400000, guid: 2f5a28723db649a1af0027fb6bb9aaa1, type: 2}
+  - {fileID: 11400000, guid: cca3b15478464ed4a50d87128f23dc71, type: 2}
+  - {fileID: 11400000, guid: 5aa759d811864838bb75a2f2760b7d05, type: 2}
+  - {fileID: 11400000, guid: 64852cefa2094c8593162ac102fa75a8, type: 2}
+  - {fileID: 11400000, guid: f735fd2ce0ca475faf261bb4721ee0b1, type: 2}
+  - {fileID: 11400000, guid: 004b2b8c00c24609adfe007060afce66, type: 2}
+  - {fileID: 11400000, guid: 9de08fa291894d3d854991a99dcdb5f1, type: 2}
+  - {fileID: 11400000, guid: 4020281e5b6d46d1b366b694db52e839, type: 2}
+  - {fileID: 11400000, guid: 944d11db8d984ce3ba1fd0646c166641, type: 2}
+  - {fileID: 11400000, guid: 70ea989483654783a95de8a788c5bf60, type: 2}
+  - {fileID: 11400000, guid: d67288bb45ed42a0a27501e13eacb7f4, type: 2}
+  - {fileID: 11400000, guid: 9cb7f12b860a41d79157ab0e6abee67a, type: 2}
+  - {fileID: 11400000, guid: 98caa491b195473f833d4eb9e6d49b4c, type: 2}
+  - {fileID: 11400000, guid: e8452b74b1cb4fd089454598b2800d9d, type: 2}
+  - {fileID: 11400000, guid: d80d3e0d5e604ab99591634f6b797244, type: 2}
+  - {fileID: 11400000, guid: 23dac9381541431b924b75cfa883c07a, type: 2}
+  - {fileID: 11400000, guid: 5d4db4d4688d42938c4972f19f929e1a, type: 2}
+  - {fileID: 11400000, guid: f603c323bda1419492c851462dba802f, type: 2}
+  - {fileID: 11400000, guid: 87aee89a37b04a31908fc18089c8e47a, type: 2}
+  - {fileID: 11400000, guid: cf2caaeb42674b6ea4219d3630af655d, type: 2}
+  - {fileID: 11400000, guid: 66d6bae19a9e49d4ba2bedc7c2b83587, type: 2}
+  - {fileID: 11400000, guid: eae878b3f1314cd38ff3e5f817deb5bd, type: 2}
+  - {fileID: 11400000, guid: 5b5aa5f6b465482cbe9d81b9eb5be980, type: 2}
+  - {fileID: 11400000, guid: 7872ae29f1f046e1a32b33e1c2e9ec34, type: 2}
+  - {fileID: 11400000, guid: c5df9076aa244f0f847d4561642a18c0, type: 2}
+  - {fileID: 11400000, guid: 43478163c9a740279d8fa90567217b58, type: 2}
+  - {fileID: 11400000, guid: 840a88b3690d4a24abaec51ad1df6a9f, type: 2}
+  clownDeck:
+  - {fileID: 11400000, guid: 23dac9381541431b924b75cfa883c07a, type: 2}
+  - {fileID: 11400000, guid: 5d4db4d4688d42938c4972f19f929e1a, type: 2}
+  - {fileID: 11400000, guid: f603c323bda1419492c851462dba802f, type: 2}
+  - {fileID: 11400000, guid: 87aee89a37b04a31908fc18089c8e47a, type: 2}
+  - {fileID: 11400000, guid: cf2caaeb42674b6ea4219d3630af655d, type: 2}
+  - {fileID: 11400000, guid: 66d6bae19a9e49d4ba2bedc7c2b83587, type: 2}
+  - {fileID: 11400000, guid: eae878b3f1314cd38ff3e5f817deb5bd, type: 2}
+  - {fileID: 11400000, guid: 5b5aa5f6b465482cbe9d81b9eb5be980, type: 2}
+  - {fileID: 11400000, guid: 7872ae29f1f046e1a32b33e1c2e9ec34, type: 2}
+  - {fileID: 11400000, guid: c5df9076aa244f0f847d4561642a18c0, type: 2}
+  - {fileID: 11400000, guid: cf2caaeb42674b6ea4219d3630af655d, type: 2}
+  - {fileID: 11400000, guid: eae878b3f1314cd38ff3e5f817deb5bd, type: 2}
   p1Deck: {fileID: 11400000, guid: 156e501015cb84987a7db266691ef52d, type: 2}
   p2Deck: {fileID: 11400000, guid: e27356e5afdbd4891bbac95d56bb9478, type: 2}
   enforceCopyLimits: 0
   shuffle: 1
   fixedSeed: 0
-  seed: 68020
+  seed: 17468669
   openingHand: 4
   drawsPerTurn: 1
   handLimit: 10
@@ -72,19 +108,38 @@ MonoBehaviour:
     ownerId: 1
     row: 5
     column: 0
-  heroArtwork: {fileID: 1055848668458881226, guid: b1417f887cff4770bfbc2c77699cfeb4, type: 3}
+  combatSymbols: {fileID: 2800000, guid: 477dcf2a3c384f808ae670481a76f3e8, type: 3}
+  resourceSymbols: {fileID: 2800000, guid: f7729cd29eb84b9caaeabe5336d4c62b, type: 3}
+  revelationSymbols: {fileID: 2800000, guid: 9b471198cb63442a9f0788aeed18367a, type: 3}
+  shieldMaterial: {fileID: 2100000, guid: d2618f6ae496442fa8f2c10df8ca9b6d, type: 2}
+  cardFireShader: {fileID: 4800000, guid: 01df14eb5dd34aa9b734045bd03c0098, type: 3}
+  cardTearShader: {fileID: 4800000, guid: 06dc6c1e06694716839493f94dcf70c2, type: 3}
+  heroArtwork: {fileID: 1055848668458881226, guid: 889f2deb19c54a3894cb3ae2f8972eea, type: 3}
   p1Hero:
     row: 0
     column: 1
+    sequence: {fileID: 11400000, guid: d03069d5511e40bea147b5a9fac68cc5, type: 2}
+    entryIds:
+    - readHand
+    - pendulum
+    - dream
     maxHealth: 30
     attack: 2
     armor: 0
+    movementRange: 2
   p2Hero:
     row: 6
     column: 5
+    sequence: {fileID: 11400000, guid: d03069d5511e40bea147b5a9fac68cc5, type: 2}
+    entryIds:
+    - readHand
+    - pendulum
+    - dream
     maxHealth: 30
     attack: 2
     armor: 0
+    movementRange: 2
+  randomFirstPlayer: 1
   firstPlayer: 1
   capacity: 8
   gold: 1

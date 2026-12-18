@@ -25,7 +25,8 @@ namespace Mysterious_Cards.Combat
         {
             State = state;
             Cell = cell;
-            name = $"P{state.OwnerId + 1}  #{state.Id}  {state.Definition.CardId}  ({cell / BoardState.Columns}, {cell % BoardState.Columns})";
+            string side = state.IsNeutralCreature ? "Neutral" : $"P{state.OwnerId + 1}";
+            name = $"{side}  #{state.Id}  {state.Definition.CardId}  ({cell / BoardState.Columns}, {cell % BoardState.Columns})";
             transform.SetParent(parent, false);
             face.sharedMaterial = material;
             gameObject.SetActive(true);

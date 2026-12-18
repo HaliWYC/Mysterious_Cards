@@ -1,0 +1,44 @@
+2026-12-14 · Unity 6000.6.0f1 · Compact
+./Tests/run.sh   通过 117/117，失败 0
+CombatSceneChecks PASS · 5 个场景 · 2 位英雄，2 副牌，7 种卡，6 张语言表。
+Both isolated projects match runtime scripts, art, game data and scenes. Windows build excludes COMBAT_CHECKS.
+macOS Player 1280x720 · 1238 assertions (includes repeated scene checks) · CombatPlayChecks PASS · exit 0
+macOS Player 1440x900 · 1238 assertions (includes repeated scene checks) · CombatPlayChecks PASS · exit 0
+Initial test wrongly assumed zero armor after adept deployment. Fixed assertion for Unseal +1, with no changes to the card or the rules.
+No managed exceptions, JobTempAlloc expiration or invalid font warning found on final runs. Existing URP post-processing shader and thread shutdown messages remain. Local ad hoc signature only.
+Selected checks
+PASS release pays both costs once and the adept shows one armor from Unseal
+PASS the scout starts with attack and health visible and no armor icon or number
+PASS gaining two armor reveals the shield and its number together on the same scout
+PASS FXPact shows Damage on #1
+PASS FXPact shows Armor on #3
+PASS losing all armor hides both shield and number while attack and updated health remain visible
+PASS shield absorption and lost health each have one numeric popup
+PASS FXBlock shows Block on #3
+PASS FXBlock shows Damage on #3
+PASS the caster has no label and the target shows only damage and debuff numbers
+PASS FXShot shows Cast on #1
+PASS FXShot shows Damage on #9
+PASS FXShot shows Debuff on #9
+PASS FXMark shows Cast on #1
+PASS FXMark shows Debuff on #2
+PASS melee shows only the two health losses without an attack label
+PASS FXMelee shows Strike on #6
+PASS FXMelee shows Damage on #6
+PASS FXMelee shows Damage on #5
+PASS cleanse floats only the removed count
+PASS FXCleanse shows Cast on #2
+PASS FXCleanse shows Cleanse on #6
+PASS FXHeal shows Cast on #1
+PASS FXHeal shows Heal on #12
+
+Win64 Playtest Succeeded StandaloneWindows64 ForceOptimizeScriptCompilation, Il2CPP, CompressTextures, StripDebugSymbols, ShaderLivelinkSupport, CompressWithLz4HC 134566793 bytes, 0 errors, 0 warnings
+Windows runtime not exercised. Archive verification on macOS.
+Release game assembly contains the current combat controls and omits the automated player tests.
+UnityFS 6000.6.0f1 430 blocks decoded; 19 entries
+Both localization bundles present.
+scene entries ['Boot', 'Persistent', 'UI', 'Combat', 'CombatTest'] [98728, 98756, 98792, 98820, 98852]
+Files 195 Uncompressed bytes 134341023
+ZIP decompressed and compared byte for byte.
+Builds/MysteriousCards-Win64-Compact.zip 68376074 bytes
+sha256 b17d220c1d37e628e8e7ed46390017c02074c64dfa54941935e42ef5f429d474

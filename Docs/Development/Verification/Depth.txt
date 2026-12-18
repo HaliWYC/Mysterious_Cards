@@ -1,0 +1,54 @@
+2026-12-14 · Unity 6000.6.0f1 · 45° 透视、竖版卡面与换边
+通过 121/121，失败 0
+CombatSceneChecks PASS · 5 个场景 · 2 位英雄，2 副牌，7 种卡，6 张语言表。
+CombatSessionChecks PASS 6 starts x 2 sessions; 12 map switches, 12 UI reloads, 12 edit state restores
+
+macOS 1440×900 · 1305 checks including repeats · CombatPlayChecks PASS · exit 0
+PASS P1 45 degree perspective on Combat · Dusk Court, far (68.30, 89.71), middle (77.75, 102.12), near (88.50, 116.25)
+PASS P1 45 degree perspective on Combat · Jade Court, far (68.28, 89.71), middle (77.73, 102.12), near (88.48, 116.25)
+PASS P1 projected mesh widths on Combat · Dusk Court, near 658.6px, far 487.2px, ratio 1.352
+PASS P1 projected mesh widths on Combat · Jade Court, near 658.4px, far 487.1px, ratio 1.352
+PASS P2 45 degree perspective on Combat · Dusk Court, far (68.30, 89.71), middle (77.75, 102.12), near (88.50, 116.25)
+PASS P2 45 degree perspective on Combat · Jade Court, far (68.28, 89.71), middle (77.73, 102.12), near (88.48, 116.25)
+PASS P2 projected mesh widths on Combat · Dusk Court, near 658.6px, far 487.2px, ratio 1.352
+PASS P2 projected mesh widths on Combat · Jade Court, near 658.4px, far 487.1px, ratio 1.352
+
+macOS 1280×720 · 1305 checks including repeats · CombatPlayChecks PASS · exit 0
+PASS P1 45 degree perspective on Combat · Dusk Court, far (68.30, 89.71), middle (77.75, 102.12), near (88.50, 116.25)
+PASS P1 45 degree perspective on Combat · Jade Court, far (68.28, 89.71), middle (77.73, 102.12), near (88.48, 116.25)
+PASS P1 projected mesh widths on Combat · Dusk Court, near 526.9px, far 389.8px, ratio 1.352
+PASS P1 projected mesh widths on Combat · Jade Court, near 526.7px, far 389.7px, ratio 1.352
+PASS P2 45 degree perspective on Combat · Dusk Court, far (68.30, 89.71), middle (77.75, 102.12), near (88.50, 116.25)
+PASS P2 45 degree perspective on Combat · Jade Court, far (68.28, 89.71), middle (77.73, 102.12), near (88.48, 116.25)
+PASS P2 projected mesh widths on Combat · Dusk Court, near 526.9px, far 389.8px, ratio 1.352
+PASS P2 projected mesh widths on Combat · Jade Court, near 526.7px, far 389.7px, ratio 1.352
+
+macOS ad hoc signature verified with codesign --verify --deep --strict.
+The Mac build completed successfully. The editor reported missing iOS localization metadata and could not upload debug symbols to Unity Cloud Diagnostics without credentials.
+Unity reported thread finalization messages at shutdown. No JobTempAlloc or invalid font warnings in either player run.
+
+PASS all 49 physical tiles use the current row depth and project to the correct row and column
+PASS all 49 projected cards share a portrait aspect and all 196 corners align with the tiles, including both slanted wings
+PASS all 14 reserve slots align with their columns within 2–5 units of each back rank
+PASS automatic spells alone cover all 84 internal edges on the projected battlefield
+PASS automatic spells reject the margins beyond both sloped sides
+PASS Combat · Jade Court (640.00, 360.00) P1 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Jade Court (640.00, 360.00) P2 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Jade Court (2520.00, 1080.00) P1 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Jade Court (2520.00, 1080.00) P2 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Dusk Court (640.00, 360.00) P1 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Dusk Court (640.00, 360.00) P2 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Dusk Court (2520.00, 1080.00) P1 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS Combat · Dusk Court (2520.00, 1080.00) P2 all 63 projected targets survive rounding and tooltips exclude card margins
+PASS same adept portraits after changing perspective checks team and targeting on 14 cards from P2's side
+PASS same adept portraits after changing perspective checks team and targeting on 14 cards from P1's side
+PASS target corners and center keep one stable center lock 3 -> 6
+PASS Shift replaces the tooltip with an enlarged board portrait without changing the selection
+PASS releasing Shift restores the board and leaves combat unchanged
+
+Cross-built for Windows x64. No Windows runtime test.
+Win64 Playtest Succeeded StandaloneWindows64 ForceOptimizeScriptCompilation, Il2CPP, CompressTextures, StripDebugSymbols, ShaderLivelinkSupport, CompressWithLz4HC 126157922 bytes, 0 errors, 0 warnings
+Files 195 Uncompressed bytes 125933485
+ZIP decompressed and compared byte for byte.
+Builds/MysteriousCards-Win64-Depth.zip 61215679 bytes
+sha256 e68e6f43d400124a2cd9bb89a1889f8869addd7dd926387000dbc739d28817b2

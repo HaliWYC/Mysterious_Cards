@@ -1,0 +1,20 @@
+诡秘卡牌 · 自组套牌联机试玩版
+2026 年 12 月 16 日 · Unity 6000.6.0f1
+
+双方均可带一套占卜家 24 张套牌和预选的初始能力。小丑与魔术师阶段可留空。
+双方可混用自组与默认测试套牌。默认牌组为 18 种牌各两张，开局选能力。
+解压后按 README.txt 操作。双方在房间内先选择套牌，再准备对战。
+
+规则 288/288 通过，服务端本机 WebSocket 检查 19 组通过。
+Unity 隔离工程连接 Mac 压缩包内的房间服务，DeckStudioChecks 通过 108 项。
+CombatSessionChecks 通过 6 个入口各 2 次启动、切图、界面重载和状态还原。
+两个平台的构建均重新导出并比对 game.json。GameData 和语言表未修改。
+Mac 通用版构建 0 错误、3 警告，涉及 iOS 本地化设置、Intel 架构未来弃用、Unity Cloud 调试符号未上传。
+解压检查签名并在 Apple 芯片 Mac 启动和退出。使用本地临时签名，未经 Apple 公证。
+Mac 的 arm64、x64 两份房间服务分别在本机验证两套不同的 24 张套牌开局、手牌隐私、灵摆占卜及梦境占卜法预选、原房再战与拒绝 23 张牌组。
+Windows x64 构建 0 错误、0 警告。检查压缩包、x64 程序、原生插件、房间服务及运行组件。
+两包均校验场景、构筑功能、联机工具、中文和英文语言表及卡表。未进行 Windows 真机、Intel Mac 真机或公网异地测试。
+
+SHA-256
+afc202b500a87ecfc11a8c1fd0d75244e37b962194fc7b7256d327192bc6ebf6  MysteriousCards-Win64-CustomDecks.zip
+58a3b0a25e7720341ab517cc61f1a01f70ef8a12fc26ea6d478fa9d3517d4252  MysteriousCards-macOS-CustomDecks.zip

@@ -8,17 +8,42 @@ namespace Mysterious_Cards.Combat
     // 在虚拟画布上叠加信息，避免相机俯角拉伸文字。这里不接收点击。
     internal sealed partial class BoardOverlay
     {
+        // 战场动画共用一条时间轴。只扣除结算占用的时间，恢复时从同一帧继续。
+        private double? pausedAt;
+        private double pausedSeconds;
+        internal bool PresentationPaused => pausedAt.HasValue;
+        internal double PresentationTime => (pausedAt ?? Time.unscaledTimeAsDouble) - pausedSeconds;
+
+        internal void SetPresentationPaused(bool paused)
+        {
+            if (paused == PresentationPaused)
+                return;
+            double now = Time.unscaledTimeAsDouble;
+            if (paused)
+                pausedAt = now;
+            else
+            {
+                pausedSeconds += now - pausedAt.Value;
+                pausedAt = null;
+            }
+        }
+
         private static readonly Color Coral = new Color32(237, 147, 126, 255);
         private static readonly Color Jade = new Color32(108, 224, 201, 255);
         private static readonly Color Brass = new Color32(234, 191, 120, 255);
-        private static readonly Color Silver = new Color32(157, 184, 202, 255);
+        internal static readonly Color Silver = new Color32(157, 184, 202, 255);
         private static readonly Color Ink = new Color32(10, 19, 27, 255);
         private static readonly Color Paper = new Color32(237, 231, 218, 255);
         private static readonly Color Danger = new Color32(255, 96, 86, 255);
         private static readonly Color Violet = new Color32(218, 156, 255, 255);
-        private readonly List<(string message, Color color)>[] messages = new List<(string, Color)>[BoardState.TargetCount];
-        private ActionResult feedback;
-        private float startedAt;
+        // 标记和颜色都跟随当前观察者。
+        internal int ViewerId { get; set; }
+        internal bool Targeting { get; set; }
+        internal bool SelectingCaster { get; set; }
+        internal int WatchHover { get; set; } = -1;
+        internal static Color SideColor(bool friendly) =>
+            friendly ? new Color32(67, 233, 198, 255) : new Color32(255, 111, 93, 255);
+        internal Color TeamColor(int ownerId) => ownerId < 0 ? Silver : SideColor(ownerId == ViewerId);
 
         private readonly GUIContent content = new();
         private readonly GUIStyle label = new()
@@ -83,12 +108,37 @@ namespace Mysterious_Cards.Combat
             GUI.Label(Box(center, width, size + 8), content, label);
         }
 
+        // 说明允许显式换行，长句按给定宽度折行，仅在仍然放不下时缩小字号。
+        private void Paragraph(Rect area, string value, Color color, int size = 15)
+        {
+            if (string.IsNullOrEmpty(value))
+                return;
+            label.normal.textColor = color;
+            label.fontStyle = FontStyle.Normal;
+            label.fontSize = size;
+            content.text = value;
+            label.wordWrap = true;
+            while (label.fontSize > 10 && label.CalcHeight(content, area.width) > area.height)
+                label.fontSize--;
+            GUI.Label(area, content, label);
+            label.wordWrap = false;
+        }
+
+        // 两个汉字在菱形的收口处容易碰边，和英雄头像共用横向名牌。
+        private void DrawSideTag(Vector2 at, string caption, Color team, Color rim, float stroke)
+        {
+            var box = Box(at, 38, 22);
+            Shape(box, Ink, 0, 5);
+            Shape(box, rim, stroke, 5);
+            Text(at, 32, caption, team, 13, true);
+        }
+
         private void DrawFrame(BoardGeometry geometry, Rect[] slots, int currentPlayer, Func<string, string> text,
             BoardState board, UnitState selected, int hover, ISet<int> legal, ISet<int> chosen, bool aiming)
         {
             for (int side = 0; side < 2; side++)
             {
-                var color = side == 0 ? Coral : Jade;
+                var color = TeamColor(side);
                 int row = side == 0 ? BoardState.HomeRows : BoardState.Rows - BoardState.HomeRows;
                 DrawFrontLine(geometry.GridPoint(row, 0), geometry.GridPoint(row, BoardState.Columns), color);
 
@@ -103,11 +153,14 @@ namespace Mysterious_Cards.Combat
                 // 换边会反转场外列顺序。标签按屏幕左右排，目标仍使用原始列号。
                 if (first.x > last.x)
                     (first, last) = (last, first);
-                var owner = new Vector2(first.xMin - 21, first.center.y);
-                Diamond(owner, 22, Fade(Ink, 0.85f));
-                Diamond(owner, 22, side == currentPlayer ? color : Fade(Brass, 0.68f), side == currentPlayer ? 2 : 1);
-                Text(owner, 26, side == 0 ? "P1" : "P2", color, 13, true, true);
+                var owner = new Vector2(first.xMin - 25, first.center.y);
+                DrawSideTag(owner, text(CombatText.TagKey(side, ViewerId)), color,
+                    side == currentPlayer ? color : Fade(Brass, 0.68f), side == currentPlayer ? 1.5f : 1);
                 Text(new Vector2(last.xMax + 25, owner.y), 44, text("test.hero"), Brass, 14, true, true);
+                if (hero is { AdvancingTurns: > 0 })
+                    DrawAdvancingClock(new Vector2(last.xMax + 68, owner.y), hero.AdvancingTurns);
+                if (hero is { IsStealthed: true })
+                    DrawStealthBadge(new Vector2(last.xMax + (hero.AdvancingTurns > 0 ? 108 : 68), owner.y), hero.StealthTurns);
 
                 for (int column = 0; column < BoardState.Columns; column++)
                 {
@@ -117,20 +170,29 @@ namespace Mysterious_Cards.Combat
                     bool valid = legal?.Contains(cell) == true;
                     bool numbered = chosen?.Contains(cell) == true;
                     bool marked = !withdrawing && selected == hero || numbered;
-                    var tint = marked ? Brass : valid ? side == currentPlayer ? Jade : Danger : color;
-                    bool focus = cell == hover;
+                    var tint = marked ? Brass : color;
+                    bool focus = cell == hover && (!Targeting || valid);
+                    if (Targeting && !valid && !marked)
+                    {
+                        DrawHeroSlot(slot, middle, Fade(color, 0.4f), true);
+                        continue;
+                    }
+                    if (WatchLinked(board, cell))
+                    {
+                        Shape(slot, Fade(Brass, 0.15f), 0, 10);
+                        Shape(slot, Brass, 1.8f, 10);
+                    }
                     bool active = focus || marked || valid;
                     if (active)
                     {
                         Shape(slot, Fade(Ink, 0.55f), 0, 12);
-                        Shape(slot, Fade(tint, focus ? 0.38f : 0.18f), 0, 12);
-                        Shape(slot, focus ? Paper : tint, focus ? 2 : 1.5f, 12);
+                        Shape(slot, Fade(tint, focus ? 0.52f : valid ? 0.32f : 0.18f), 0, 12);
+                        var edge = valid && !withdrawing ? Brass : tint;
+                        Shape(slot, focus ? Color.white : edge, focus ? 3 : 1.5f, 12);
                     }
 
                     // 选取序号和指向箭头共用窄槽，显示时让出皇冠的位置。
                     if (numbered || (focus && aiming))
-                        continue;
-                    if (middle && !focus && !aiming && DrawNotice(cell, Box(slot.center, slot.width - 6, 16)))
                         continue;
                     if (!active)
                     {
@@ -148,9 +210,69 @@ namespace Mysterious_Cards.Combat
                     }
                     DrawCrown(slot.center - Vector2.right * 4, 0.68f, marked ? Brass : Paper);
                     if (valid && !focus && !marked)
-                        Shape(Box(new Vector2(slot.xMax - 10, slot.center.y), 8, 8), tint, 1.5f, 4);
+                        DrawTarget(new Vector2(slot.xMax - 12, slot.center.y), side == ViewerId, false, false, 0.76f);
                 }
             }
+        }
+
+        // 从受保护的一端悬停时，列出全部守望者。场外英雄逐列判定。
+        internal bool WatchLinked(BoardState board, int cell)
+        {
+            if (Targeting || WatchHover < 0 || board == null)
+                return false;
+            if (cell == WatchHover)
+                return board.At(cell)?.TauntActive == true || board.TauntProtector(cell) >= 0;
+            return board.Protects(WatchHover, cell) || board.Protects(cell, WatchHover);
+        }
+
+        // 晋升和普通睡眠共用牌面上的 Zz。额外的时钟让两方都看得见剩余回合数。
+        private void DrawAdvancingClock(Vector2 center, int turns)
+        {
+            Shape(Box(center, 34, 18), Ink, 0, 7);
+            Shape(Box(center, 34, 18), Fade(Violet, 0.75f), 1, 7);
+            var dial = center - Vector2.right * 7;
+            Disc(dial, 5.5f, Violet, 1.3f);
+            Line(dial, dial + new Vector2(0, -3), Paper, 1.4f);
+            Line(dial, dial + new Vector2(3, 1), Paper, 1.4f);
+            Text(center + Vector2.right * 7, 14, turns.ToString(), Paper, 13, true);
+        }
+
+        // 花朵是格子的标记。单位站上来时，把它收至攻、血图标之间，换边后仍贴合牌底。
+        internal static Rect RoseIcon(BoardGeometry geometry, int cell, Rect tile, bool occupied)
+        {
+            float size = tile.width * (occupied ? 0.28f : 0.73f);
+            var center = occupied
+                ? geometry.CardPoint(cell, 0.5f, geometry.ViewerId == 1 ? 0.84f : 0.16f)
+                : tile.center - Vector2.up * 3;
+            return Box(center, size, size);
+        }
+
+        private void DrawRose(Rect icon, int owner, string ownerLabel = null, bool focused = false, bool dimmed = false)
+        {
+            var center = icon.center;
+            float radius = icon.width / 2;
+            Color team = TeamColor(owner);
+            Disc(center + Vector2.up * 2, radius + 1, Fade(Color.black, 0.46f));
+            Disc(center, radius, Ink);
+            Disc(center, radius - 1, Fade(team, 0.16f));
+            var rose = Artwork(AdvancementRecipe.RoseCardId);
+            if (rose)
+            {
+                float width = icon.width * (radius < 15 ? 0.88f : 0.8f);
+                DrawArtwork(Box(center, width, width), rose, false);
+            }
+            Disc(center, radius, team, radius < 15 ? 1.5f : 2);
+            if (ownerLabel != null)
+            {
+                if (focused && !dimmed)
+                    Disc(center, radius + 3, Paper, 1.5f);
+                var ownerTag = center + Vector2.up * (radius + 1);
+                Shape(Box(ownerTag, 27, 16), Ink, 0, 5);
+                Shape(Box(ownerTag, 27, 16), team, 1, 5);
+                Text(ownerTag, 25, ownerLabel, team, 11, true);
+            }
+            if (dimmed)
+                Disc(center, radius, Fade(Ink, 0.52f));
         }
 
         // 仅用两道穿过石缝的细线标明公共区，端点镶上对应阵营的颜色。
@@ -172,37 +294,31 @@ namespace Mysterious_Cards.Combat
         }
 
         // 七个落点共用一个场外英雄。静止时用金线串起冠冕与宝石，瞄准时单独点亮合法列。
-        private static void DrawHeroSlot(Rect slot, bool middle, Color tint)
+        private static void DrawHeroSlot(Rect slot, bool middle, Color tint, bool dimmed = false)
         {
             var center = slot.center;
             var gap = Vector2.right * (middle ? 14 : 9);
             var edge = Vector2.right * (slot.width / 2 - 1);
             if (edge.x > gap.x)
             {
-                Line(center - edge, center - gap, Fade(Brass, 0.55f));
-                Line(center + gap, center + edge, Fade(Brass, 0.55f));
+                Line(center - edge, center - gap, Fade(Brass, dimmed ? 0.22f : 0.55f));
+                Line(center + gap, center + edge, Fade(Brass, dimmed ? 0.22f : 0.55f));
             }
             if (middle)
             {
-                DrawCrown(center, 0.9f, Brass);
+                DrawCrown(center, 0.9f, dimmed ? Fade(Brass, 0.4f) : Brass);
                 return;
             }
 
             Diamond(center, 11, Fade(Ink, 0.84f));
-            Diamond(center, 11, Fade(Brass, 0.85f), 1);
+            Diamond(center, 11, Fade(Brass, dimmed ? 0.3f : 0.85f), 1);
             Diamond(center, 5, tint);
-        }
-
-        public void ShowResult(ActionResult result)
-        {
-            feedback = result != null && result.Success ? result : null;
-            startedAt = Time.unscaledTime;
         }
 
         // 终局绘制在战场中央，保留两侧的英雄展示位置。
         internal void DrawOutcome(Rect table, int winnerId, string title, string reason, string turn)
         {
-            var color = winnerId == 0 ? Coral : winnerId == 1 ? Jade : Brass;
+            var color = winnerId < 0 ? Brass : TeamColor(winnerId);
             var center = table.center;
             Shape(table, Fade(Ink, 0.63f));
             Shape(Box(center, 492, 222), Ink, 0, 6);
@@ -224,127 +340,46 @@ namespace Mysterious_Cards.Combat
             Text(center + Vector2.up * 80, 440, turn, Silver, 15, true);
         }
 
-        // 只读取结算事实。死亡数字停在原格，不能覆盖后来绑定到此格的新单位。
-        private void CollectFeedback(UnitView[] views, BoardState board, Func<string, string> text)
+        // 序号沿实际牌面顶边排列。边列的顶角会向内收，换边后取另一对顶角。
+        private Rect MarkerRow(BoardGeometry geometry, int cell, float cardHeight, bool repeated)
         {
-            if (feedback == null)
-                return;
-
-            float t = (Time.unscaledTime - startedAt) / 0.85f;
-            if (t >= 1)
-            {
-                feedback = null;
-                return;
-            }
-
-            int Locate(int id)
-            {
-                for (int i = 0; i < views.Length; i++)
-                    if (views[i] && views[i].State?.Id == id)
-                        return i;
-
-                // 场外英雄只有一份生命与护甲，整排只在中央入口提示一次。
-                for (int side = 0; side < 2; side++)
-                {
-                    int reserve = BoardState.Reserve(side, BoardState.Columns / 2);
-                    if (board?.TargetAt(reserve)?.Id == id)
-                        return reserve;
-                }
-
-                foreach (var item in feedback.Events)
-                    if (item.Kind == BattleEventType.Died && item.SourceId == id &&
-                        BoardState.Contains(item.Cell) && views[item.Cell] == null)
-                        return item.Cell;
-
-                return -1;
-            }
-
-            foreach (var items in messages)
-                items?.Clear();
-
-            foreach (var item in feedback.Events)
-            {
-                int cell = Locate(item.TargetId > 0 ? item.TargetId : item.SourceId);
-                if (cell < 0)
-                    continue;
-
-                void Add(string message, Color color)
-                {
-                    messages[cell] ??= new List<(string, Color)>();
-                    messages[cell].Add((message, color));
-                }
-
-                switch (item.Kind)
-                {
-                    case BattleEventType.Damage:
-                    case BattleEventType.Fatigue:
-                        if (item.Armor > 0)
-                            Add("-" + item.Armor, Armor);
-                        if (item.Amount > 0 || item.Armor == 0)
-                            Add("-" + item.Amount, Danger);
-                        break;
-                    case BattleEventType.Heal:
-                        Add("+" + item.Amount, Jade);
-                        break;
-                    case BattleEventType.Armor:
-                        Add(item.Amount.ToString("+0;-0;0"), Armor);
-                        break;
-                    case BattleEventType.Added:
-                        Add(text("log.Added"), Violet);
-                        break;
-                    case BattleEventType.Cleansed:
-                        Add(text("log.Cleansed"), Jade);
-                        break;
-                    case BattleEventType.Died:
-                        Add(text("log.Died"), Coral);
-                        break;
-                    case BattleEventType.Melee:
-                        Add(text("test.melee"), Coral);
-                        break;
-                }
-            }
+            float left = ViewerId == 1 ? 0 : 1;
+            var a = geometry.CardPoint(cell, left, left);
+            var b = geometry.CardPoint(cell, 1 - left, left);
+            float y = a.y + (repeated ? cardHeight * 0.12f : 5);
+            // 重复选取同一张牌时，右上角留给当前目标图标。
+            return new Rect(a.x + 3, y, b.x - a.x - 6 - (repeated ? 26 : 0),
+                Mathf.Clamp(cardHeight * 0.18f, 11, 15));
         }
 
-        // 选取序号和短时反馈共用牌顶，给箭尖和下方属性留出空间。
-        private static Rect MarkerRow(Rect card) =>
-            new(card.x + 2, card.y + 5, card.width - 4, Mathf.Clamp(card.height * 0.18f, 11, 15));
-
-        private bool DrawNotice(int cell, Rect area)
+        // 牌面右上角区分敌方目标、友方目标和待指定的施法者，左上角留给已选顺序。
+        private static void DrawTarget(Vector2 point, bool friendly, bool caster, bool focus, float scale)
         {
-            var items = messages[cell];
-            if (feedback == null || items == null || items.Count == 0)
-                return false;
-
-            float progress = Mathf.Clamp01((Time.unscaledTime - startedAt) / 0.85f);
-            var item = items[Mathf.Min(items.Count - 1, (int)(progress * items.Count))];
-            Shape(area, Fade(Ink, 0.94f), 0, 3);
-            // 数字颜色与血量、治疗、护甲一致，额外的盾形用来区分护甲变化。
-            var center = area.center;
-            float width = area.width - 2;
-            if (item.color == Armor && area.width >= 30)
+            var color = caster ? Violet : SideColor(friendly);
+            float r = (focus ? 12 : 10) * scale;
+            var ink = focus ? Ink : color;
+            Disc(point, r + 1, Ink);
+            Disc(point, r, focus ? Color.white : color, focus ? 0 : 1.6f);
+            if (caster)
             {
-                var shield = new Vector2(area.x + 7, center.y);
-                Shape(Box(shield - Vector2.up, 8, 6), Armor, 1.5f);
-                Line(shield + new Vector2(-3.5f, 1), shield + Vector2.up * 5, Armor, 1.5f);
-                Line(shield + new Vector2(3.5f, 1), shield + Vector2.up * 5, Armor, 1.5f);
-                center.x += 5;
-                width -= 10;
+                Diamond(point, r, ink);
+                Diamond(point, r * 0.48f, focus ? Color.white : Ink);
             }
-            Text(center, width, item.message, item.color, Mathf.FloorToInt(area.height), true);
-            return true;
-        }
-
-        private static void DrawEnemyTarget(Rect rect, bool hover)
-        {
-            var tint = Color.Lerp(Coral, Danger, 0.45f);
-
-            // 准星贴在上沿中央，避开牌面与选取序号。
-            var point = new Vector2(rect.center.x, rect.y - 1);
-            var accent = hover ? Paper : tint;
-            Shape(Box(point, 7, 7), Ink, 0, 3.5f);
-            Shape(Box(point, 6, 6), accent, 1, 3);
-            Shape(Box(point, 10, 1), accent);
-            Shape(Box(point, 1, 8), accent);
+            else if (friendly)
+            {
+                Shape(Box(point, r * 1.26f, r * 0.36f), ink);
+                Shape(Box(point, r * 0.36f, r * 1.26f), ink);
+            }
+            else
+            {
+                Disc(point, r * 0.52f, ink, 1.6f);
+                Shape(Box(point, r * 0.3f, r * 0.3f), ink);
+                for (int side = -1; side <= 1; side += 2)
+                {
+                    Shape(Box(point + Vector2.right * (r * 0.63f * side), r * 0.44f, 2), ink);
+                    Shape(Box(point + Vector2.up * (r * 0.63f * side), 2, r * 0.44f), ink);
+                }
+            }
         }
 
         // 箭身随世界中的 LineRenderer 渲染。逻辑画布只补起点和箭尖。
@@ -380,7 +415,8 @@ namespace Mysterious_Cards.Combat
         }
 
         // 已选槽用金底，悬停槽用阵营色。无施法者的魔法没有箭头，按合法落点预览下一序号。
-        private void DrawOrder(Rect[] cards, Rect[] slots, IReadOnlyList<int> targets, int hover, Color previewColor)
+        private void DrawOrder(BoardGeometry geometry, Rect[] cards, Rect[] slots,
+            IReadOnlyList<int> targets, int hover, Color previewColor)
         {
             for (int i = 0; i <= targets.Count; i++)
             {
@@ -401,8 +437,8 @@ namespace Mysterious_Cards.Combat
                 }
 
                 bool outside = BoardState.IsReserve(cell);
-                var row = outside ? slots[cell - BoardState.Size] : MarkerRow(cards[cell]);
-                // 同列重复选取时把序号分摊到可用宽度内，两次选择分居左右，留出箭尖。
+                var row = outside ? slots[cell - BoardState.Size] :
+                    MarkerRow(geometry, cell, cards[cell].height, count > 1);
                 // 极长的重复目标序列只显示最新几项，避免序号挤成一团。
                 int visible = Mathf.Max(1, Mathf.FloorToInt((row.width - 2) / 13));
                 previous -= Mathf.Max(0, count - visible);
@@ -423,12 +459,26 @@ namespace Mysterious_Cards.Combat
 
         public void Draw(Font font, Func<string, string> text, int currentPlayer, BoardGeometry geometry,
             Rect[] cells, Rect[] slots, Rect[] cards, UnitView[] views, int selected, int hover, ISet<int> legal,
-            IList<int> path, ISet<int> chosen, int blocker, IReadOnlyList<int> targets, TargetArrow arrow,
-            BoardState board, UnitState selectedUnit)
+            IList<int> path, ISet<int> chosen, IReadOnlyList<int> targets, TargetArrow arrow,
+            BoardState board, UnitState selectedUnit, BattleRules battle)
         {
             label.font = font;
-            CollectFeedback(views, board, text);
             DrawFrame(geometry, slots, currentPlayer, text, board, selectedUnit, hover, legal, chosen, arrow.Visible);
+
+            // 格心的路径、落点和瞄准箭头优先于地面标记。
+            if (battle != null)
+            {
+                for (int owner = 0; owner < 2; owner++)
+                {
+                    int cell = battle.Materials(owner).RoseCell;
+                    if (cell < 0)
+                        continue;
+                    var icon = RoseIcon(geometry, cell, cells[cell], views[cell]);
+                    DrawRose(icon, owner, views[cell] ? null : text(CombatText.TagKey(owner, ViewerId)), cell == hover, Targeting);
+                }
+                DrawFirePreview(geometry, cells);
+            }
+            DrawFeedback(cards, slots);
 
             if (path != null && BoardState.Contains(selected))
                 DrawPath(cells, selected, path);
@@ -439,30 +489,33 @@ namespace Mysterious_Cards.Combat
             int returning = selectedUnit != null && selectedUnit.IsOffBoard ? selectedUnit.ReturnCell : -1;
             for (int i = 0; i < cells.Length; i++)
             {
-                if (chosen?.Contains(i) == true)
-                    continue;
-
-                bool valid = legal?.Contains(i) == true && blocker != i;
                 if (!views[i])
                 {
                     if (i == returning)
                         DrawCrown(cells[i].center, 0.8f, Brass);
-                    else if (!valid && path?.Contains(i) != true)
-                        DrawNotice(i, Box(cells[i].center, cells[i].width - 4, 16));
                     continue;
                 }
 
-                if (valid && views[i].State.OwnerId != currentPlayer)
-                    DrawEnemyTarget(cells[i], hover == i);
-                if (!(hover == i && (targets?.Count > 0 || arrow.Visible)))
-                    DrawNotice(i, MarkerRow(cards[i]));
+                var frame = views[i].Surface.Frame;
+                var unit = views[i].State;
+                if (frame.Eligible || unit.AdvancingTurns > 0 && !Targeting)
+                {
+                    // 换边时牌片旋转 180°，从实际投影取右上角，边列也不会漂移。
+                    float right = ViewerId == 1 ? 1 : 0;
+                    var corner = geometry.CardPoint(i, right, 1 - right);
+                    if (frame.Eligible)
+                        DrawTarget(corner + new Vector2(-14, 15), !unit.IsAttackTargetFor(ViewerId),
+                            SelectingCaster, frame.Focused, 1);
+                    else
+                        DrawAdvancingClock(corner + new Vector2(-22, 14), unit.AdvancingTurns);
+                }
             }
 
             if (targets != null && targets.Count > 0)
             {
                 int next = legal?.Contains(hover) == true ? hover : -1;
-                var tint = arrow.Visible ? arrow.Tint : board.TargetAt(next)?.OwnerId == currentPlayer ? Jade : Coral;
-                DrawOrder(cards, slots, targets, next, tint);
+                var tint = arrow.Visible ? arrow.Tint : board.TargetAt(next)?.IsAttackTargetFor(currentPlayer) == false ? Jade : Coral;
+                DrawOrder(geometry, cards, slots, targets, next, tint);
             }
         }
 

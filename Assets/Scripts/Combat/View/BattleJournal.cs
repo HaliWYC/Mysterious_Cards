@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace Mysterious_Cards.Combat
 {
-    // 一条记录只对应一次已提交的指令。菜单中的结算明细另存，换图和重载界面不影响本局日志。
+    // 指令与回合开始时完成的晋升各记一次。菜单中的结算明细另存，换图和重载界面不影响本局日志。
     internal sealed class BattleJournal
     {
         internal const int Visible = 6;
@@ -40,24 +40,42 @@ namespace Mysterious_Cards.Combat
         internal sealed class Entry
         {
             internal readonly int Turn;
+            internal readonly bool Countered;
             internal readonly BattleEvent Fact;
             internal readonly CardState Source;
+            internal readonly CardDefinition SourceCard;
             internal readonly UnitState Caster;
             internal readonly UnitState[] Targets;
+            internal readonly BattleEventType? Reading;
+            internal bool? ReadingSucceeded;
 
             internal Entry(BattleRules battle, BattleAction action, ActionResult result, BattleEvent fact)
             {
                 Turn = battle.TurnNumber;
                 Fact = fact;
                 Source = battle.GetCard(fact.SourceId);
+                SourceCard = Source.Card;
+                // 被反制的法术也会有出牌记录，只有实际发动占卜才等待结果。
+                foreach (var start in result.Events)
+                    if (start.SourceId == fact.SourceId && start.Kind is
+                        BattleEventType.ScryStarted or BattleEventType.DreamStarted or BattleEventType.GoldStarted or
+                        BattleEventType.HarmStarted)
+                        Reading = start.Kind;
                 if (fact.Kind == BattleEventType.Played)
+                {
                     Caster = battle.GetUnit(action.SourceId);
+                    Countered = result.Events.Any(e => e.Kind == BattleEventType.Countered && e.SourceId == fact.SourceId);
+                }
 
                 // 保留手选顺序和同一角色的重复选取。自动选取时合并同一目标受到的多个效果。
-                if (action.Targets is { Length: > 0 })
+                // 同屏换手后也能查看旧日志。危机占卜即使被反制也不记录秘密目标。
+                if (SourceCard.Abilities.Any(a => a.Effects[0].Type == EffectType.PredictHarm))
+                    Targets = System.Array.Empty<UnitState>();
+                else if (action?.Targets is { Length: > 0 })
                     Targets = action.Targets.Select(battle.GetUnit).ToArray();
                 else if (fact.Kind == BattleEventType.Activated || Source.Card is not UnitDefinition)
-                    Targets = result.Events.Where(e => e.SourceId == fact.SourceId && e.TargetId > 0)
+                    Targets = result.Events.Where(e => e.SourceId == fact.SourceId && e.TargetId > 0 &&
+                            e.Kind != BattleEventType.Fatigue)
                         .Select(e => e.TargetId).Distinct().Select(battle.GetUnit).ToArray();
                 else
                     Targets = System.Array.Empty<UnitState>();
@@ -71,15 +89,35 @@ namespace Mysterious_Cards.Combat
             if (!result.Success)
                 return;
 
-            // 接敌时移动事件可能先于攻击，打出单位后也可能自动触发启封。
+            // 同一批次可能先结算梦境再打出牌，或同时结算多个金镑占卜。结果回填原图标。
+            bool recorded = false;
             foreach (var fact in result.Events)
             {
-                if (fact.Kind != BattleEventType.Played && fact.Kind != BattleEventType.Melee &&
-                    fact.Kind != BattleEventType.Activated)
+                BattleEventType? start = fact.Kind switch
+                {
+                    BattleEventType.ScryCorrect or BattleEventType.ScryFailed => BattleEventType.ScryStarted,
+                    BattleEventType.DreamCorrect or BattleEventType.DreamFailed => BattleEventType.DreamStarted,
+                    BattleEventType.GoldCorrect or BattleEventType.GoldFailed => BattleEventType.GoldStarted,
+                    BattleEventType.HarmCorrect or BattleEventType.HarmFailed => BattleEventType.HarmStarted,
+                    _ => null
+                };
+                if (start.HasValue)
+                {
+                    // 联机快照会重建角色对象。用来源副本与本次尚未完成的占卜匹配。
+                    var reading = entries.FindLast(e => e.Fact.SourceId == fact.SourceId && e.Reading == start &&
+                        !e.ReadingSucceeded.HasValue && (start != BattleEventType.ScryStarted || e.Fact.EntryId == fact.EntryId));
+                    if (reading != null)
+                        reading.ReadingSucceeded = fact.Kind is BattleEventType.ScryCorrect or BattleEventType.DreamCorrect
+                            or BattleEventType.GoldCorrect or BattleEventType.HarmCorrect;
+                }
+
+                // 没有玩家指令时只记晋升完成，材料刷新、抽牌与回合触发都留在结算明细。
+                if (recorded || fact.Kind != BattleEventType.Advanced && (action == null ||
+                    fact.Kind is not (BattleEventType.Played or BattleEventType.Melee or BattleEventType.Activated)))
                     continue;
 
                 entries.Add(new Entry(battle, action, result, fact));
-                return;
+                recorded = true;
             }
         }
     }
@@ -93,39 +131,65 @@ namespace Mysterious_Cards.Combat
         {
             internal readonly BattleJournal.Entry Entry;
             internal readonly CombatText Language;
-            internal readonly string Action;
+            internal readonly int ViewerId;
+            internal readonly string Heading;
             internal readonly string Turn;
-            internal readonly string Title;
             internal readonly string Caster;
+            internal readonly bool? ReadingSucceeded;
+            internal readonly string Reading;
             internal readonly string[] Targets;
+            internal readonly UnitTooltip Card;
 
-            internal JournalTip(BattleJournal.Entry entry, CombatText terms)
+            internal JournalTip(BattleJournal.Entry entry, CombatText terms, BoardOverlay overlay)
             {
                 Entry = entry;
                 Language = terms;
-                string Name(CardState unit) => unit is UnitState { IsHero: true }
-                    ? $"P{unit.OwnerId + 1}  " + terms.Text("test.hero")
-                    : $"P{unit.OwnerId + 1}  " + terms.Text("test." + unit.Card.CardId) + "  #" + unit.Id;
+                ViewerId = terms.ViewerId;
+                Card = new UnitTooltip(entry, terms, overlay);
+                string Name(CardState unit) => terms.OwnerName(unit.OwnerId) + "  " +
+                    (unit is UnitState { IsHero: true } hero
+                        ? terms.UnitName(hero)
+                        : terms.Text("test." + unit.Card.CardId) + "  #" + unit.Id);
 
+                string sourceName = entry.Source is UnitState { IsHero: false }
+                    ? Card.Name + "  #" + entry.Source.Id : Card.Name;
                 string verb = entry.Fact.Kind switch
                 {
-                    BattleEventType.Played => terms.Text("log.Played"),
+                    BattleEventType.Advanced => terms.Text("log.Advanced"),
+                    BattleEventType.Played => terms.Text(entry.Countered ? "log.Countered" : "log.Played"),
                     BattleEventType.Melee => terms.Text("test.journalAttack"),
                     _ => terms.Text("test.journalCast")
                 };
-                Action = $"P{entry.Fact.PlayerId + 1}   {verb}";
+                string title = sourceName;
                 Turn = terms.Text("test.turn") + " " + entry.Turn.ToString("00");
-                if (entry.Fact.Kind == BattleEventType.Activated)
+                if (entry.Fact.Kind == BattleEventType.Advanced)
                 {
-                    Title = terms.Text("test." + entry.Fact.EntryId);
-                    Caster = Name(entry.Source);
+                    Caster = terms.Text("test.advanceLearned") + "   " + terms.Text("test." + entry.Fact.EntryId);
+                }
+                else if (entry.Fact.Kind == BattleEventType.Activated)
+                {
+                    title = terms.Text("test." + entry.Fact.EntryId);
+                    Caster = terms.OwnerName(entry.Source.OwnerId) + "  " + sourceName;
                 }
                 else
                 {
-                    Title = entry.Source is UnitState unit ? Name(unit) : terms.Text("test." + entry.Source.Card.CardId);
+                    if (entry.SourceCard.TargetsCell && BoardState.Contains(entry.Fact.Cell))
+                        title += "   " + terms.TargetLocation(entry.Fact.Cell);
                     if (entry.Caster != null)
                         Caster = Name(entry.Caster);
                 }
+                Heading = $"{terms.OwnerName(entry.Fact.PlayerId)}   {verb}   {title}";
+                ReadingSucceeded = entry.ReadingSucceeded;
+                if (entry.Reading.HasValue)
+                    Reading = terms.Text(ReadingSucceeded switch
+                    {
+                        true => "test.readingSuccess",
+                        false => "test.readingFailure",
+                        null => "test.readingStarted"
+                    });
+                var revelation = terms.RevelationStatus(entry.Fact, entry.SourceCard);
+                if (revelation != null)
+                    Reading = Reading == null ? revelation : Reading + "    ·    " + revelation;
                 Targets = entry.Targets.Select(Name).ToArray();
             }
         }
@@ -138,11 +202,11 @@ namespace Mysterious_Cards.Combat
             {
                 var entry = journal[newest - row];
                 var icon = BattleJournal.Icon(screen, row);
-                var team = entry.Fact.PlayerId == 0 ? Coral : Jade;
+                var team = TeamColor(entry.Fact.PlayerId);
                 Shape(Box(icon.center, icon.width + 6, icon.height + 6), Ink, 0, 5);
                 if (row == hoverRow)
                     Shape(Box(icon.center, icon.width + 9, icon.height + 9), Brass, 2, 6);
-                DrawPortrait(icon, entry.Source.Card, team);
+                DrawPortrait(icon, entry.SourceCard, team);
                 DrawJournalBadge(icon.max - new Vector2(10, 10), entry.Fact.Kind, team);
             }
 
@@ -153,8 +217,9 @@ namespace Mysterious_Cards.Combat
             }
 
             var hovered = journal[newest - hoverRow];
-            if (journalTip?.Entry != hovered || journalTip.Language != terms)
-                journalTip = new JournalTip(hovered, terms);
+            if (journalTip?.Entry != hovered || journalTip.Language != terms || journalTip.ViewerId != terms.ViewerId ||
+                journalTip.ReadingSucceeded != hovered.ReadingSucceeded)
+                journalTip = new JournalTip(hovered, terms, this);
             DrawJournalTip(screen, BattleJournal.Icon(screen, hoverRow), journalTip, journal.MaxOffset > 0);
         }
 
@@ -165,7 +230,9 @@ namespace Mysterious_Cards.Combat
             Disc(center, 12, team, 1.5f);
             var x = Vector2.right;
             var y = Vector2.up;
-            if (kind == BattleEventType.Played)
+            if (kind == BattleEventType.Advanced)
+                DrawCrown(center, 0.65f, Brass);
+            else if (kind == BattleEventType.Played)
             {
                 Shape(Box(center - x * 2 - y, 8, 10), Brass, 1.5f);
                 Shape(Box(center + x * 2 + y, 8, 10), Ink);
@@ -191,13 +258,15 @@ namespace Mysterious_Cards.Combat
 
         private void DrawJournalTip(Rect screen, Rect icon, JournalTip tip, bool scroll)
         {
-            const float width = 258;
+            const float width = UnitTooltip.Width;
             const float targetHeight = 42;
-            float body = tip.Caster == null ? 87 : 108;
-            float height = body + tip.Targets.Length * targetHeight + (scroll ? 28 : 0);
-            // 英雄状态与下方指令区之间留出安全边距。多目标按实际选取顺序逐行绘制。
-            float top = screen.yMin + 142;
-            const float bottom = 628;
+            float body = tip.Caster == null ? 45 : 74;
+            if (tip.Reading != null)
+                body += 27;
+            float cardTop = body + tip.Targets.Length * targetHeight;
+            float height = cardTop + tip.Card.CardHeight + (scroll ? 28 : 0);
+            float top = screen.yMin + 138;
+            float bottom = screen.yMax - 162;
             float scale = Mathf.Min(1, (bottom - top) / height);
             float y = Mathf.Clamp(icon.center.y - height * scale / 2, top, bottom - height * scale);
             var corner = new Vector2(icon.xMax + 22, y);
@@ -206,7 +275,7 @@ namespace Mysterious_Cards.Combat
             GUI.matrix = matrix * Matrix4x4.TRS(corner, Quaternion.identity, Vector3.one * scale);
             try
             {
-                var team = tip.Entry.Fact.PlayerId == 0 ? Coral : Jade;
+                var team = TeamColor(tip.Entry.Fact.PlayerId);
                 var rect = new Rect(0, 0, width, height);
                 Shape(new Rect(2, 5, width, height), Fade(Color.black, 0.46f), 0, 8);
                 Shape(rect, Ink, 0, 7);
@@ -216,27 +285,33 @@ namespace Mysterious_Cards.Combat
                 Diamond(anchor, 11, Brass, 1.5f);
                 Diamond(anchor, 5, team);
                 label.alignment = TextAnchor.MiddleLeft;
-                Text(new Vector2(81, 21), 128, tip.Action, team, 16, true);
+                Text(new Vector2(116, 21), 200, tip.Heading, team, 16, true);
                 label.alignment = TextAnchor.MiddleRight;
                 Text(new Vector2(width - 62, 21), 90, tip.Turn, Silver, 14);
                 label.alignment = TextAnchor.MiddleLeft;
-                Line(new Vector2(16, 39), new Vector2(width - 16, 39), Fade(Brass, 0.4f));
-                Text(new Vector2(width / 2, 62), width - 32, tip.Title, Paper, 20, true);
                 if (tip.Caster != null)
-                    Text(new Vector2(width / 2, 86), width - 32, tip.Caster, Silver, 15);
+                    Text(new Vector2(width / 2, 49), width - 32, tip.Caster, Silver, 15);
+                if (tip.Reading != null)
+                {
+                    var color = tip.ReadingSucceeded switch { true => Jade, false => Coral, null => Brass };
+                    Text(new Vector2(width / 2, body - 23), width - 32, tip.Reading, color, 16, true);
+                }
 
                 for (int i = 0; i < tip.Targets.Length; i++)
                 {
                     var unit = tip.Entry.Targets[i];
-                    var tint = unit.OwnerId == 0 ? Coral : Jade;
+                    var tint = TeamColor(unit.OwnerId);
                     float center = body + targetHeight * i + 13;
                     Text(new Vector2(26, center), 22, "→", Brass, 18, true);
                     DrawPortrait(new Rect(44, center - 16, 26, 32), unit.Card, tint);
-                    Text(new Vector2(161, center), 162, tip.Targets[i], tint, 16, true);
+                    Text(new Vector2(196, center), 232, tip.Targets[i], tint, 16, true);
                 }
 
                 if (scroll)
                     Text(new Vector2(width / 2, height - 18), width - 32, tip.Language.Text("test.journalScroll"), Silver, 13);
+                Line(new Vector2(16, cardTop), new Vector2(width - 16, cardTop), Fade(Brass, 0.4f));
+                GUI.matrix *= Matrix4x4.Translate(Vector3.up * cardTop);
+                DrawTooltipPanel(tip.Card);
             }
             finally
             {

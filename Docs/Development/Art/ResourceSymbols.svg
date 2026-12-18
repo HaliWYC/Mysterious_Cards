@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="768" height="512" viewBox="0 0 384 256" stroke-linejoin="round" stroke-linecap="round">
+  <title>诡秘卡牌风格 · 魔药、金镑和灵性</title>
+  <desc>每格 128 × 128。空瓶与满瓶、耗尽的金币与金币、空灵性与满灵性分别对齐。</desc>
+  <defs>
+    <path id="star" d="M0-12 Q2-2 11 0 Q2 2 0 12 Q-2 2-11 0 Q-2-2 0-12Z"/>
+    <g id="flask">
+      <path d="M45 16L43 10Q43 5 49 5H79Q86 5 85 11L82 20Z" fill="#a65f35" stroke="#231521" stroke-width="5"/>
+      <path d="M48 9H73L70 16H50Z" fill="#ecaf62"/>
+      <path d="M46 27H82V40C120 57 119 104 83 119Q64 125 45 119C9 104 8 57 46 40Z"
+            fill="#8876ab" stroke="#161426" stroke-width="6"/>
+      <path d="M48 31H80V44C116 63 111 102 81 116Q64 121 47 116C17 102 12 63 48 44Z" fill="#ece2ff"/>
+      <path d="M52 33H76V47C108 60 108 101 77 112Q64 116 51 112C20 101 20 60 52 47Z"/>
+    </g>
+    <g id="glass">
+      <path d="M47 44L43 35H85L81 44L65 52Z" fill="#241b36"/>
+      <rect x="37" y="17" width="54" height="18" rx="6" fill="#a95a28" stroke="#271828" stroke-width="5"/>
+      <path d="M43 20H85Q89 20 87 28H41Q39 20 43 20" fill="#ffce67"/>
+      <path d="M48 21H57V28H48Z" fill="#fff5af"/>
+      <path d="M63 29L75 39L63 52L52 39Z" fill="#ffc966" stroke="#332033" stroke-width="4"/>
+      <path d="M63 35L68 39L63 45L58 39Z" fill="#9954d1"/>
+      <path d="M33 77Q34 63 45 57" fill="none" stroke="#fffaff" stroke-width="7"/>
+      <circle cx="34" cy="89" r="3.6" fill="#f5f2ff"/>
+      <path d="M94 91Q91 100 82 105" stroke="#e4caff" stroke-width="4.5" fill="none"/>
+    </g>
+
+    <g id="coin">
+      <path d="M2 1V15C3 32 67 32 68 15V1Z" stroke="#43202a" stroke-width="5" fill="#c56f1b"/>
+      <path d="M8 10L27 14V24Q18 24 8 20Z" fill="#ffa923"/>
+      <path d="M14 13L20 14V23L14 22Z" fill="#ffe885"/>
+      <path d="M53 13L58 11V21L53 22Z" fill="#ed9622"/>
+      <ellipse cx="35" cy="1" rx="33" ry="13" fill="#ffce40" stroke="#48202a" stroke-width="5"/>
+      <ellipse cx="35" cy="1" rx="29" ry="9" fill="#fff18c"/>
+      <ellipse cx="35" cy="1" rx="20" ry="5" fill="#ec9220"/>
+    </g>
+    <g id="purse">
+      <use xlink:href="#coin" x="6" y="70"/>
+      <use xlink:href="#coin" x="6" y="52"/>
+      <use xlink:href="#coin" x="6" y="34"/>
+      <use xlink:href="#coin" x="51" y="86"/>
+      <use xlink:href="#coin" x="51" y="68"/>
+    </g>
+
+    <path id="mind" d="M34 35C38 18 53 14 64 20C78 13 92 23 94 31C109 32 116 45 114 55C124 66 117 84 105 86Q80 82 65 83C55 92 43 93 33 82C13 86 2 64 14 51Q16 35 34 35Z"/>
+    <g id="brain">
+      <path d="M58 76Q65 92 79 111Q87 118 94 108L88 82Z" stroke="#101724" stroke-width="6"/>
+      <path d="M70 82Q69 101 91 102C108 102 113 92 107 80L91 71Z" stroke="#101724" stroke-width="6"/>
+      <path d="M80 90Q89 95 98 91" fill="none" stroke="#144151" stroke-width="5"/>
+      <use xlink:href="#mind" stroke="#101724" stroke-width="10"/>
+      <use xlink:href="#mind" stroke="#a6f5df" stroke-width="4.5"/>
+      <path d="M35 35Q31 43 36 47M64 20C66 30 59 39 52 39M94 32Q84 33 84 42M114 56Q106 51 101 58
+               M33 82C27 69 36 59 47 61Q58 62 58 53M65 83Q63 69 78 67C91 66 93 56 91 53
+               M79 68Q90 68 91 76M72 52Q76 42 69 37"
+            fill="none" stroke="#154252" stroke-width="6.5"/>
+      <path d="M22 54Q22 46 28 44M44 32Q47 26 54 27" fill="none" stroke="#dbfff5" stroke-width="5"/>
+    </g>
+  </defs>
+
+  <use xlink:href="#flask" fill="#34294a"/>
+  <use xlink:href="#glass"/>
+  <use xlink:href="#purse" x="128"/>
+  <use xlink:href="#brain" x="256" fill="#23616b"/>
+
+  <g transform="translate(0 128)">
+    <use xlink:href="#flask" fill="#9c53ef"/>
+    <path d="M52 47V39H76V47Q100 58 99 83C86 104 49 113 30 87Q24 60 52 47Z" fill="#c384ff"/>
+    <use xlink:href="#star" transform="translate(61 85) scale(1.35)" fill="#fff4fc"/>
+    <circle cx="77" cy="65" r="5.5" fill="#f8deff"/>
+    <use xlink:href="#glass"/>
+  </g>
+  <g transform="translate(128 128)">
+    <use xlink:href="#purse"/>
+    <use xlink:href="#star" x="89" y="31" fill="#fff4ac"/>
+    <use xlink:href="#star" transform="translate(106 45) scale(.55)" fill="#ffd444"/>
+  </g>
+  <g transform="translate(256 128)">
+    <use xlink:href="#brain" fill="#46e7c3"/>
+  </g>
+</svg>

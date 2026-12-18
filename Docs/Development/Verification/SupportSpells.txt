@@ -1,0 +1,40 @@
+2026-12-14 · Unity 6000.6.0f1 · 月露、占卜和雾幕
+隔离工程副本 · macOS Metal · 临时测试构建
+
+PASS 治疗魔法 一费恢复指定友军五点生命，场外英雄只记录实际回复量
+PASS 抽牌魔法 三费无目标抽两张，预览不抽牌，满手时先腾出施法牌的位置
+PASS 抽牌疲劳 空库逐张扣英雄生命，保留护罩与护甲，首次疲劳致死即停止
+PASS 抽牌遗响 对方回合触发的抽牌仍由能力拥有者取牌
+PASS 玩家目标槽 抽牌只绑定玩家，与手选护罩共用同一能力时仍只需选一次友军
+PASS 英雄护罩 进退场保留护罩，场外跨列受击共用同一层且不反击
+PASS 护罩与近战 一费保护单个友军且不叠层，普攻与反击分别先破盾，再次交锋才扣护甲和血
+PASS 护罩与能力 零伤与减益不消耗护罩，同次能力只挡第一段伤害，减益照常生效
+通过 129/129，失败 0
+
+CombatSceneChecks PASS · 5 个场景 · 2 位英雄，2 副牌，10 种卡，6 张语言表。
+
+CombatSessionChecks PASS 6 starts x 2 sessions， 12 map switches, 12 UI reloads, 12 frame checks for both players, 12 edit state restores
+
+MistShield 1440x900 · 1363 项断言（含重复检查） · CombatPlayChecks PASS · exit 0
+PASS seed 995545 opens with a scout, heal, shield and draw on both sides
+PASS both one-gold shields persist after feedback, with a visible non-interactive overlay and no armor icon
+PASS the rectangular barrier extends three local units past each edge of the team frame
+PASS Conduit hit 1 resolves as ShieldBroken on the scout alone
+PASS Conduit hit 2 resolves as Damage on the scout alone
+PASS Insight previews drawing two cards over the whole battlefield without naming a recipient
+PASS Insight spends three gold and one hand slot, then draws two on drop over an enemy
+PASS Mend highlights the wounded friendly scout and excludes its opponent
+PASS Mend costs one gold and restores only the three missing health out of five
+
+MistShield 1280x720 · 1363 项断言（含重复检查） · CombatPlayChecks PASS · exit 0
+PASS seed 995545 opens with a scout, heal, shield and draw on both sides
+PASS both one-gold shields persist after feedback, with a visible non-interactive overlay and no armor icon
+PASS the rectangular barrier extends three local units past each edge of the team frame
+PASS Conduit hit 1 resolves as ShieldBroken on the scout alone
+PASS Conduit hit 2 resolves as Damage on the scout alone
+PASS Insight previews drawing two cards over the whole battlefield without naming a recipient
+PASS Insight spends three gold and one hand slot, then draws two on drop over an enemy
+PASS Mend highlights the wounded friendly scout and excludes its opponent
+PASS Mend costs one gold and restores only the three missing health out of five
+
+Unity 自动更新了隔离副本中的渲染管线设置，未带回工作区。两次 Player 测试结束后均有线程清理提示，进程正常退出。本轮未构建 Windows 版本。

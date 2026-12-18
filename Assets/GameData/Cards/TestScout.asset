@@ -14,6 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Mysterious_Cards.Cards.UnitCardData_SO
   cardId: scout
   cardRarity: 0
+  isDivination: 0
+  isToken: 0
+  isKnife: 0
+  evanescent: 0
   cardName:
     m_TableReference:
       m_TableCollectionName: GUID:3d10e115ca3e84d84909ed35765d637e
@@ -23,7 +27,7 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
-  artwork: {fileID: 760950794299654241, guid: b1417f887cff4770bfbc2c77699cfeb4, type: 3}
+  artwork: {fileID: 760950794299654241, guid: 889f2deb19c54a3894cb3ae2f8972eea, type: 3}
   description:
     m_TableReference:
       m_TableCollectionName: GUID:3d10e115ca3e84d84909ed35765d637e
@@ -40,21 +44,62 @@ MonoBehaviour:
     type: 1
     pathway: 0
   cardAbilities:
-  - entryId: echoes
-    template: {fileID: 11400000, guid: eb2c21d305dc446b92ecd8eac72cce7c, type: 2}
+  - entryId: resonance
+    description:
+      m_TableReference:
+        m_TableCollectionName: GUID:a5079a9b8ab91405ca0df7b0342cc402
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: test.scout.resonance.desc
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    successDescription:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    failureDescription:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    template: {fileID: 11400000, guid: bed24ae7899b4b6f9f5df9f001a5556d, type: 2}
     cost:
       gold: 0
       spirituality: 0
-    targets: 03000000
+    chargeCost: 1
+    revelation: 0
+    range: 0
+    targets: 02000000i
     effects:
     - targetIndex: 0
-      effect: {fileID: 11400000, guid: ce6e531ff326415c8bebf5868f88b662, type: 2}
-  baseMaxHealth: 6
-  baseAttack: 3
+      effect: {fileID: 11400000, guid: ba25a46c1bfd45539031f4b242444de9, type: 2}
+  sequence: 9
+  archiveTags: []
+  derivatives: []
+  baseMaxHealth: 3
+  baseAttack: 1
   baseArmor: 0
-  baseMovementRange: 2
+  baseMovementRange: 1
   baseMovesPerTurn: 1
-  baseAttacksPerTurn: 2
+  baseAttacksPerTurn: 1
   abilityRange: 3
   actionType: 0
-  creatureTypes: 01000000
+  keywords: []
+  canInfiltrate: 0
+  chargeRules:
+  - {fileID: 11400000, guid: 083e1d77861d4adaa70d2f2083d43c05, type: 2}
+  chargeLimit: 0
+  creatureTypes: 01000000i
+  references:
+    version: 2
+    RefIds: []

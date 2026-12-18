@@ -27,6 +27,106 @@ MonoBehaviour:
     m_Key: cardAbility.Activate
     m_Metadata:
       m_Items: []
+  - m_Id: 1800000000700
+    m_Key: cardAbility.Unseal.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000701
+    m_Key: cardAbility.Echoes.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000702
+    m_Key: cardAbility.Activate.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000703
+    m_Key: test.guard.unseal.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000704
+    m_Key: test.guard.echoes.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000705
+    m_Key: test.scout.echoes.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000706
+    m_Key: test.adept.unseal.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000707
+    m_Key: test.adept.shot.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000708
+    m_Key: test.adept.heal.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000709
+    m_Key: test.adept.cleanse.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000710
+    m_Key: test.adept.mark.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000711
+    m_Key: test.adept.link.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000712
+    m_Key: cardAbility.Advance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000713
+    m_Key: cardAbility.Advance.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000950
+    m_Key: cardAbility.Passive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000000951
+    m_Key: cardAbility.Passive.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001104
+    m_Key: test.scout.resonance.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001214
+    m_Key: test.mistwalker.unseal.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001411
+    m_Key: cardAbility.Fulfillment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001412
+    m_Key: cardAbility.Fulfillment.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001413
+    m_Key: test.fateReader.fulfillment.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001414
+    m_Key: test.clubReceptionist.fulfillment.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000001415
+    m_Key: test.mysticEnthusiast.fulfillment.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002101
+    m_Key: trigger.HeroProtected.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800000002103
+    m_Key: trigger.ActiveMove.desc
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

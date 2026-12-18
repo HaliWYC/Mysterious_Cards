@@ -103,17 +103,29 @@ internal static partial class CombatTests
 
     private static string Snapshot(BattleRules battle)
     {
+        var scry = battle.ScryFor(battle.CurrentPlayer);
         var values = new List<string>
         {
-            $"{battle.CurrentPlayer}/{battle.TurnNumber}/{battle.ExecutionId}/{battle.IsFinished}/{battle.WinnerId}"
+            $"{battle.CurrentPlayer}/{battle.TurnNumber}/{battle.ExecutionId}/{battle.IsFinished}/{battle.WinnerId}",
+            $"{battle.PendingGoldTargets}/{battle.PendingGoldDamage}",
+            scry == null ? "-" : $"{scry.EntryId}/{scry.GuessIndex}/{scry.Correct}/{scry.RejectedIndex}/{scry.Revealed}/{scry.Protected}/" +
+                string.Join(",", scry.Cards.Select(card => card.CardId))
         };
+        values.AddRange(battle.Fires.Select(f =>
+            $"fire/{f.Center}/{f.Radius}/{f.OwnerId}/{f.SourceId}/{f.Damage}/{f.TurnsP1}/{f.TurnsP2}"));
         for (int side = 0; side < 2; side++)
         {
             var player = battle.Player(side);
-            values.Add($"{player.Gold}/{player.MaxGold}/{player.Spirituality}/{player.MaxSpirituality}/{player.TurnsTaken}");
+            values.Add($"{player.Gold}/{player.MaxGold}/{player.TemporaryGold}/{player.PendingGold}/" +
+                $"{player.Spirituality}/{player.MaxSpirituality}/{player.TurnsTaken}/{player.Revelation}");
             values.Add($"{player.DeckCount}/{player.DiscardCount}/{player.Fatigue}/" +
-                string.Join(",", player.Hand.Select(c => $"{c.Id}:{c.OwnerId}:{c.Card.CardId}:{c.DrawnTurn}")));
+                string.Join(",", player.Hand.Select(c => $"{c.Id}:{c.OwnerId}:{c.Card.CardId}:{c.DrawnTurn}:{c.IsSealed}")));
+            if (battle.HasDecks)
+                values.Add(string.Join(",", player.PeekTop(player.DeckCount).Select(c => c.Id)));
             var hero = battle.Hero(side);
+            var materials = battle.Materials(side);
+            values.Add($"{materials.Started}/{materials.GoatCell}/{materials.RoseCell}/{materials.GoatTurns}/" +
+                $"{materials.RoseTurns}/{materials.Choice?.EntryId}/{hero?.HeroSequence}/{hero?.AdvancingTurns}");
             if (hero != null && (hero.IsDead || hero.IsOffBoard))
                 Record("hero" + side, hero);
             for (int column = 0; column < BoardState.Columns; column++)
@@ -130,11 +142,13 @@ internal static partial class CombatTests
         void Record(string cell, UnitState u)
         {
             var t = u.Turn;
-            values.Add($"{cell}/{u.Id}/{u.OwnerId}/{u.CurrentHealth}/{u.MaxHealth}/{u.CurrentArmor}/{u.Attack}/" +
+            values.Add($"{cell}/{u.Id}/{u.OwnerId}/{u.CurrentHealth}/{u.MaxHealth}/{u.CurrentArmor}/{u.HasShield}/{u.Attack}/" +
                 $"{u.IsSleeping}/{u.IsDead}/{u.IsOffBoard}/{u.ReturnCell}/{u.MovementRange}/{u.AbilityRange}/" +
-                $"{u.MovesLeft}/{u.AttacksLeft}/{t.TurnNumber}/{t.MovesUsed}/{t.AttacksUsed}/{t.ActionsSpent}/" +
+                $"{u.MovesLeft}/{u.TemporaryMovement}/{u.AttacksLeft}/{t.TurnNumber}/{t.MovesUsed}/{t.AttacksUsed}/{t.ActionsSpent}/{t.ScryUsed}/" +
+                $"{u.Digestion}/{u.ConsecutiveFailures}/{u.Charges}/{t.ChargeUsed}/{u.StealthTurns}/" +
+                $"{u.CompletedActs}/{t.StepsMoved}/{t.HasAttacked}/{t.MovedAfterAttack}/{t.Dance}/" +
                 string.Join(",", u.Statuses.Select(s => $"{s.SourceId}:{s.Effect.StatusId}:{s.RemainingTurns}")) + "/" +
-                string.Join(",", u.Card.Abilities.Select(a => u.Uses(a.EntryId))));
+                string.Join(",", u.Card.Abilities.Select(a => $"{u.Uses(a.EntryId)}:{u.ScryCooldown(a.EntryId)}")));
         }
 
         return string.Join("|", values);
@@ -807,10 +821,14 @@ internal static partial class CombatTests
             Equal("Damage,Added", string.Join(",", result.Events.Select(e => e.Kind)
                 .Where(kind => kind == BattleEventType.Damage || kind == BattleEventType.Added)));
             Equal(true, battle.BeginTurn(1, 2));
-            Accept(battle, Cast(battle, 2, "boost", 1));
+            var strengthened = Accept(battle, Cast(battle, 2, "boost", 1));
+            Equal(3, strengthened.Events.Single(e => e.Kind == BattleEventType.Modified).Modifiers.Attack);
             Equal(4, target.Attack);
             Accept(battle, Cast(battle, 2, "clean", 1));
             Equal((0, 5), (target.Statuses.Count, target.Attack));
+            // 净化后仍能从当时的事件读取减益量，持续回合数不是属性变化值。
+            var applied = result.Events.Single(e => e.Kind == BattleEventType.Added);
+            Equal((-1, 2), (applied.Modifiers.Attack, applied.Amount));
         });
 
         Test("C-28", "二槽预检不扣费，结算中跳过死亡目标并继续治疗", () =>
@@ -913,6 +931,80 @@ internal static partial class CombatTests
                 Equal((-1, -1), (battle.Board.Position(a), battle.Board.Position(b)));
                 Equal((2, 2), (survivorA.CurrentArmor, survivorB.CurrentArmor));
             }
+        });
+    }
+
+    private static void ActionIndicators()
+    {
+        var basic = UnitActions.Move | UnitActions.Melee;
+        var all = basic | UnitActions.Ability;
+        var shot = new AbilityDefinition("hit", 1, AbilityTrigger.Activate, new[] { Enemy },
+            new[] { damage }, new ResourceCost(0, 1));
+        var caster = new UnitDefinition("caster", 10, 2, 0, 2, 1, 1, 3, new[] { shot }, ActionType.Ranged);
+
+        Test("行动提示-1", "移动和出手独立，普攻与能力互斥，同回合不能重复，换手刷新", () =>
+        {
+            var battle = Ready((0, 0, caster), (3, 1, caster));
+            var actor = battle.Board.At(0);
+            string before = Snapshot(battle);
+            Equal((all, all), battle.ActionsAt(0));
+            Equal((UnitActions.None, UnitActions.None), battle.ActionsAt(3));
+            Equal(before, Snapshot(battle));
+            Accept(battle, BattleAction.Move(0, actor.Id, 1, 2));
+            var attacks = UnitActions.Melee | UnitActions.Ability;
+            Equal((attacks, attacks), battle.ActionsAt(2));
+            Reject(battle, BattleAction.Move(0, actor.Id, 1), FailureReason.NoMoves);
+            Accept(battle, Hit(battle, 2, 3));
+            Reject(battle, Cast(battle, 2, "hit", 3), FailureReason.NoAttacks);
+            Equal((UnitActions.None, UnitActions.None), battle.ActionsAt(2));
+            Equal(true, battle.BeginTurn(1, 2));
+            Equal((all, all), battle.ActionsAt(3));
+            Accept(battle, Cast(battle, 3, "hit", 2));
+            Reject(battle, Hit(battle, 3, 2), FailureReason.NoAttacks);
+            Equal((UnitActions.Move, UnitActions.Move), battle.ActionsAt(3));
+            Accept(battle, BattleAction.Move(1, battle.Board.At(3).Id, 4));
+            Equal(true, battle.BeginTurn(0, 3));
+            Equal((all, all), battle.ActionsAt(2));
+        });
+
+        Test("行动提示-2", "同阵营单位消耗最后的灵性会熄灭其余能力，不影响移动和普攻", () =>
+        {
+            var battle = new BattleRules(new[] { caster }, spirituality: 1);
+            battle.Spawn("caster", 0, 0);
+            battle.Spawn("caster", 0, 1);
+            battle.Spawn("caster", 1, 3);
+            Equal(true, battle.BeginTurn(0, 1));
+            Equal((all, all), battle.ActionsAt(0));
+            Accept(battle, Cast(battle, 1, "hit", 3));
+            Equal((all, basic), battle.ActionsAt(0));
+            Equal(0, battle.Player(0).Spirituality);
+        });
+
+        Test("行动提示-3", "无法离开包围、隔位不能普攻，友军不挡射线，场外英雄按列判断", () =>
+        {
+            var ally = Unit("ally");
+            var battle = Ready((0, 0, caster), (1, 0, ally), (7, 0, ally), (8, 0, ally), (2, 1, ally));
+            Equal((all, UnitActions.Ability), battle.ActionsAt(0));
+            var reserve = new BattleRules(new[] { caster });
+            reserve.Spawn("caster", 0, 31);
+            reserve.SpawnReserveHero(1, ally);
+            Equal(true, reserve.BeginTurn(0, 1));
+            Equal((all, all), reserve.ActionsAt(31));
+            Accept(reserve, reserve.MeleeAt(reserve.Board.At(31), BoardState.Reserve(1, 3)));
+            Equal(8, reserve.Hero(1).CurrentHealth);
+        });
+
+        Test("行动提示-4", "多目标缺少友军或射线受阻时保留暗星，自动能力不算主动", () =>
+        {
+            var drain = new AbilityDefinition("drain", 2, AbilityTrigger.Activate, new[] { Enemy, Ally },
+                new[] { damage, new EffectDefinition(EffectType.Heal, 3, 1) });
+            var magic = Ranged(new[] { drain });
+            var ally = Unit("ally", abilities: new[] { Auto("echo", AbilityTrigger.Echoes, FirstAlly, heal) });
+            var battle = Ready((0, 0, magic), (1, 1, ally), (2, 0, ally));
+            Equal((all, basic), battle.ActionsAt(0));
+            Equal(basic, battle.ActionsAt(2).remaining);
+            Accept(battle, BattleAction.Move(0, battle.Board.At(2).Id, 8));
+            Equal((all, all), battle.ActionsAt(0));
         });
     }
 
@@ -1237,13 +1329,35 @@ internal static partial class CombatTests
         HealthAndArmor();
         MovementAndMelee();
         RunApproachTests();
+        RunTauntTests();
+        RunChargeTests();
+        RunStealthTests();
+        RunFireTests();
         RangedActions();
         Abilities();
+        ActionIndicators();
         TurnsAndIsolation();
+        RunTurnTests();
         Heroes();
         RunReserveTests();
         RunDeckTests();
+        RunDeckDraftTests();
+        RunScryTests();
+        RunDreamTests();
+        RunFulfillmentTests();
+        RunSeerExpansionTests();
+        RunTemporaryMovementTests();
+        RunHarmDivinationTests();
+        RunSnapshotTests();
+        RunInviteTests();
+        RunSoloTests();
+        RunCrisisTests();
+        RunClownActTests();
+        RunKnifeTests();
+        RunClownCardTests();
+        RunMaterialTests();
         RunEventTests();
+        RunSupportSpells();
         Console.WriteLine($"通过 {total - failed}/{total}，失败 {failed}");
         return failed == 0 ? 0 : 1;
     }
